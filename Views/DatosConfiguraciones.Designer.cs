@@ -73,13 +73,8 @@
             btbGuardarImpuesto = new Button();
             groupBox4 = new GroupBox();
             dgvImpuestos = new DataGridView();
-            IdImpuesto = new DataGridViewTextBoxColumn();
-            Nombre = new DataGridViewTextBoxColumn();
-            TipoCalculo = new DataGridViewTextBoxColumn();
-            Valor = new DataGridViewTextBoxColumn();
-            EstadoImpuesto = new DataGridViewTextBoxColumn();
-            EditarImpuesto = new DataGridViewImageColumn();
             groupBox3 = new GroupBox();
+            cbxTipoCalculo = new ComboBox();
             txtValorImp = new TextBox();
             label9 = new Label();
             cbxEstadoImpuesto = new ComboBox();
@@ -128,7 +123,13 @@
             label19 = new Label();
             txtIdUnidad = new TextBox();
             btnCerrarDatosConf = new Button();
-            cbxTipoCalculo = new ComboBox();
+            IdImpuesto = new DataGridViewTextBoxColumn();
+            Nombre = new DataGridViewTextBoxColumn();
+            IdTipoCalculo = new DataGridViewTextBoxColumn();
+            TipoCalculo = new DataGridViewTextBoxColumn();
+            Valor = new DataGridViewTextBoxColumn();
+            EstadoImpuesto = new DataGridViewTextBoxColumn();
+            EditarImpuesto = new DataGridViewImageColumn();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -547,49 +548,12 @@
             // dgvImpuestos
             // 
             dgvImpuestos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvImpuestos.Columns.AddRange(new DataGridViewColumn[] { IdImpuesto, Nombre, TipoCalculo, Valor, EstadoImpuesto, EditarImpuesto });
+            dgvImpuestos.Columns.AddRange(new DataGridViewColumn[] { IdImpuesto, Nombre, IdTipoCalculo, TipoCalculo, Valor, EstadoImpuesto, EditarImpuesto });
             dgvImpuestos.Location = new Point(6, 19);
             dgvImpuestos.Name = "dgvImpuestos";
             dgvImpuestos.Size = new Size(677, 351);
             dgvImpuestos.TabIndex = 0;
             dgvImpuestos.CellClick += dgvImpuestos_CellClick;
-            // 
-            // IdImpuesto
-            // 
-            IdImpuesto.HeaderText = "Id";
-            IdImpuesto.Name = "IdImpuesto";
-            IdImpuesto.ReadOnly = true;
-            // 
-            // Nombre
-            // 
-            Nombre.HeaderText = "Nombre";
-            Nombre.Name = "Nombre";
-            Nombre.ReadOnly = true;
-            // 
-            // TipoCalculo
-            // 
-            TipoCalculo.HeaderText = "Tipo Calculo";
-            TipoCalculo.Name = "TipoCalculo";
-            TipoCalculo.ReadOnly = true;
-            // 
-            // Valor
-            // 
-            Valor.HeaderText = "Valor";
-            Valor.Name = "Valor";
-            Valor.ReadOnly = true;
-            // 
-            // EstadoImpuesto
-            // 
-            EstadoImpuesto.HeaderText = "Estado Impuesto";
-            EstadoImpuesto.Name = "EstadoImpuesto";
-            EstadoImpuesto.ReadOnly = true;
-            // 
-            // EditarImpuesto
-            // 
-            EditarImpuesto.HeaderText = "Editar";
-            EditarImpuesto.Image = Properties.Resources._10336582_edit;
-            EditarImpuesto.Name = "EditarImpuesto";
-            EditarImpuesto.ReadOnly = true;
             // 
             // groupBox3
             // 
@@ -609,6 +573,14 @@
             groupBox3.TabIndex = 0;
             groupBox3.TabStop = false;
             groupBox3.Text = "Datos Impuestos";
+            // 
+            // cbxTipoCalculo
+            // 
+            cbxTipoCalculo.FormattingEnabled = true;
+            cbxTipoCalculo.Location = new Point(127, 85);
+            cbxTipoCalculo.Name = "cbxTipoCalculo";
+            cbxTipoCalculo.Size = new Size(225, 23);
+            cbxTipoCalculo.TabIndex = 12;
             // 
             // txtValorImp
             // 
@@ -1026,13 +998,48 @@
             btnCerrarDatosConf.UseVisualStyleBackColor = true;
             btnCerrarDatosConf.Click += btnCerrarDatosConf_Click;
             // 
-            // cbxTipoCalculo
+            // IdImpuesto
             // 
-            cbxTipoCalculo.FormattingEnabled = true;
-            cbxTipoCalculo.Location = new Point(127, 85);
-            cbxTipoCalculo.Name = "cbxTipoCalculo";
-            cbxTipoCalculo.Size = new Size(225, 23);
-            cbxTipoCalculo.TabIndex = 12;
+            IdImpuesto.HeaderText = "Id";
+            IdImpuesto.Name = "IdImpuesto";
+            IdImpuesto.ReadOnly = true;
+            // 
+            // Nombre
+            // 
+            Nombre.HeaderText = "Nombre";
+            Nombre.Name = "Nombre";
+            Nombre.ReadOnly = true;
+            // 
+            // IdTipoCalculo
+            // 
+            IdTipoCalculo.HeaderText = "IdTipoCalculo";
+            IdTipoCalculo.Name = "IdTipoCalculo";
+            IdTipoCalculo.Visible = false;
+            // 
+            // TipoCalculo
+            // 
+            TipoCalculo.HeaderText = "Tipo Calculo";
+            TipoCalculo.Name = "TipoCalculo";
+            TipoCalculo.ReadOnly = true;
+            // 
+            // Valor
+            // 
+            Valor.HeaderText = "Valor";
+            Valor.Name = "Valor";
+            Valor.ReadOnly = true;
+            // 
+            // EstadoImpuesto
+            // 
+            EstadoImpuesto.HeaderText = "Estado Impuesto";
+            EstadoImpuesto.Name = "EstadoImpuesto";
+            EstadoImpuesto.ReadOnly = true;
+            // 
+            // EditarImpuesto
+            // 
+            EditarImpuesto.HeaderText = "Editar";
+            EditarImpuesto.Image = Properties.Resources._10336582_edit;
+            EditarImpuesto.Name = "EditarImpuesto";
+            EditarImpuesto.ReadOnly = true;
             // 
             // DatosConfiguraciones
             // 
@@ -1178,5 +1185,6 @@
         private TextBox txtValorImp;
         private Label label9;
         private ComboBox cbxTipoCalculo;
+        private DataGridViewTextBoxColumn IdTipoCalculo;
     }
 }

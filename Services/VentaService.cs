@@ -20,9 +20,10 @@ namespace TiendaLaLojanita.Services
         {
             this._apiClient = apiClient;
         }
-        public Task<bool> EditarVenta(VentaEditarDTO ventaDto)
+        public async Task<bool> EditarVenta(VentaEditarDTO ventaDto)
         {
-            throw new NotImplementedException();
+            var response = await _apiClient.PutAsync<bool>($"api/Ventas/EditarVenta", ventaDto);
+            return response.Value;
         }
 
         public async Task<List<EstadoVentaDTO>> ListarEstadosVenta()

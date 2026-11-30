@@ -19,6 +19,7 @@ using TiendaLaLojanita.Models.DTO;
 using TiendaLaLojanita.Models.Interfaces;
 using TiendaLaLojanita.Utilidad;
 using TiendaLaLojanita.Validaciones;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace TiendaLaLojanita.Views
 {
@@ -1180,7 +1181,7 @@ namespace TiendaLaLojanita.Views
 
         private async Task<bool> CargarEditarVenta()
         {
-            var ventaEditar = new VentaEditarDTO
+            /*var ventaEditar = new VentaEditarDTO
             {
                 Id = Convert.ToInt32(this.txtIdVenta.Text),
                 IdCliente = this.idCliente,
@@ -1228,7 +1229,9 @@ namespace TiendaLaLojanita.Views
                 return false;
             }
             var respEdit = await this._ventaService.EditarVenta(ventaEditar);
-            return respEdit;
+            return respEdit;*/
+            MessageBox.Show($"Edicion no habilitada", "No permitido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return true;
         }
 
         private void btnPagos_Click(object sender, EventArgs e)

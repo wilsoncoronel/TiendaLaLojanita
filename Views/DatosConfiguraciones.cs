@@ -62,6 +62,7 @@ namespace TiendaLaLojanita.Views
             this.cargarTablaTiposArticulos();
             this.ListasImpuestos.Clear();
             this.ListasImpuestos = await this.impuestoService.ListarImpuestos();
+            await this.CargarTiposEnImpuestos();
             this.cargarTablaImpuestos();
             this.ListaPorcentajes = await this.porcentajeService.ListarPorcentajes();
             this.cargarTablaPorcentajes();
@@ -70,10 +71,20 @@ namespace TiendaLaLojanita.Views
             this.CargarCbxTipoImpuesto();
         }
 
-        private async void CargarCbxTipoImpuesto()
+        private async Task CargarTiposEnImpuestos()
         {
             this.ListaTipoImpuestos.Clear();
             this.ListaTipoImpuestos = await this.impuestoService.ListarTipoImpuestos();
+
+            foreach (var impuesto in this.ListasImpuestos)
+            {
+                impuesto.TipoImpuestoDTO = this.ListaTipoImpuestos
+                    .FirstOrDefault(tipo => tipo.Id == impuesto.IdTipoCalculo);
+            }
+        }
+
+        private void CargarCbxTipoImpuesto()
+        {
             this.cbxTipoCalculo.DataSource = this.ListaTipoImpuestos;
             this.cbxTipoCalculo.DisplayMember = "TipoCalculo";
             this.cbxTipoCalculo.ValueMember = "Id";
@@ -119,6 +130,7 @@ namespace TiendaLaLojanita.Views
                     impuesto.Id,
                     impuesto.Nombre,
                     impuesto.IdTipoCalculo,
+                    impuesto.TipoImpuestoDTO.TipoCalculo,
                     impuesto.Valor,
                     impuesto.Estado? "ACTIVO": "INACTIVO"
                 });
@@ -460,6 +472,7 @@ namespace TiendaLaLojanita.Views
                     
                     this.ListasImpuestos.Add(impActual);
                     this.impActual = new ImpuestoDTO();
+                    await this.CargarTiposEnImpuestos();
                     this.cargarTablaImpuestos();
                 }
                 else
@@ -489,6 +502,7 @@ namespace TiendaLaLojanita.Views
                             this.ListasImpuestos[i] = imp;
                         }
                     }
+                    await this.CargarTiposEnImpuestos();
                     this.cargarTablaImpuestos();
                     this.LimpiarFormularioImpuestos();
                     this.impuestoEditarActualDto = new ImpuestoDTO();
