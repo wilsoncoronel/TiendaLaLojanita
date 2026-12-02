@@ -1053,7 +1053,6 @@
             MinimizeBox = false;
             Name = "DatosConfiguraciones";
             Text = "DatosConfiguraciones";
-            Load += DatosConfiguraciones_Load;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             groupBox2.ResumeLayout(false);

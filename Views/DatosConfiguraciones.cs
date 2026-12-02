@@ -26,7 +26,6 @@ namespace TiendaLaLojanita.Views
         private PorcentajeGananciaDTO porcenActual;
         private UnidadMedidaDTO unidadActual;
         private ImpuestoDTO impuestoEditarActualDto;
-        private List<EstadoImpuestoDTO> ListaEstadosImpuestos;
         private List<PorcentajeGananciaDTO> ListaPorcentajes;
         private List<UnidadMedidaDTO> ListaUnidades;
         private List<TipoImpuestoDTO> ListaTipoImpuestos;
@@ -38,7 +37,6 @@ namespace TiendaLaLojanita.Views
             ListaMarcas = new List<MarcaDTO>();
             ListasTiposArticulos = new List<TipoArticuloDTO>();
             ListasImpuestos = new List<ImpuestoDTO>();
-            ListaEstadosImpuestos = new List<EstadoImpuestoDTO>();
             ListaPorcentajes = new List<PorcentajeGananciaDTO>();
             ListaTipoImpuestos = new List<TipoImpuestoDTO>();
             ListaUnidades = new List<UnidadMedidaDTO>();
@@ -135,15 +133,6 @@ namespace TiendaLaLojanita.Views
                     impuesto.Estado? "ACTIVO": "INACTIVO"
                 });
             }
-        }
-
-        private async void DatosConfiguraciones_Load(object sender, EventArgs e)
-        {
-            this.ListaEstadosImpuestos.Clear();
-            this.ListaEstadosImpuestos = await this.impuestoService.ListarEstadosImpuestos();
-            this.cbxEstadoImpuesto.DataSource = this.ListaEstadosImpuestos;
-            this.cbxEstadoImpuesto.DisplayMember = "Nombre";
-            this.cbxEstadoImpuesto.ValueMember = "Id";
         }
 
         private void btnCancelarTipo_Click(object sender, EventArgs e)
