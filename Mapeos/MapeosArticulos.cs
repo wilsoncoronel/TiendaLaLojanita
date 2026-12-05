@@ -79,6 +79,7 @@ namespace TiendaLaLojanita.Mapeos
                 ValorCompra = articuloDto.ValorCompra,
                 ValorVenta = articuloDto.ValorVenta,
                 Papeleria = articuloDto.Papeleria,
+                ArticulosImpuestosDTO = new List<ArticuloImpuestoMinDTO>()
             };
         }
     }

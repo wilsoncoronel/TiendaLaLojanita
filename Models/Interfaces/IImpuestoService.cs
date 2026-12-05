@@ -12,7 +12,7 @@ namespace TiendaLaLojanita.Models.Interfaces
     public interface IImpuestoService
     {
         Task<int> CrearImpuesto(ImpuestoCrearDTO impuestoCreacionDto);
-        Task<bool> EditarImpuesto(ImpuestoDTO impuestoEditarDto);
+        Task<bool> EditarImpuesto(ImpuestoEditarDTO impuestoEditarDto);
         Task<List<ImpuestoDTO>> ListarImpuestos();
         Task<List<EstadoImpuestoDTO>> ListarEstadosImpuestos();
         Task<List<TipoImpuestoDTO>> ListarTipoImpuestos();

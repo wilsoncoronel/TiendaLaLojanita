@@ -131,14 +131,19 @@ namespace TiendaLaLojanita.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
-            var resp = 0;
-            var respEditar = false;
-            if (this.txtIdCompra is null || this.txtIdCompra.Text == "")
+            try
             {
-                resp = await this.CrearCompra();
-                if (resp == 0) MessageBox.Show("No se pudo crear la compra", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                else
+                var resp = 0;
+                var respEditar = false;
+                if (this.txtIdCompra is null || this.txtIdCompra.Text == "")
                 {
+                    resp = await this.CrearCompra();
+                    if (resp <= 0)
+                    {
+                        MessageBox.Show("No se pudo crear la compra", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     int idCompra = resp;
                     this.LimpiarFormulario();
                     bool imprimir = this.ConfirmaAccion($"Compra creada con exito con el ID: {idCompra}, desea imprimir la compra?");
@@ -148,15 +153,27 @@ namespace TiendaLaLojanita.Views
                         this.ImprimirCompra(compra);
                     }
                 }
-            }
-            else
-            {
-                respEditar = await this.EditarCompra();
-                if (respEditar == false) MessageBox.Show("No se pudo editar la compra", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                else MessageBox.Show($"Compra editada con exito!!", "Exito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+                else
+                {
+                    respEditar = await this.EditarCompra();
+                    if (respEditar == false) MessageBox.Show("No se pudo editar la compra", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    else MessageBox.Show($"Compra editada con exito!!", "Exito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
 
-            this.LimpiarValores();
+                this.LimpiarValores();
+            }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Mostrar(ex);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Ocurrió un error inesperado al guardar la compra.\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void SeleccionarNotaCredito()
@@ -300,19 +317,18 @@ namespace TiendaLaLojanita.Views
 
         private async Task<int> CrearCompra()
         {
-            try
-            {
-                int idCompra = 0;
+            int idCompra = 0;
                 CompraCreacionDTO compraCreacionDTO = new CompraCreacionDTO();
                 compraCreacionDTO.IdProveedor = this.IdProveedor; // Reemplazar con el ID real del proveedor
                 if(txtDocumento.Text == "")
                 {
                     var resp = ConfirmaAccion("El campo Documento esta vacio, si no ingresa el documento el sistema generara uno automáticamente, desea continuar?");
-                    if(resp)
+                    if (!resp)
                     {
-                        compraCreacionDTO.Documento = "";
+                        return 0;
                     }
-                    
+
+                    compraCreacionDTO.Documento = "";
                 }
                 else
                 {
@@ -324,7 +340,19 @@ namespace TiendaLaLojanita.Views
                 compraCreacionDTO.IdUsuarioCreador = this.Sesion.Id; // Reemplazar con el ID real del usuario creador
                 compraCreacionDTO.IdCredito = this.idCreditoSeleccionado;
                 compraCreacionDTO.DetalleComprasCreacionDto = new List<DetalleCompraCreacionDTO>();
-                compraCreacionDTO.IdTransaccion = this.ListaTransacciones.FirstOrDefault(t => t.Nombre.ToUpper() == "COMPRA").Id;
+                var transaccionCompra = this.ListaTransacciones.FirstOrDefault(t =>
+                    string.Equals(t.Nombre, "COMPRA", StringComparison.OrdinalIgnoreCase));
+                if (transaccionCompra is null)
+                {
+                    MessageBox.Show(
+                        "No se encontró configurada la transacción de compra.",
+                        "Configuración incompleta",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return 0;
+                }
+
+                compraCreacionDTO.IdTransaccion = transaccionCompra.Id;
                 foreach (DataGridViewRow row in dgvDetalleCompra.Rows)
                 {
                     if (row.IsNewRow) continue; // Saltar la fila nueva
@@ -356,12 +384,7 @@ namespace TiendaLaLojanita.Views
                     idCompra = await this.compraService.RegistrarCompra(compraCreacionDTO);
                     return idCompra;
                 }
-                return idCompra;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            return idCompra;
         }
 
         private async void btbBuscarProveedor_Click(object sender, EventArgs e)

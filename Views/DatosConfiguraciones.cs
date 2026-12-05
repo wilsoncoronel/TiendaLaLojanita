@@ -25,7 +25,7 @@ namespace TiendaLaLojanita.Views
         private UnidadCreacionDTO unidadCreacionActual;
         private PorcentajeGananciaDTO porcenActual;
         private UnidadMedidaDTO unidadActual;
-        private ImpuestoDTO impuestoEditarActualDto;
+        private ImpuestoEditarDTO impuestoEditarActualDto;
         private List<PorcentajeGananciaDTO> ListaPorcentajes;
         private List<UnidadMedidaDTO> ListaUnidades;
         private List<TipoImpuestoDTO> ListaTipoImpuestos;
@@ -71,14 +71,18 @@ namespace TiendaLaLojanita.Views
 
         private async Task CargarTiposEnImpuestos()
         {
+            var tiposImpuestos = await this.impuestoService.ListarTipoImpuestos();
+
             this.ListaTipoImpuestos.Clear();
-            this.ListaTipoImpuestos = await this.impuestoService.ListarTipoImpuestos();
+            this.ListaTipoImpuestos.AddRange(tiposImpuestos);
 
             foreach (var impuesto in this.ListasImpuestos)
             {
                 impuesto.TipoImpuestoDTO = this.ListaTipoImpuestos
                     .FirstOrDefault(tipo => tipo.Id == impuesto.IdTipoCalculo);
             }
+
+            this.CargarCbxTipoImpuesto();
         }
 
         private void CargarCbxTipoImpuesto()
@@ -476,25 +480,22 @@ namespace TiendaLaLojanita.Views
                 if (resp)
                 {
                     MessageBox.Show($"Impuesto con el id: {impuestoEditarActualDto.Id}, editado correctamente!!", "Exito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ImpuestoDTO imp = new ImpuestoDTO
-                    {
-                        Id = this.impuestoEditarActualDto.Id,
-                        Nombre = this.impuestoEditarActualDto.Nombre,
-                        IdTipoCalculo = this.impuestoEditarActualDto.IdTipoCalculo,
-                        Valor = this.impuestoEditarActualDto.Valor,
-                        Estado = this.impuestoEditarActualDto.Estado
-                    };
+
+                    await this.CargarTiposEnImpuestos();
+                    ImpuestoDTO imp = this.MapearImpuestoEditado(this.impuestoEditarActualDto);
+
                     for (int i = 0; i < this.ListasImpuestos.Count; i++)
                     {
                         if (this.ListasImpuestos[i].Id == imp.Id)
                         {
                             this.ListasImpuestos[i] = imp;
+                            break;
                         }
                     }
-                    await this.CargarTiposEnImpuestos();
+
                     this.cargarTablaImpuestos();
                     this.LimpiarFormularioImpuestos();
-                    this.impuestoEditarActualDto = new ImpuestoDTO();
+                    this.impuestoEditarActualDto = new ImpuestoEditarDTO();
                 }
                 else
                 {
@@ -509,6 +510,20 @@ namespace TiendaLaLojanita.Views
             return resultado;
         }
 
+        private ImpuestoDTO MapearImpuestoEditado(ImpuestoEditarDTO impuestoEditarDto)
+        {
+            return new ImpuestoDTO
+            {
+                Id = impuestoEditarDto.Id,
+                Nombre = impuestoEditarDto.Nombre,
+                IdTipoCalculo = impuestoEditarDto.IdTipoCalculo,
+                Valor = impuestoEditarDto.Valor,
+                Estado = impuestoEditarDto.Estado,
+                TipoImpuestoDTO = this.ListaTipoImpuestos
+                    .FirstOrDefault(tipo => tipo.Id == impuestoEditarDto.IdTipoCalculo)
+            };
+        }
+
         private void LimpiarFormularioImpuestos()
         {
             txtIdImpuesto.Clear();
@@ -520,12 +535,23 @@ namespace TiendaLaLojanita.Views
 
         private void CargarEditarImpuestoDTO()
         {
-            this.impuestoEditarActualDto = new ImpuestoDTO();
+            this.impuestoEditarActualDto = new ImpuestoEditarDTO();
             this.impuestoEditarActualDto.Id = Convert.ToInt32(txtIdImpuesto.Text);
             this.impuestoEditarActualDto.Nombre = this.txtNombreImpuesto.Text.ToUpper();
-            this.impuestoEditarActualDto.IdTipoCalculo = Convert.ToInt32(this.cbxTipoCalculo.SelectedValue);
+            this.impuestoEditarActualDto.IdTipoCalculo = this.ObtenerIdTipoCalculoSeleccionado();
             this.impuestoEditarActualDto.Valor = Convert.ToDecimal(txtValorImp.Text);
             this.impuestoEditarActualDto.Estado = cbxEstadoImpuesto.SelectedIndex == 0 ? true : false;
+        }
+
+        private int ObtenerIdTipoCalculoSeleccionado()
+        {
+            if (this.cbxTipoCalculo.SelectedIndex < 0 ||
+                this.cbxTipoCalculo.SelectedItem is not TipoImpuestoDTO tipoImpuesto)
+            {
+                throw new InvalidOperationException("Debe seleccionar un tipo de cálculo válido.");
+            }
+
+            return tipoImpuesto.Id;
         }
 
         private async Task<int> CrearImpuesto()
@@ -534,7 +560,7 @@ namespace TiendaLaLojanita.Views
             impArticuloDto.Nombre = txtNombreImpuesto.Text.ToUpper();
             impArticuloDto.Estado = cbxEstadoImpuesto.SelectedIndex == 0 ? true : false;
             impArticuloDto.Valor = Convert.ToDecimal(txtValorImp.Text);
-            impArticuloDto.IdTipoCalculo = Convert.ToInt32(this.cbxTipoCalculo.SelectedValue);
+            impArticuloDto.IdTipoCalculo = this.ObtenerIdTipoCalculoSeleccionado();
             var validator = new ImpuestoValidator();
             ValidationResult result = validator.Validate(impArticuloDto);
             if (!result.IsValid)

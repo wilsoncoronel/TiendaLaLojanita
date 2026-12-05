@@ -82,6 +82,14 @@
             txtArticulo = new TextBox();
             label14 = new Label();
             dgvArticulos = new DataGridView();
+            groupBox5 = new GroupBox();
+            lblFecha = new Label();
+            lblUser = new Label();
+            groupBox6 = new GroupBox();
+            lblArchivo = new Label();
+            btnAbrirArchivo = new Button();
+            ofdArticulos = new OpenFileDialog();
+            toolTip1 = new ToolTip(components);
             Id = new DataGridViewTextBoxColumn();
             Articulo = new DataGridViewTextBoxColumn();
             Descripcion = new DataGridViewTextBoxColumn();
@@ -96,19 +104,13 @@
             FechaCreacion = new DataGridViewTextBoxColumn();
             FechaActualizacion = new DataGridViewTextBoxColumn();
             PrecioCompra = new DataGridViewTextBoxColumn();
+            ImpuestosValor = new DataGridViewTextBoxColumn();
+            PrecioFinalCompra = new DataGridViewTextBoxColumn();
             PrecioVenta = new DataGridViewTextBoxColumn();
             Unidad = new DataGridViewTextBoxColumn();
             ValorUnidad = new DataGridViewTextBoxColumn();
             Editar = new DataGridViewImageColumn();
             ActivarDesactivar = new DataGridViewImageColumn();
-            groupBox5 = new GroupBox();
-            lblFecha = new Label();
-            lblUser = new Label();
-            groupBox6 = new GroupBox();
-            lblArchivo = new Label();
-            btnAbrirArchivo = new Button();
-            ofdArticulos = new OpenFileDialog();
-            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvImpuestosArticulos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudUnidadValor).BeginInit();
@@ -611,12 +613,80 @@
             // 
             dgvArticulos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Descripcion, Papeleria, IdMarca, Marca, IdTipoArticulo, TipoArticulo, IdPorcentaje, Porcentaje, Estado, FechaCreacion, FechaActualizacion, PrecioCompra, PrecioVenta, Unidad, ValorUnidad, Editar, ActivarDesactivar });
+            dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Descripcion, Papeleria, IdMarca, Marca, IdTipoArticulo, TipoArticulo, IdPorcentaje, Porcentaje, Estado, FechaCreacion, FechaActualizacion, PrecioCompra, ImpuestosValor, PrecioFinalCompra, PrecioVenta, Unidad, ValorUnidad, Editar, ActivarDesactivar });
             dgvArticulos.Location = new Point(6, 71);
             dgvArticulos.Name = "dgvArticulos";
             dgvArticulos.Size = new Size(1596, 290);
             dgvArticulos.TabIndex = 0;
             dgvArticulos.CellClick += dgvArticulos_CellClick;
+            // 
+            // groupBox5
+            // 
+            groupBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            groupBox5.Controls.Add(lblFecha);
+            groupBox5.Controls.Add(lblUser);
+            groupBox5.Location = new Point(1235, 9);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(383, 100);
+            groupBox5.TabIndex = 4;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Usuario Actual";
+            // 
+            // lblFecha
+            // 
+            lblFecha.AutoSize = true;
+            lblFecha.Location = new Point(21, 58);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(0, 15);
+            lblFecha.TabIndex = 1;
+            // 
+            // lblUser
+            // 
+            lblUser.AutoSize = true;
+            lblUser.Location = new Point(16, 28);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(0, 15);
+            lblUser.TabIndex = 0;
+            // 
+            // groupBox6
+            // 
+            groupBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            groupBox6.Controls.Add(lblArchivo);
+            groupBox6.Controls.Add(btnAbrirArchivo);
+            groupBox6.Location = new Point(1235, 114);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Size = new Size(383, 116);
+            groupBox6.TabIndex = 5;
+            groupBox6.TabStop = false;
+            groupBox6.Text = "Ingreso por Archivo";
+            // 
+            // lblArchivo
+            // 
+            lblArchivo.AutoSize = true;
+            lblArchivo.Location = new Point(13, 81);
+            lblArchivo.Name = "lblArchivo";
+            lblArchivo.Size = new Size(77, 15);
+            lblArchivo.TabIndex = 1;
+            lblArchivo.Text = "Abrir Archivo";
+            // 
+            // btnAbrirArchivo
+            // 
+            btnAbrirArchivo.Image = (Image)resources.GetObject("btnAbrirArchivo.Image");
+            btnAbrirArchivo.Location = new Point(87, 16);
+            btnAbrirArchivo.Name = "btnAbrirArchivo";
+            btnAbrirArchivo.Size = new Size(219, 42);
+            btnAbrirArchivo.TabIndex = 0;
+            btnAbrirArchivo.UseVisualStyleBackColor = true;
+            btnAbrirArchivo.Click += btnAbrirArchivo_Click;
+            // 
+            // ofdArticulos
+            // 
+            ofdArticulos.FileName = "archivoArticulos";
+            ofdArticulos.Filter = "Archivos Excel (*.xlsx)|*.xlsx";
+            // 
+            // toolTip1
+            // 
+            toolTip1.Tag = "Agregar Marcas/Tipos/Impuestos";
             // 
             // Id
             // 
@@ -692,6 +762,18 @@
             PrecioCompra.HeaderText = "Precio Compra";
             PrecioCompra.Name = "PrecioCompra";
             // 
+            // ImpuestosValor
+            // 
+            ImpuestosValor.HeaderText = "Impuestos";
+            ImpuestosValor.Name = "ImpuestosValor";
+            ImpuestosValor.ReadOnly = true;
+            // 
+            // PrecioFinalCompra
+            // 
+            PrecioFinalCompra.HeaderText = "Precio Final Compra";
+            PrecioFinalCompra.Name = "PrecioFinalCompra";
+            PrecioFinalCompra.ReadOnly = true;
+            // 
             // PrecioVenta
             // 
             PrecioVenta.HeaderText = "Precio Venta";
@@ -718,74 +800,6 @@
             ActivarDesactivar.HeaderText = "Activar/Desactivar";
             ActivarDesactivar.Image = (Image)resources.GetObject("ActivarDesactivar.Image");
             ActivarDesactivar.Name = "ActivarDesactivar";
-            // 
-            // groupBox5
-            // 
-            groupBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            groupBox5.Controls.Add(lblFecha);
-            groupBox5.Controls.Add(lblUser);
-            groupBox5.Location = new Point(1235, 9);
-            groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(383, 100);
-            groupBox5.TabIndex = 4;
-            groupBox5.TabStop = false;
-            groupBox5.Text = "Usuario Actual";
-            // 
-            // lblFecha
-            // 
-            lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(21, 58);
-            lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(0, 15);
-            lblFecha.TabIndex = 1;
-            // 
-            // lblUser
-            // 
-            lblUser.AutoSize = true;
-            lblUser.Location = new Point(16, 28);
-            lblUser.Name = "lblUser";
-            lblUser.Size = new Size(0, 15);
-            lblUser.TabIndex = 0;
-            // 
-            // groupBox6
-            // 
-            groupBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            groupBox6.Controls.Add(lblArchivo);
-            groupBox6.Controls.Add(btnAbrirArchivo);
-            groupBox6.Location = new Point(1235, 114);
-            groupBox6.Name = "groupBox6";
-            groupBox6.Size = new Size(383, 116);
-            groupBox6.TabIndex = 5;
-            groupBox6.TabStop = false;
-            groupBox6.Text = "Ingreso por Archivo";
-            // 
-            // lblArchivo
-            // 
-            lblArchivo.AutoSize = true;
-            lblArchivo.Location = new Point(13, 81);
-            lblArchivo.Name = "lblArchivo";
-            lblArchivo.Size = new Size(77, 15);
-            lblArchivo.TabIndex = 1;
-            lblArchivo.Text = "Abrir Archivo";
-            // 
-            // btnAbrirArchivo
-            // 
-            btnAbrirArchivo.Image = (Image)resources.GetObject("btnAbrirArchivo.Image");
-            btnAbrirArchivo.Location = new Point(87, 16);
-            btnAbrirArchivo.Name = "btnAbrirArchivo";
-            btnAbrirArchivo.Size = new Size(219, 42);
-            btnAbrirArchivo.TabIndex = 0;
-            btnAbrirArchivo.UseVisualStyleBackColor = true;
-            btnAbrirArchivo.Click += btnAbrirArchivo_Click;
-            // 
-            // ofdArticulos
-            // 
-            ofdArticulos.FileName = "archivoArticulos";
-            ofdArticulos.Filter = "Archivos Excel (*.xlsx)|*.xlsx";
-            // 
-            // toolTip1
-            // 
-            toolTip1.Tag = "Agregar Marcas/Tipos/Impuestos";
             // 
             // Registro_Articulos
             // 
@@ -885,6 +899,7 @@
         private DataGridViewTextBoxColumn Valor;
         private DataGridViewTextBoxColumn EstadoImp;
         private DataGridViewImageColumn QuitarImp;
+        private Button btnAgregarImpuesto;
         private DataGridViewTextBoxColumn Id;
         private DataGridViewTextBoxColumn Articulo;
         private DataGridViewTextBoxColumn Descripcion;
@@ -899,11 +914,12 @@
         private DataGridViewTextBoxColumn FechaCreacion;
         private DataGridViewTextBoxColumn FechaActualizacion;
         private DataGridViewTextBoxColumn PrecioCompra;
+        private DataGridViewTextBoxColumn ImpuestosValor;
+        private DataGridViewTextBoxColumn PrecioFinalCompra;
         private DataGridViewTextBoxColumn PrecioVenta;
         private DataGridViewTextBoxColumn Unidad;
         private DataGridViewTextBoxColumn ValorUnidad;
         private DataGridViewImageColumn Editar;
         private DataGridViewImageColumn ActivarDesactivar;
-        private Button btnAgregarImpuesto;
     }
 }

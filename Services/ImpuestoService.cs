@@ -25,12 +25,12 @@ namespace TiendaLaLojanita.Services
             return response.Value;
         }
 
-        public async Task<bool> EditarImpuesto(ImpuestoDTO impuestoEditarDto)
+        public async Task<bool> EditarImpuesto(ImpuestoEditarDTO impuestoEditarDto)
         {
             var response = await this._apiClient.PutAsync<bool>($"api/Configuraciones/EditarImpuesto", impuestoEditarDto);
             return response.Value;
         }
-
+                                                                                                                                                       
         public async Task<List<EstadoImpuestoDTO>> ListarEstadosImpuestos()
         {
             var response = await _apiClient.GetAsync<List<EstadoImpuestoDTO>>($"api/Configuraciones/ListarEstados");

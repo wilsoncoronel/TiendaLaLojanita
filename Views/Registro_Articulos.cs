@@ -30,6 +30,7 @@ namespace TiendaLaLojanita.Views
         private List<PorcentajeGananciaDTO> listaPorcentajeGanancias;
         private List<UnidadMedidaDTO> listaUnidades;
         private List<TipoImpuestoDTO> ListaTipoImpuestos;
+        private readonly Dictionary<int, decimal> impuestosPorArticulo = new();
         private ArticuloDTO artActual;
         private ArticuloEdicionDTO artEditarActual;
         List<ArticuloDTO> listaArticulos;
@@ -246,6 +247,16 @@ namespace TiendaLaLojanita.Views
                     MessageBox.Show($"Artículo con el id: {artEditarActual.Id}, editado correctamente", "Exito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ArticuloDTO art = this.mapeos.MapeoArticuloEdionDtoAArticuloDto(artEditarActual);
                     art = this.CargarDatosRelacionados(art);
+                    var impuestosArticulo = await this.articuloService.ListaImpuestosArticuloId(art.Id);
+                    art.ArticulosImpuestosDTO = impuestosArticulo
+                        .Select(impuesto => new ArticuloImpuestoMinDTO
+                        {
+                            Id = impuesto.Id,
+                            IdImpuesto = impuesto.Id,
+                            Estado = impuesto.Estado,
+                            ImpuestoDTO = impuesto
+                        })
+                        .ToList();
                     for (int i = 0; i < this.listaArticulos.Count; i++)
                     {
                         DateTime fecha;
@@ -351,6 +362,16 @@ namespace TiendaLaLojanita.Views
             {
                 this.LimpiarFormulario();
                 this.artActual = this.mapeos.MapeoArticuloCreacionDtoAArticuloDto(articuloDto);
+                this.artActual.ArticulosImpuestosDTO = articuloDto.Impuestos
+                    .Select(idImpuesto => this.listaimpuestos.FirstOrDefault(impuesto => impuesto.Id == idImpuesto))
+                    .Where(impuesto => impuesto != null)
+                    .Select(impuesto => new ArticuloImpuestoMinDTO
+                    {
+                        IdImpuesto = impuesto.Id,
+                        Estado = impuesto.Estado,
+                        ImpuestoDTO = impuesto
+                    })
+                    .ToList();
                 return await this.articuloService.CrearArticulo(articuloDto);
             }
         }
@@ -421,10 +442,31 @@ namespace TiendaLaLojanita.Views
             this.CargarTabla(listArt);
         }
 
+        private void CalcularImpuestosPorArticulo(IEnumerable<ArticuloDTO> articulos)
+        {
+            this.impuestosPorArticulo.Clear();
+
+            foreach (var articulo in articulos ?? Enumerable.Empty<ArticuloDTO>())
+            {
+                decimal totalImpuestos = (articulo.ArticulosImpuestosDTO ?? new List<ArticuloImpuestoMinDTO>())
+                    .Where(impuesto => impuesto?.ImpuestoDTO != null)
+                    .Sum(impuesto => CalcularImpuestos.Calcular(
+                        impuesto.ImpuestoDTO.IdTipoCalculo,
+                        articulo.ValorCompra,
+                        1m,
+                        impuesto.ImpuestoDTO.Valor,
+                        this.ListaTipoImpuestos));
+
+                this.impuestosPorArticulo[articulo.Id] = totalImpuestos;
+            }
+        }
+
         private void CargarTabla(List<ArticuloDTO> listArt)
         {
             this.dgvArticulos.Rows.Clear();
             if (listArt == null) return;
+
+            this.CalcularImpuestosPorArticulo(listArt);
 
             foreach (var art in listArt)
             {
@@ -449,6 +491,13 @@ namespace TiendaLaLojanita.Views
                 var fechaActualizacion = art?.FechaActualizacion?.ToString("dd/MM/yyyy") ?? string.Empty;
 
                 var valorCompra = art != null ? art.ValorCompra.ToString("C2", new System.Globalization.CultureInfo("en-US")) : string.Empty;
+                var totalImpuestos = art != null && this.impuestosPorArticulo.TryGetValue(art.Id, out var impuestos)
+                    ? impuestos
+                    : 0m;
+                var valorImpuestos = totalImpuestos.ToString("C2", new System.Globalization.CultureInfo("en-US"));
+                var precioFinalCompra = art != null
+                    ? (art.ValorCompra + totalImpuestos).ToString("C2", new System.Globalization.CultureInfo("en-US"))
+                    : string.Empty;
                 var valorVenta = art != null ? art.ValorVenta.ToString("C2", new System.Globalization.CultureInfo("en-US")) : string.Empty;
 
                 var unidad = art?.UnidadMedidaDto?.Nombre ?? "SIN UNIDAD DE MEDIDA";
@@ -469,6 +518,8 @@ namespace TiendaLaLojanita.Views
                     fechaCreacion,
                     fechaActualizacion,
                     valorCompra,
+                    valorImpuestos,
+                    precioFinalCompra,
                     valorVenta,
                     unidad,
                     unidadValor
@@ -527,11 +578,18 @@ namespace TiendaLaLojanita.Views
                 this.dgvImpuestosArticulos.Rows.Add(
                     impuesto.Id,
                     impuesto.Nombre?.ToUpper() ?? string.Empty,
-                    impuesto.IdTipoCalculo,
+                    this.ObtenerNombreTipoCalculo(impuesto.IdTipoCalculo),
                     impuesto.Valor,
                     impuesto.Estado == true ? "ACTIVO" : "INACTIVO"
                 );
             }
+        }
+
+        private string ObtenerNombreTipoCalculo(int idTipoCalculo)
+        {
+            return this.ListaTipoImpuestos
+                .FirstOrDefault(tipo => tipo.Id == idTipoCalculo)?.TipoCalculo
+                ?? string.Empty;
         }
 
         private void CargarEditarArticulo(int idArticulo)
@@ -1001,7 +1059,7 @@ namespace TiendaLaLojanita.Views
             dgvImpuestosArticulos.Rows.Add(
                 impuesto.Id,
                 impuesto.Nombre,
-                impuesto.IdTipoCalculo,
+                this.ObtenerNombreTipoCalculo(impuesto.IdTipoCalculo),
                 impuesto.Valor,
                 impuesto.Estado == true ? "ACTIVO" : "INACTIVO"
             );
