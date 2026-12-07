@@ -741,9 +741,10 @@ namespace TiendaLaLojanita.Views
 
         private bool EsPorcentajeCero()
         {
-            return cbxPorcentajeGanancia.SelectedValue != null &&
-                int.TryParse(Convert.ToString(cbxPorcentajeGanancia.SelectedValue), out int idPorcentaje) &&
-                idPorcentaje == 8;
+            return string.Equals(
+                cbxPorcentajeGanancia.Text?.Trim(),
+                "0 %",
+                StringComparison.OrdinalIgnoreCase);
         }
 
         private void ActualizarEstadoValorVenta()
@@ -778,7 +779,7 @@ namespace TiendaLaLojanita.Views
             if (valorIdImpuesto == null ||
                 !int.TryParse(Convert.ToString(valorIdImpuesto), out int idImpuesto) || idImpuesto <= 0) return;
 
-            if (!int.TryParse(Convert.ToString(cbxPorcentajeGanancia.SelectedValue), out int idPorcentaje) || idPorcentaje <= 0 || idPorcentaje == 8) return;
+            if (!int.TryParse(Convert.ToString(cbxPorcentajeGanancia.SelectedValue), out int idPorcentaje) || idPorcentaje <= 0 || EsPorcentajeCero()) return;
             if (nudValorCompra.Value <= 0m) return;
 
             CalcularValorVenta(idImpuesto, idPorcentaje);
