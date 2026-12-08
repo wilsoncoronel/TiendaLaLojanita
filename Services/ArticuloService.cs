@@ -43,6 +43,13 @@ namespace TiendaLaLojanita.Services
             var response = await _apiClient.GetAsync<ArticuloDTO>($"api/Articulo/ObtenerArticulo?idArticulo={idArticulo}");
             return response.Value ?? new ArticuloDTO();
         }
+
+        public async Task<List<ArticuloInventarioDTO>> ListaArticulosInventario()
+        {
+            var response = await _apiClient.GetAsync<List<ArticuloInventarioDTO>>($"api/Articulo/ListaArticulosInventario");
+            return response.Value ?? new List<ArticuloInventarioDTO>();
+        }
+
         public async Task<ArticuloInventarioDTO> ObtenerArticuloInventarioId(int idArticulo)
         {
             var response = await _apiClient.GetAsync<ArticuloInventarioDTO>($"api/Articulo/ObtenerArticuloInventario?idArticulo={idArticulo}");

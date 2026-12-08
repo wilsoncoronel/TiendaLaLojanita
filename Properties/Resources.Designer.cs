@@ -113,6 +113,26 @@ namespace TiendaLaLojanita.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap articulo_min {
+            get {
+                object obj = ResourceManager.GetObject("articulo_min", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap articulos_min {
+            get {
+                object obj = ResourceManager.GetObject("articulos_min", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap buscar_persona {
             get {
                 object obj = ResourceManager.GetObject("buscar_persona", resourceCulture);

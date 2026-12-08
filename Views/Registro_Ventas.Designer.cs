@@ -358,6 +358,7 @@
             btnBusquedaArticulo.Size = new Size(83, 38);
             btnBusquedaArticulo.TabIndex = 14;
             btnBusquedaArticulo.UseVisualStyleBackColor = true;
+            btnBusquedaArticulo.Click += btnBusquedaArticulo_Click;
             // 
             // dgvDetallesVenta
             // 

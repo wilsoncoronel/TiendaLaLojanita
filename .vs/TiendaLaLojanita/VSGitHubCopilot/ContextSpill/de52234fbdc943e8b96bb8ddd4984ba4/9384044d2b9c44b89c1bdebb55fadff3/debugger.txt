@@ -1,0 +1,240 @@
+﻿## PROCESSES
+Currently debugging:
+- TiendaLaLojanita.exe (PID: 6820)
+
+## EXCEPTION
+Exception Type: System.NullReferenceException
+Exception Message: Object reference not set to an instance of an object.
+The callstack context, if included, corresponds to the thread where this exception occurred. There is no need to identify this thread by other means.
+The top most frame in the callstack context should correspond to the place the exception message was thrown from. Code may or may not have been provided for it but can be requested.
+
+## CALLSTACK
+Thread ID: 8684
+[1] [Código externo]
+[2] TiendaLaLojanita.dll!TiendaLaLojanita.Views.SeleccionArticulo.InitializeComponent
+This is the current user focused stack frame. The provided locals context corresponds to this stack frame, but you may evaluate expressions and retrieve code for any frame.
+Code for the stack frame:
+```csharp Views\SeleccionArticulo.Designer.cs
+29:         private void InitializeComponent()
+30:         {
+31:             dgvArticulos = new DataGridView();
+32:             Id = new DataGridViewTextBoxColumn();
+33:             Articulo = new DataGridViewTextBoxColumn();
+34:             Marca = new DataGridViewTextBoxColumn();
+35:             Unidad = new DataGridViewTextBoxColumn();
+36:             Medida = new DataGridViewTextBoxColumn();
+37:             Lote = new DataGridViewTextBoxColumn();
+38:             Codigo = new DataGridViewTextBoxColumn();
+39:             Stock = new DataGridViewTextBoxColumn();
+40:             Caducidad = new DataGridViewTextBoxColumn();
+41:             Seleccionar = new DataGridViewCheckBoxColumn();
+42:             txtArticuloBusqueda = new TextBox();
+43:             label1 = new Label();
+44:             btnBuscar = new Button();
+45:             btnAgregar = new Button();
+46:             btnCerrar = new Button();
+47:             ((System.ComponentModel.ISupportInitialize)dgvArticulos).BeginInit();
+48:             SuspendLayout();
+49:             // 
+50:             // dgvArticulos
+51:             // 
+52:             dgvArticulos.AllowUserToAddRows = false;
+53:             dgvArticulos.AllowUserToOrderColumns = true;
+54:             dgvArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+55:             dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Marca, Unidad, Medida, Lote, Codigo, Stock, CostoUnitario, Caducidad, Seleccionar });
+56:             dgvArticulos.Location = new Point(12, 48);
+57:             dgvArticulos.Name = "dgvArticulos";
+58:             dgvArticulos.ReadOnly = false;
+59:             dgvArticulos.Size = new Size(1045, 216);
+60:             dgvArticulos.TabIndex = 0;
+61:             // 
+62:             // Id
+63:             // 
+64:             Id.HeaderText = "Id";
+65:             Id.Name = "Id";
+66:             Id.ReadOnly = true;
+67:             // 
+68:             // Articulo
+69:             // 
+70:             Articulo.HeaderText = "Articulo";
+71:             Articulo.Name = "Articulo";
+72:             Articulo.ReadOnly = true;
+73:             // 
+74:             // Marca
+75:             // 
+76:             Marca.HeaderText = "Marca";
+77:             Marca.Name = "Marca";
+78:             Marca.ReadOnly = true;
+79:             // 
+80:             // Unidad
+81:             // 
+82:             Unidad.HeaderText = "Unidad";
+83:             Unidad.Name = "Unidad";
+84:             Unidad.ReadOnly = true;
+85:             // 
+86:             // Medida
+87:             // 
+88:             Medida.HeaderText = "Medida";
+89:             Medida.Name = "Medida";
+90:             Medida.ReadOnly = true;
+91:             // 
+92:             // Lote
+93:             // 
+94:             Lote.HeaderText = "Lote";
+95:             Lote.Name = "Lote";
+96:             Lote.ReadOnly = true;
+97:             // 
+98:             // Codigo
+99:             // 
+100:             Codigo.HeaderText = "Codigo";
+101:             Codigo.Name = "Codigo";
+102:             Codigo.ReadOnly = true;
+103:             // 
+104:             // Stock
+105:             // 
+106:             Stock.HeaderText = "Stock";
+107:             Stock.Name = "Stock";
+108:             Stock.ReadOnly = true;
+109:             // 
+110:             // CostoUnitario
+111:             // 
+112:             CostoUnitario.HeaderText = "Costo unitario";
+113:             CostoUnitario.Name = "CostoUnitario";
+114:             CostoUnitario.ReadOnly = true;
+115:             // 
+116:             // Caducidad
+117:             // 
+118:             Caducidad.HeaderText = "Caducidad";
+119:             Caducidad.Name = "Caducidad";
+120:             Caducidad.ReadOnly = true;
+121:             // 
+122:             // Seleccionar
+123:             // 
+124:             Seleccionar.HeaderText = "Seleccionar";
+125:             Seleccionar.Name = "Seleccionar";
+126:             Seleccionar.ReadOnly = false;
+127:             Seleccionar.Resizable = DataGridViewTriState.True;
+128:             Seleccionar.SortMode = DataGridViewColumnSortMode.Automatic;
+129:             // 
+130:             // txtArticuloBusqueda
+131:             // 
+132:             txtArticuloBusqueda.Location = new Point(70, 15);
+133:             txtArticuloBusqueda.Name = "txtArticuloBusqueda";
+134:             txtArticuloBusqueda.Size = new Size(410, 23);
+135:             txtArticuloBusqueda.TabIndex = 1;
+136:             txtArticuloBusqueda.TextChanged += txtArticuloBusqueda_TextChanged;
+137:             // 
+138:             // label1
+139:             // 
+140:             label1.AutoSize = true;
+141:             label1.Location = new Point(12, 18);
+142:             label1.Name = "label1";
+143:             label1.Size = new Size(52, 15);
+144:             label1.TabIndex = 2;
+145:             label1.Text = "Artículo:";
+146:             // 
+147:             // btnBuscar
+148:             // 
+149:             btnBuscar.Image = Properties.Resources.lupa_min;
+150:             btnBuscar.Location = new Point(486, 9);
+151:             btnBuscar.Name = "btnBuscar";
+152:             btnBuscar.Size = new Size(107, 33);
+153:             btnBuscar.TabIndex = 3;
+154:             btnBuscar.UseVisualStyleBackColor = true;
+155:             btnBuscar.Click += btnBuscar_Click;
+156:             // 
+157:             // btnAgregar
+158:             // 
+159:             btnAgregar.Location = new Point(790, 270);
+160:             btnAgregar.Name = "btnAgregar";
+161:             btnAgregar.Size = new Size(131, 39);
+162:             btnAgregar.TabIndex = 4;
+163:             btnAgregar.Text = "Agregar";
+164:             btnAgregar.UseVisualStyleBackColor = true;
+165:             btnAgregar.Click += btnAgregar_Click;
+166:             // 
+167:             // btnCerrar
+168:             // 
+169:             btnCerrar.Location = new Point(927, 270);
+170:             btnCerrar.Name = "btnCerrar";
+171:             btnCerrar.Size = new Size(131, 39);
+172:             btnCerrar.TabIndex = 5;
+173:             btnCerrar.Text = "Cerrar";
+174:             btnCerrar.UseVisualStyleBackColor = true;
+175:             btnCerrar.Click += btnCerrar_Click;
+176:             // 
+177:             // SeleccionArticulo
+178:             // 
+179:             AutoScaleDimensions = new SizeF(7F, 15F);
+180:             AutoScaleMode = AutoScaleMode.Font;
+181:             ClientSize = new Size(1070, 321);
+182:             Controls.Add(btnCerrar);
+183:             Controls.Add(btnAgregar);
+184:             Controls.Add(btnBuscar);
+185:             Controls.Add(label1);
+186:             Controls.Add(txtArticuloBusqueda);
+187:             Controls.Add(dgvArticulos);
+188:             Name = "SeleccionArticulo";
+189:             Text = "SeleccionArticulo";
+190:             Load += SeleccionArticulo_Load;
+191:             ((System.ComponentModel.ISupportInitialize)dgvArticulos).EndInit();
+192:             dgvArticulos.CellValueChanged += dgvArticulos_CellValueChanged;
+193:             dgvArticulos.CurrentCellDirtyStateChanged += dgvArticulos_CurrentCellDirtyStateChanged;
+194:             ResumeLayout(false);
+195:             PerformLayout();
+196:         }
+```
+Current statement: line 55
+[3] TiendaLaLojanita.dll!TiendaLaLojanita.Views.SeleccionArticulo.SeleccionArticulo
+Code for the stack frame:
+```csharp Views\SeleccionArticulo.cs
+18:         public SeleccionArticulo(IArticuloService articuloService)
+19:         {
+20:             InitializeComponent();
+21:             this.articuloService = articuloService;
+22:             ConfigurarTabla();
+23:         }
+```
+Current statement: line 20
+[4] TiendaLaLojanita.dll!TiendaLaLojanita.Views.Registro_Compras.btnSeleccionArticulos_Click
+Code for the stack frame:
+```csharp Views\Registro_Compras.cs
+1657:         private void btnSeleccionArticulos_Click(object sender, EventArgs e)
+1658:         {
+1659:             using SeleccionArticulo articulosSeleccion = new SeleccionArticulo(articuloService);
+1660:             articulosSeleccion.StartPosition = FormStartPosition.CenterScreen;
+1661:             if (articulosSeleccion.ShowDialog() == DialogResult.OK)
+1662:             {
+1663:                 cargarArticlosSeleccionados(articulosSeleccion.ArticulosSeleccionados);
+1664:             }
+1665:         }
+```
+Current statement: line 1659
+[5] [Código externo]
+[18] TiendaLaLojanita.dll!TiendaLaLojanita.Program.Main
+Code for the stack frame:
+```csharp Program.cs
+16:         [STAThread]
+17:         static void Main()
+18:         {
+19:             // To customize application configuration such as set high DPI settings or default font,
+20:             // see https://aka.ms/applicationconfiguration.
+21:             ApplicationConfiguration.Initialize();
+22:             Application.ThreadException += Application_ThreadException;
+23:             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+24:             var services = new ServiceCollection();
+25:             ConfigureServices(services);
+26:             using (var serviceProvider = services.BuildServiceProvider())
+27:             {
+28:                 var form1 = new FrmLoggin(serviceProvider);
+29:                 Application.Run(form1);
+30:             }
+31:         }
+```
+Current statement: line 29
+
+## LOCALS
+| Name | Type | Value |
+| --- | --- | --- |
+| this | TiendaLaLojanita.Views.SeleccionArticulo | {TiendaLaLojanita.Views.SeleccionArticulo, Text: } |
+

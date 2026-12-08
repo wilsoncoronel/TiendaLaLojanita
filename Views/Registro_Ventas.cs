@@ -1249,5 +1249,10 @@ namespace TiendaLaLojanita.Views
             reporteForm.StartPosition = FormStartPosition.CenterScreen;
             reporteForm.ShowDialog(this);
         }
+
+        private void btnBusquedaArticulo_Click(object sender, EventArgs e)
+        {
+            this.BusquedaArticulo();
+        }
     }
 }

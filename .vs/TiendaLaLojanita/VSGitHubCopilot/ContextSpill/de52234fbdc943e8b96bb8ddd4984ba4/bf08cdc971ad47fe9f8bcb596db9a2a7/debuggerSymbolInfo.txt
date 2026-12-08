@@ -1,0 +1,412 @@
+﻿TiendaLaLojanita.Views.SeleccionArticulo Class (E:\proyectos\TiendaLaLojanita\Views\SeleccionArticulo.Designer.cs):
+```
+    partial class SeleccionArticulo
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            dgvArticulos = new DataGridView();
+            Id = new DataGridViewTextBoxColumn();
+            Articulo = new DataGridViewTextBoxColumn();
+            Marca = new DataGridViewTextBoxColumn();
+            Unidad = new DataGridViewTextBoxColumn();
+            Medida = new DataGridViewTextBoxColumn();
+            Lote = new DataGridViewTextBoxColumn();
+            Codigo = new DataGridViewTextBoxColumn();
+            Stock = new DataGridViewTextBoxColumn();
+            Caducidad = new DataGridViewTextBoxColumn();
+            Seleccionar = new DataGridViewCheckBoxColumn();
+            txtArticuloBusqueda = new TextBox();
+            label1 = new Label();
+            btnBuscar = new Button();
+            btnAgregar = new Button();
+            btnCerrar = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvArticulos).BeginInit();
+            SuspendLayout();
+            // 
+            // dgvArticulos
+            // 
+            dgvArticulos.AllowUserToAddRows = false;
+            dgvArticulos.AllowUserToOrderColumns = true;
+            dgvArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Marca, Unidad, Medida, Lote, Codigo, Stock, CostoUnitario, Caducidad, Seleccionar });
+            dgvArticulos.Location = new Point(12, 48);
+            dgvArticulos.Name = "dgvArticulos";
+            dgvArticulos.ReadOnly = false;
+            dgvArticulos.Size = new Size(1045, 216);
+            dgvArticulos.TabIndex = 0;
+            // 
+            // Id
+            // 
+            Id.HeaderText = "Id";
+            Id.Name = "Id";
+            Id.ReadOnly = true;
+            // 
+            // Articulo
+            // 
+            Articulo.HeaderText = "Articulo";
+            Articulo.Name = "Articulo";
+            Articulo.ReadOnly = true;
+            // 
+            // Marca
+            // 
+            Marca.HeaderText = "Marca";
+            Marca.Name = "Marca";
+            Marca.ReadOnly = true;
+            // 
+            // Unidad
+            // 
+            Unidad.HeaderText = "Unidad";
+            Unidad.Name = "Unidad";
+            Unidad.ReadOnly = true;
+            // 
+            // Medida
+            // 
+            Medida.HeaderText = "Medida";
+            Medida.Name = "Medida";
+            Medida.ReadOnly = true;
+            // 
+            // Lote
+            // 
+            Lote.HeaderText = "Lote";
+            Lote.Name = "Lote";
+            Lote.ReadOnly = true;
+            // 
+            // Codigo
+            // 
+            Codigo.HeaderText = "Codigo";
+            Codigo.Name = "Codigo";
+            Codigo.ReadOnly = true;
+            // 
+            // Stock
+            // 
+            Stock.HeaderText = "Stock";
+            Stock.Name = "Stock";
+            Stock.ReadOnly = true;
+            // 
+            // CostoUnitario
+            // 
+            CostoUnitario.HeaderText = "Costo unitario";
+            CostoUnitario.Name = "CostoUnitario";
+            CostoUnitario.ReadOnly = true;
+            // 
+            // Caducidad
+            // 
+            Caducidad.HeaderText = "Caducidad";
+            Caducidad.Name = "Caducidad";
+            Caducidad.ReadOnly = true;
+            // 
+            // Seleccionar
+            // 
+            Seleccionar.HeaderText = "Seleccionar";
+            Seleccionar.Name = "Seleccionar";
+            Seleccionar.ReadOnly = false;
+            Seleccionar.Resizable = DataGridViewTriState.True;
+            Seleccionar.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // txtArticuloBusqueda
+            // 
+            txtArticuloBusqueda.Location = new Point(70, 15);
+            txtArticuloBusqueda.Name = "txtArticuloBusqueda";
+            txtArticuloBusqueda.Size = new Size(410, 23);
+            txtArticuloBusqueda.TabIndex = 1;
+            txtArticuloBusqueda.TextChanged += txtArticuloBusqueda_TextChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(12, 18);
+            label1.Name = "label1";
+            label1.Size = new Size(52, 15);
+            label1.TabIndex = 2;
+            label1.Text = "Artículo:";
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Image = Properties.Resources.lupa_min;
+            btnBuscar.Location = new Point(486, 9);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(107, 33);
+            btnBuscar.TabIndex = 3;
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
+            // 
+            // btnAgregar
+            // 
+            btnAgregar.Location = new Point(790, 270);
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.Size = new Size(131, 39);
+            btnAgregar.TabIndex = 4;
+            btnAgregar.Text = "Agregar";
+            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
+            // 
+            // btnCerrar
+            // 
+            btnCerrar.Location = new Point(927, 270);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(131, 39);
+            btnCerrar.TabIndex = 5;
+            btnCerrar.Text = "Cerrar";
+            btnCerrar.UseVisualStyleBackColor = true;
+            btnCerrar.Click += btnCerrar_Click;
+            // 
+            // SeleccionArticulo
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1070, 321);
+            Controls.Add(btnCerrar);
+            Controls.Add(btnAgregar);
+            Controls.Add(btnBuscar);
+            Controls.Add(label1);
+            Controls.Add(txtArticuloBusqueda);
+            Controls.Add(dgvArticulos);
+            Name = "SeleccionArticulo";
+            Text = "SeleccionArticulo";
+            Load += SeleccionArticulo_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvArticulos).EndInit();
+            dgvArticulos.CellValueChanged += dgvArticulos_CellValueChanged;
+            dgvArticulos.CurrentCellDirtyStateChanged += dgvArticulos_CurrentCellDirtyStateChanged;
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private DataGridView dgvArticulos;
+        private TextBox txtArticuloBusqueda;
+        private Label label1;
+        private Button btnBuscar;
+        private DataGridViewTextBoxColumn Id;
+        private DataGridViewTextBoxColumn Articulo;
+        private DataGridViewTextBoxColumn Marca;
+        private DataGridViewTextBoxColumn Unidad;
+        private DataGridViewTextBoxColumn Medida;
+        private DataGridViewTextBoxColumn Lote;
+        private DataGridViewTextBoxColumn Codigo;
+        private DataGridViewTextBoxColumn Stock;
+        private DataGridViewTextBoxColumn CostoUnitario;
+        private DataGridViewTextBoxColumn Caducidad;
+        private DataGridViewCheckBoxColumn Seleccionar;
+        private Button btnAgregar;
+        private Button btnCerrar;
+    }
+
+    public partial class SeleccionArticulo : Form
+    {
+        private readonly IArticuloService articuloService;
+        private readonly List<ArticuloInventarioDTO> todosLosArticulos = new();
+        private readonly HashSet<string> clavesSeleccionadas = new();
+        private ProgressBar? prog;
+
+        public List<ArticuloInventarioDTO> ArticulosSeleccionados { get; private set; } = new();
+
+        public SeleccionArticulo(IArticuloService articuloService)
+        {
+            InitializeComponent();
+            this.articuloService = articuloService;
+            ConfigurarTabla();
+        }
+
+        private async void SeleccionArticulo_Load(object sender, EventArgs e)
+        {
+            await CargarArticulos();
+        }
+
+        private void ConfigurarTabla()
+        {
+            dgvArticulos.ReadOnly = false;
+            dgvArticulos.Columns["CostoUnitario"].DefaultCellStyle.Format = "N2";
+            dgvArticulos.Columns["CostoUnitario"].DefaultCellStyle.FormatProvider = CultureInfo.CurrentCulture;
+            foreach (DataGridViewColumn columna in dgvArticulos.Columns)
+            {
+                columna.ReadOnly = columna.Name != "Seleccionar";
+            }
+        }
+
+        private async Task CargarArticulos()
+        {
+            prog = new ProgressBar();
+            try
+            {
+                prog.Show();
+                var articulos = await articuloService.ListarTodosArticulos(false);
+                todosLosArticulos.Clear();
+                todosLosArticulos.AddRange(articulos ?? new List<ArticuloInventarioDTO>());
+                AplicarFiltro();
+
+                if (todosLosArticulos.Count == 0)
+                {
+                    MessageBox.Show("No se encontraron artículos de inventario.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"No se pudieron cargar los artículos.\n\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                prog.Hide();
+                prog.Dispose();
+                prog = null;
+            }
+        }
+
+        private void AplicarFiltro()
+        {
+            string filtro = txtArticuloBusqueda.Text.Trim();
+            var articulos = string.IsNullOrWhiteSpace(filtro)
+                ? todosLosArticulos
+                : todosLosArticulos.Where(a =>
+                    (a.Articulo?.Nombre ?? string.Empty).Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
+                    a.NumeroLote.Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
+                    a.Codigo.Contains(filtro, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            dgvArticulos.Rows.Clear();
+            foreach (var articulo in articulos)
+            {
+                int fila = dgvArticulos.Rows.Add(
+                    articulo.IdArticulo,
+                    articulo.Articulo?.Nombre ?? string.Empty,
+                    articulo.Articulo?.MarcaDTO?.Nombre ?? string.Empty,
+                    articulo.Articulo?.UnidadMedidaDto?.Nombre ?? string.Empty,
+                    articulo.Articulo?.UnidadValor?.ToString() ?? string.Empty,
+                    articulo.NumeroLote,
+                    articulo.Codigo,
+                    articulo.StockDisponible,
+                    articulo.CostoUnitario,
+                    articulo.FechaExpiracion?.ToString("dd/MM/yyyy") ?? string.Empty,
+                    clavesSeleccionadas.Contains(ObtenerClave(articulo)));
+
+                dgvArticulos.Rows[fila].Tag = articulo;
+                if (articulo.CostoUnitario == 0)
+                {
+                    dgvArticulos.Rows[fila].DefaultCellStyle.BackColor = Color.MistyRose;
+                    dgvArticulos.Rows[fila].Cells["CostoUnitario"].ToolTipText = "El endpoint devolvió CostoUnitario = 0.";
+                }
+            }
+        }
+
+        private static string ObtenerClave(ArticuloInventarioDTO articulo)
+        {
+            return $"{articulo.IdArticulo}|{articulo.NumeroLote}|{articulo.Codigo}";
+        }
+
+        private void dgvArticulos_CurrentCellDirtyStateChanged(object? sender, EventArgs e)
+        {
+            if (dgvArticulos.IsCurrentCellDirty)
+            {
+                dgvArticulos.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        private void dgvArticulos_CellValueChanged(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || dgvArticulos.Columns[e.ColumnIndex].Name != "Seleccionar")
+            {
+                return;
+            }
+
+            if (dgvArticulos.Rows[e.RowIndex].Tag is not ArticuloInventarioDTO articulo)
+            {
+                return;
+            }
+
+            string clave = ObtenerClave(articulo);
+            bool seleccionado = Convert.ToBoolean(dgvArticulos.Rows[e.RowIndex].Cells["Seleccionar"].Value ?? false);
+            if (seleccionado)
+            {
+                clavesSeleccionadas.Add(clave);
+            }
+            else
+            {
+                clavesSeleccionadas.Remove(clave);
+            }
+        }
+
+        private void txtArticuloBusqueda_TextChanged(object? sender, EventArgs e)
+        {
+            AplicarFiltro();
+        }
+
+        private void btnBuscar_Click(object? sender, EventArgs e)
+        {
+            AplicarFiltro();
+        }
+
+        private void btnAgregar_Click(object? sender, EventArgs e)
+        {
+            prog = new ProgressBar();
+            try
+            {
+                prog.Show();
+                ArticulosSeleccionados = todosLosArticulos
+                    .Where(a => clavesSeleccionadas.Contains(ObtenerClave(a)))
+                    .ToList();
+
+                if (ArticulosSeleccionados.Count == 0)
+                {
+                    MessageBox.Show("Debe seleccionar al menos un artículo.", "Dato requerido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var articulosSinCosto = ArticulosSeleccionados
+                    .Where(a => a.CostoUnitario == 0)
+                    .Select(a => a.Articulo?.Nombre ?? $"Artículo {a.IdArticulo}")
+                    .ToList();
+                if (articulosSinCosto.Count > 0)
+                {
+                    DialogResult confirmar = MessageBox.Show(
+                        $"Los siguientes artículos tienen CostoUnitario igual a 0:\n{string.Join("\n", articulosSinCosto)}\n\n¿Desea importarlos de todas formas?",
+                        "Costo unitario en cero",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning);
+                    if (confirmar != DialogResult.Yes)
+                    {
+                        return;
+                    }
+                }
+
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            finally
+            {
+                prog.Hide();
+                prog.Dispose();
+                prog = null;
+            }
+        }
+
+        private void btnCerrar_Click(object? sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
+        }
+    }
+
+```

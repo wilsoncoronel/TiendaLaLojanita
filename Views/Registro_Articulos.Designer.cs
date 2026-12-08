@@ -82,14 +82,6 @@
             txtArticulo = new TextBox();
             label14 = new Label();
             dgvArticulos = new DataGridView();
-            groupBox5 = new GroupBox();
-            lblFecha = new Label();
-            lblUser = new Label();
-            groupBox6 = new GroupBox();
-            lblArchivo = new Label();
-            btnAbrirArchivo = new Button();
-            ofdArticulos = new OpenFileDialog();
-            toolTip1 = new ToolTip(components);
             Id = new DataGridViewTextBoxColumn();
             Articulo = new DataGridViewTextBoxColumn();
             Descripcion = new DataGridViewTextBoxColumn();
@@ -111,6 +103,14 @@
             ValorUnidad = new DataGridViewTextBoxColumn();
             Editar = new DataGridViewImageColumn();
             ActivarDesactivar = new DataGridViewImageColumn();
+            groupBox5 = new GroupBox();
+            lblFecha = new Label();
+            lblUser = new Label();
+            groupBox6 = new GroupBox();
+            lblArchivo = new Label();
+            btnAbrirArchivo = new Button();
+            ofdArticulos = new OpenFileDialog();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvImpuestosArticulos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudUnidadValor).BeginInit();
@@ -126,7 +126,6 @@
             // 
             // groupBox1
             // 
-            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(btnAgregarImpuesto);
             groupBox1.Controls.Add(dgvImpuestosArticulos);
             groupBox1.Controls.Add(cbxImpuestos);
@@ -282,6 +281,7 @@
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(76, 43);
             btnCancelar.TabIndex = 21;
+            toolTip1.SetToolTip(btnCancelar, "Cancela y limpia la venta..");
             btnCancelar.UseVisualStyleBackColor = true;
             btnCancelar.Click += btnCancelar_Click;
             // 
@@ -292,6 +292,7 @@
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(76, 43);
             btnGuardar.TabIndex = 20;
+            toolTip1.SetToolTip(btnGuardar, "Guarda los datos del artículo...");
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
@@ -611,7 +612,7 @@
             // 
             // dgvArticulos
             // 
-            dgvArticulos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvArticulos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Descripcion, Papeleria, IdMarca, Marca, IdTipoArticulo, TipoArticulo, IdPorcentaje, Porcentaje, Estado, FechaCreacion, FechaActualizacion, PrecioCompra, ImpuestosValor, PrecioFinalCompra, PrecioVenta, Unidad, ValorUnidad, Editar, ActivarDesactivar });
             dgvArticulos.Location = new Point(6, 71);
@@ -619,74 +620,6 @@
             dgvArticulos.Size = new Size(1596, 290);
             dgvArticulos.TabIndex = 0;
             dgvArticulos.CellClick += dgvArticulos_CellClick;
-            // 
-            // groupBox5
-            // 
-            groupBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            groupBox5.Controls.Add(lblFecha);
-            groupBox5.Controls.Add(lblUser);
-            groupBox5.Location = new Point(1235, 9);
-            groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(383, 100);
-            groupBox5.TabIndex = 4;
-            groupBox5.TabStop = false;
-            groupBox5.Text = "Usuario Actual";
-            // 
-            // lblFecha
-            // 
-            lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(21, 58);
-            lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(0, 15);
-            lblFecha.TabIndex = 1;
-            // 
-            // lblUser
-            // 
-            lblUser.AutoSize = true;
-            lblUser.Location = new Point(16, 28);
-            lblUser.Name = "lblUser";
-            lblUser.Size = new Size(0, 15);
-            lblUser.TabIndex = 0;
-            // 
-            // groupBox6
-            // 
-            groupBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            groupBox6.Controls.Add(lblArchivo);
-            groupBox6.Controls.Add(btnAbrirArchivo);
-            groupBox6.Location = new Point(1235, 114);
-            groupBox6.Name = "groupBox6";
-            groupBox6.Size = new Size(383, 116);
-            groupBox6.TabIndex = 5;
-            groupBox6.TabStop = false;
-            groupBox6.Text = "Ingreso por Archivo";
-            // 
-            // lblArchivo
-            // 
-            lblArchivo.AutoSize = true;
-            lblArchivo.Location = new Point(13, 81);
-            lblArchivo.Name = "lblArchivo";
-            lblArchivo.Size = new Size(77, 15);
-            lblArchivo.TabIndex = 1;
-            lblArchivo.Text = "Abrir Archivo";
-            // 
-            // btnAbrirArchivo
-            // 
-            btnAbrirArchivo.Image = (Image)resources.GetObject("btnAbrirArchivo.Image");
-            btnAbrirArchivo.Location = new Point(87, 16);
-            btnAbrirArchivo.Name = "btnAbrirArchivo";
-            btnAbrirArchivo.Size = new Size(219, 42);
-            btnAbrirArchivo.TabIndex = 0;
-            btnAbrirArchivo.UseVisualStyleBackColor = true;
-            btnAbrirArchivo.Click += btnAbrirArchivo_Click;
-            // 
-            // ofdArticulos
-            // 
-            ofdArticulos.FileName = "archivoArticulos";
-            ofdArticulos.Filter = "Archivos Excel (*.xlsx)|*.xlsx";
-            // 
-            // toolTip1
-            // 
-            toolTip1.Tag = "Agregar Marcas/Tipos/Impuestos";
             // 
             // Id
             // 
@@ -800,6 +733,75 @@
             ActivarDesactivar.HeaderText = "Activar/Desactivar";
             ActivarDesactivar.Image = (Image)resources.GetObject("ActivarDesactivar.Image");
             ActivarDesactivar.Name = "ActivarDesactivar";
+            // 
+            // groupBox5
+            // 
+            groupBox5.Anchor = AnchorStyles.Top;
+            groupBox5.Controls.Add(lblFecha);
+            groupBox5.Controls.Add(lblUser);
+            groupBox5.Location = new Point(1235, 9);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(383, 100);
+            groupBox5.TabIndex = 4;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Usuario Actual";
+            // 
+            // lblFecha
+            // 
+            lblFecha.AutoSize = true;
+            lblFecha.Location = new Point(21, 58);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(0, 15);
+            lblFecha.TabIndex = 1;
+            // 
+            // lblUser
+            // 
+            lblUser.AutoSize = true;
+            lblUser.Location = new Point(16, 28);
+            lblUser.Name = "lblUser";
+            lblUser.Size = new Size(0, 15);
+            lblUser.TabIndex = 0;
+            // 
+            // groupBox6
+            // 
+            groupBox6.Anchor = AnchorStyles.Top;
+            groupBox6.Controls.Add(lblArchivo);
+            groupBox6.Controls.Add(btnAbrirArchivo);
+            groupBox6.Location = new Point(1235, 114);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Size = new Size(383, 116);
+            groupBox6.TabIndex = 5;
+            groupBox6.TabStop = false;
+            groupBox6.Text = "Ingreso por Archivo";
+            // 
+            // lblArchivo
+            // 
+            lblArchivo.AutoSize = true;
+            lblArchivo.Location = new Point(13, 81);
+            lblArchivo.Name = "lblArchivo";
+            lblArchivo.Size = new Size(77, 15);
+            lblArchivo.TabIndex = 1;
+            lblArchivo.Text = "Abrir Archivo";
+            // 
+            // btnAbrirArchivo
+            // 
+            btnAbrirArchivo.Image = (Image)resources.GetObject("btnAbrirArchivo.Image");
+            btnAbrirArchivo.Location = new Point(87, 16);
+            btnAbrirArchivo.Name = "btnAbrirArchivo";
+            btnAbrirArchivo.Size = new Size(219, 42);
+            btnAbrirArchivo.TabIndex = 0;
+            toolTip1.SetToolTip(btnAbrirArchivo, "Registro por archivo de excel de artículos...");
+            btnAbrirArchivo.UseVisualStyleBackColor = true;
+            btnAbrirArchivo.Click += btnAbrirArchivo_Click;
+            // 
+            // ofdArticulos
+            // 
+            ofdArticulos.FileName = "archivoArticulos";
+            ofdArticulos.Filter = "Archivos Excel (*.xlsx)|*.xlsx";
+            // 
+            // toolTip1
+            // 
+            toolTip1.Tag = "Agregar Marcas/Tipos/Impuestos";
             // 
             // Registro_Articulos
             // 

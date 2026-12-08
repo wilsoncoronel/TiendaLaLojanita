@@ -318,72 +318,72 @@ namespace TiendaLaLojanita.Views
         private async Task<int> CrearCompra()
         {
             int idCompra = 0;
-                CompraCreacionDTO compraCreacionDTO = new CompraCreacionDTO();
-                compraCreacionDTO.IdProveedor = this.IdProveedor; // Reemplazar con el ID real del proveedor
-                if(txtDocumento.Text == "")
+            CompraCreacionDTO compraCreacionDTO = new CompraCreacionDTO();
+            compraCreacionDTO.IdProveedor = this.IdProveedor; // Reemplazar con el ID real del proveedor
+            if (txtDocumento.Text == "")
+            {
+                var resp = ConfirmaAccion("El campo Documento esta vacio, si no ingresa el documento el sistema generara uno automáticamente, desea continuar?");
+                if (!resp)
                 {
-                    var resp = ConfirmaAccion("El campo Documento esta vacio, si no ingresa el documento el sistema generara uno automáticamente, desea continuar?");
-                    if (!resp)
-                    {
-                        return 0;
-                    }
-
-                    compraCreacionDTO.Documento = "";
-                }
-                else
-                {
-                    compraCreacionDTO.Documento = this.txtDocumento.Text;
-                }
-                compraCreacionDTO.FechaCompra = this.dtpCompra.Value;
-                compraCreacionDTO.IdEstado = Convert.ToInt32(this.cbxEstadoCompra.SelectedValue); // Estado "Pendiente" por defecto
-                compraCreacionDTO.EstadoVisual = true; // Estado visual "Activo" por defecto
-                compraCreacionDTO.IdUsuarioCreador = this.Sesion.Id; // Reemplazar con el ID real del usuario creador
-                compraCreacionDTO.IdCredito = this.idCreditoSeleccionado;
-                compraCreacionDTO.DetalleComprasCreacionDto = new List<DetalleCompraCreacionDTO>();
-                var transaccionCompra = this.ListaTransacciones.FirstOrDefault(t =>
-                    string.Equals(t.Nombre, "COMPRA", StringComparison.OrdinalIgnoreCase));
-                if (transaccionCompra is null)
-                {
-                    MessageBox.Show(
-                        "No se encontró configurada la transacción de compra.",
-                        "Configuración incompleta",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
                     return 0;
                 }
 
-                compraCreacionDTO.IdTransaccion = transaccionCompra.Id;
-                foreach (DataGridViewRow row in dgvDetalleCompra.Rows)
-                {
-                    if (row.IsNewRow) continue; // Saltar la fila nueva
-                    DetalleCompraCreacionDTO detalle = new DetalleCompraCreacionDTO
-                    {
-                        NumeroLote = row.Cells["Lote"].Value?.ToString(),
-                        Codigo = row.Cells["Codigo"].Value?.ToString(),
-                        IdArticulo = Convert.ToInt32(row.Cells["IdArticulo"].Value),
-                        Cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value),
-                        ValorCompra = Convert.ToDecimal(row.Cells["ValorCompra"].Value),
-                        ValorVenta = Convert.ToDecimal(row.Cells["ValorVenta"].Value),
-                        Impuestos = ObtenerImpuestosParaArticulo(Convert.ToInt32(row.Cells["IdArticulo"].Value)),
-                        ValorTotal = Convert.ToDecimal(row.Cells["ValorTotal"].Value),
-                        Descripcion = row.Cells["Descripcion"].Value?.ToString(),
-                        FechaExpiracion = row.Cells["FechaExpiracion"].Value != null ? DateOnly.FromDateTime(Convert.ToDateTime(row.Cells["FechaExpiracion"].Value)) : null
-                    };
-                    compraCreacionDTO.DetalleComprasCreacionDto.Add(detalle);
-                }
-                var validator = new CompraValidator();
-                ValidationResult result = validator.Validate(compraCreacionDTO);
+                compraCreacionDTO.Documento = "";
+            }
+            else
+            {
+                compraCreacionDTO.Documento = this.txtDocumento.Text;
+            }
+            compraCreacionDTO.FechaCompra = this.dtpCompra.Value;
+            compraCreacionDTO.IdEstado = Convert.ToInt32(this.cbxEstadoCompra.SelectedValue); // Estado "Pendiente" por defecto
+            compraCreacionDTO.EstadoVisual = true; // Estado visual "Activo" por defecto
+            compraCreacionDTO.IdUsuarioCreador = this.Sesion.Id; // Reemplazar con el ID real del usuario creador
+            compraCreacionDTO.IdCredito = this.idCreditoSeleccionado;
+            compraCreacionDTO.DetalleComprasCreacionDto = new List<DetalleCompraCreacionDTO>();
+            var transaccionCompra = this.ListaTransacciones.FirstOrDefault(t =>
+                string.Equals(t.Nombre, "COMPRA", StringComparison.OrdinalIgnoreCase));
+            if (transaccionCompra is null)
+            {
+                MessageBox.Show(
+                    "No se encontró configurada la transacción de compra.",
+                    "Configuración incompleta",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return 0;
+            }
 
-                if (!result.IsValid)
+            compraCreacionDTO.IdTransaccion = transaccionCompra.Id;
+            foreach (DataGridViewRow row in dgvDetalleCompra.Rows)
+            {
+                if (row.IsNewRow) continue; // Saltar la fila nueva
+                DetalleCompraCreacionDTO detalle = new DetalleCompraCreacionDTO
                 {
-                    string errores = string.Join("\n", result.Errors.Select(e => e.ErrorMessage));
-                    MessageBox.Show($"Errores de validación:\n{errores}", "Error de Validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-                else
-                {
-                    idCompra = await this.compraService.RegistrarCompra(compraCreacionDTO);
-                    return idCompra;
-                }
+                    NumeroLote = row.Cells["Lote"].Value?.ToString(),
+                    Codigo = row.Cells["Codigo"].Value?.ToString(),
+                    IdArticulo = Convert.ToInt32(row.Cells["IdArticulo"].Value),
+                    Cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value),
+                    ValorCompra = Convert.ToDecimal(row.Cells["ValorCompra"].Value),
+                    ValorVenta = Convert.ToDecimal(row.Cells["ValorVenta"].Value),
+                    Impuestos = ObtenerImpuestosParaArticulo(Convert.ToInt32(row.Cells["IdArticulo"].Value)),
+                    ValorTotal = Convert.ToDecimal(row.Cells["ValorTotal"].Value),
+                    Descripcion = row.Cells["Descripcion"].Value?.ToString(),
+                    FechaExpiracion = row.Cells["FechaExpiracion"].Value != null ? DateOnly.FromDateTime(Convert.ToDateTime(row.Cells["FechaExpiracion"].Value)) : null
+                };
+                compraCreacionDTO.DetalleComprasCreacionDto.Add(detalle);
+            }
+            var validator = new CompraValidator();
+            ValidationResult result = validator.Validate(compraCreacionDTO);
+
+            if (!result.IsValid)
+            {
+                string errores = string.Join("\n", result.Errors.Select(e => e.ErrorMessage));
+                MessageBox.Show($"Errores de validación:\n{errores}", "Error de Validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                idCompra = await this.compraService.RegistrarCompra(compraCreacionDTO);
+                return idCompra;
+            }
             return idCompra;
         }
 
@@ -1573,6 +1573,94 @@ namespace TiendaLaLojanita.Views
             if (teniaCredito)
             {
                 this.CalcularTotales();
+            }
+        }
+
+        private void cargarArticlosSeleccionados(List<ArticuloInventarioDTO> articulosSeleccionados)
+        {
+            if (articulosSeleccionados is null || articulosSeleccionados.Count == 0)
+            {
+                return;
+            }
+
+            var articulosDuplicados = new List<string>();
+            foreach (var articuloInventario in articulosSeleccionados)
+            {
+                var articulo = articuloInventario.Articulo;
+                bool yaExiste = dgvDetalleCompra.Rows.Cast<DataGridViewRow>()
+                    .Where(row => !row.IsNewRow)
+                    .Any(row =>
+                        Convert.ToInt32(row.Cells["IdArticulo"].Value ?? 0) == articuloInventario.IdArticulo &&
+                        string.Equals(row.Cells["Lote"].Value?.ToString() ?? string.Empty, articuloInventario.NumeroLote, StringComparison.OrdinalIgnoreCase) &&
+                        string.Equals(row.Cells["Codigo"].Value?.ToString() ?? string.Empty, articuloInventario.Codigo, StringComparison.OrdinalIgnoreCase));
+
+                if (yaExiste)
+                {
+                    articulosDuplicados.Add(articulo.Nombre);
+                    continue;
+                }
+
+                CargarListaImpuestosDetalles(articulo);
+                var impuestosArticulo = new List<ImpuestoCalculadoDTO>();
+                foreach (var impuestoDto in articulo.ArticulosImpuestosDTO)
+                {
+                    var impuesto = new ImpuestoCalculadoDTO
+                    {
+                        IdArticulo = articulo.Id,
+                        IdImpuesto = impuestoDto.ImpuestoDTO.Id,
+                        NombreImpuesto = impuestoDto.ImpuestoDTO.Nombre,
+                        IdTipoCalculo = impuestoDto.ImpuestoDTO.IdTipoCalculo,
+                        ValorCompra = articuloInventario.CostoUnitario,
+                        ValorVenta = articulo.ValorVenta,
+                        ValorConfigurado = impuestoDto.ImpuestoDTO.Valor,
+                        Cantidad = 1
+                    };
+
+                    impuesto.ValorImpuesto = CalcularImpuestos.Calcular(
+                        impuesto.IdTipoCalculo,
+                        impuesto.ValorCompra,
+                        impuesto.Cantidad,
+                        impuesto.ValorConfigurado,
+                        ListaTipoImpuestoDTO);
+                    impuestosArticulo.Add(impuesto);
+                }
+
+                listaImpuestos[articulo.Id] = impuestosArticulo;
+                decimal totalImpuestos = impuestosArticulo.Sum(impuesto => impuesto.ValorImpuesto);
+                dgvDetalleCompra.Rows.Add(
+                    contador++,
+                    0,
+                    articulo.Id,
+                    articuloInventario.NumeroLote,
+                    articuloInventario.Codigo,
+                    articulo.Nombre,
+                    articulo.Descripcion,
+                    1,
+                    articuloInventario.CostoUnitario,
+                    articulo.ValorVenta,
+                    articuloInventario.CostoUnitario + totalImpuestos,
+                    articuloInventario.FechaExpiracion?.ToString("dd/MM/yyyy") ?? string.Empty);
+            }
+
+            CalcularTotales();
+
+            if (articulosDuplicados.Count > 0)
+            {
+                MessageBox.Show(
+                    $"Los siguientes artículos ya estaban agregados y no se duplicaron:\n{string.Join("\n", articulosDuplicados)}",
+                    "Artículos repetidos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+        }
+
+        private void btnSeleccionArticulos_Click(object sender, EventArgs e)
+        {
+            using SeleccionArticulo articulosSeleccion = new SeleccionArticulo(articuloService);
+            articulosSeleccion.StartPosition = FormStartPosition.CenterScreen;
+            if (articulosSeleccion.ShowDialog() == DialogResult.OK)
+            {
+                cargarArticlosSeleccionados(articulosSeleccion.ArticulosSeleccionados);
             }
         }
     }

@@ -78,6 +78,7 @@
             groupBox3 = new GroupBox();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btnSeleccionArticulos = new Button();
             btnRecargarArticulos = new Button();
             groupBox5 = new GroupBox();
             dgvTotales = new DataGridView();
@@ -544,6 +545,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(btnSeleccionArticulos);
             tabPage1.Controls.Add(btnRecargarArticulos);
             tabPage1.Controls.Add(groupBox5);
             tabPage1.Controls.Add(btnBuscar);
@@ -558,10 +560,20 @@
             tabPage1.Text = "Detalle Compra";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // btnSeleccionArticulos
+            // 
+            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
+            btnSeleccionArticulos.Location = new Point(634, 15);
+            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
+            btnSeleccionArticulos.Size = new Size(75, 34);
+            btnSeleccionArticulos.TabIndex = 11;
+            btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
+            // 
             // btnRecargarArticulos
             // 
             btnRecargarArticulos.Image = (Image)resources.GetObject("btnRecargarArticulos.Image");
-            btnRecargarArticulos.Location = new Point(549, 21);
+            btnRecargarArticulos.Location = new Point(711, 16);
             btnRecargarArticulos.Name = "btnRecargarArticulos";
             btnRecargarArticulos.Size = new Size(77, 33);
             btnRecargarArticulos.TabIndex = 10;
@@ -623,7 +635,7 @@
             // btnBuscar
             // 
             btnBuscar.Image = (Image)resources.GetObject("btnBuscar.Image");
-            btnBuscar.Location = new Point(465, 20);
+            btnBuscar.Location = new Point(557, 15);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(75, 34);
             btnBuscar.TabIndex = 8;
@@ -632,17 +644,17 @@
             // 
             // txtArticuloBusqueda
             // 
-            txtArticuloBusqueda.Location = new Point(108, 26);
+            txtArticuloBusqueda.Location = new Point(73, 21);
             txtArticuloBusqueda.Name = "txtArticuloBusqueda";
             txtArticuloBusqueda.PlaceholderText = "Artículo/Código";
-            txtArticuloBusqueda.Size = new Size(325, 23);
+            txtArticuloBusqueda.Size = new Size(465, 23);
             txtArticuloBusqueda.TabIndex = 7;
             txtArticuloBusqueda.KeyDown += txtArticuloBusqueda_KeyDown_1;
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new Point(22, 29);
+            label10.Location = new Point(14, 24);
             label10.Name = "label10";
             label10.Size = new Size(45, 15);
             label10.TabIndex = 6;
@@ -650,6 +662,7 @@
             // 
             // dgvDetalleCompra
             // 
+            dgvDetalleCompra.AllowUserToAddRows = false;
             dgvDetalleCompra.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvDetalleCompra.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDetalleCompra.Columns.AddRange(new DataGridViewColumn[] { Id, IdCompra, IdArticulo, Lote, Codigo, Articulo, Descripcion, Cantidad, ValorCompra, ValorVenta, ValorTotal, FechaExpiracion, Eliminar });
@@ -862,5 +875,6 @@
         private DataGridViewTextBoxColumn FechaExpiracion;
         private DataGridViewImageColumn Eliminar;
         private Button btnCreditosProveedor;
+        private Button btnSeleccionArticulos;
     }
 }
