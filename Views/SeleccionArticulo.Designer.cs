@@ -45,6 +45,8 @@
             btnBuscar = new Button();
             btnAgregar = new Button();
             btnCerrar = new Button();
+            label2 = new Label();
+            txtArticulosSeleccionados = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvArticulos).BeginInit();
             SuspendLayout();
             // 
@@ -56,9 +58,10 @@
             dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Marca, Unidad, Medida, Lote, Codigo, Stock, CostoUnitario, Caducidad, Seleccionar });
             dgvArticulos.Location = new Point(12, 48);
             dgvArticulos.Name = "dgvArticulos";
-            dgvArticulos.ReadOnly = false;
             dgvArticulos.Size = new Size(1045, 216);
             dgvArticulos.TabIndex = 0;
+            dgvArticulos.CellValueChanged += dgvArticulos_CellValueChanged;
+            dgvArticulos.CurrentCellDirtyStateChanged += dgvArticulos_CurrentCellDirtyStateChanged;
             // 
             // Id
             // 
@@ -124,7 +127,6 @@
             // 
             Seleccionar.HeaderText = "Seleccionar";
             Seleccionar.Name = "Seleccionar";
-            Seleccionar.ReadOnly = false;
             Seleccionar.Resizable = DataGridViewTriState.True;
             Seleccionar.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
@@ -175,11 +177,31 @@
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(790, 15);
+            label2.Name = "label2";
+            label2.Size = new Size(108, 15);
+            label2.TabIndex = 6;
+            label2.Text = "Cantidad Artículos:";
+            // 
+            // txtArticulosSeleccionados
+            // 
+            txtArticulosSeleccionados.Enabled = false;
+            txtArticulosSeleccionados.Location = new Point(904, 12);
+            txtArticulosSeleccionados.Name = "txtArticulosSeleccionados";
+            txtArticulosSeleccionados.Size = new Size(100, 23);
+            txtArticulosSeleccionados.TabIndex = 7;
+            txtArticulosSeleccionados.Text = "0";
+            // 
             // SeleccionArticulo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1070, 321);
+            Controls.Add(txtArticulosSeleccionados);
+            Controls.Add(label2);
             Controls.Add(btnCerrar);
             Controls.Add(btnAgregar);
             Controls.Add(btnBuscar);
@@ -190,8 +212,6 @@
             Text = "SeleccionArticulo";
             Load += SeleccionArticulo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvArticulos).EndInit();
-            dgvArticulos.CellValueChanged += dgvArticulos_CellValueChanged;
-            dgvArticulos.CurrentCellDirtyStateChanged += dgvArticulos_CurrentCellDirtyStateChanged;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -215,5 +235,7 @@
         private DataGridViewCheckBoxColumn Seleccionar;
         private Button btnAgregar;
         private Button btnCerrar;
+        private Label label2;
+        private TextBox txtArticulosSeleccionados;
     }
 }

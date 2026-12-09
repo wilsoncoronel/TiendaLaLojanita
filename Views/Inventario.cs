@@ -61,10 +61,6 @@ namespace TiendaLaLojanita.Views
         private async void CargarDatosIniciales()
         {
             this.ListaTranInv = await this.inventarioService.ListaTransaccionesInventario();
-            this.cbxTransaccion.Items.Clear();
-            this.cbxTransaccion.DataSource = this.ListaTranInv;
-            this.cbxTransaccion.DisplayMember = "Nombre";
-            this.cbxTransaccion.ValueMember = "Id";
 
 
             AutoCompleteStringCollection collecion = new AutoCompleteStringCollection();
@@ -75,17 +71,6 @@ namespace TiendaLaLojanita.Views
             lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
             lblUser.Text = Sesion.Usuario;
         }
-
-        private async Task<int> CrearTransaccionCompraDB(CompraCreacionDTO compra)
-        {
-            var resp = await this.compraService.RegistrarCompra(compra);
-            return resp;
-        }
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private async void CargarListaInventario()
         {
             DateOnly fechaIni = DateOnly.FromDateTime(this.dtpFechaInicio.Value);

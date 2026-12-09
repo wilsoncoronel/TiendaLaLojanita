@@ -113,6 +113,7 @@
             btnPagos = new Button();
             menuStrip1 = new MenuStrip();
             btnReportes = new Button();
+            btnSeleccionArticulos = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             tabControl1.SuspendLayout();
@@ -326,6 +327,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(btnSeleccionArticulos);
             tabPage1.Controls.Add(btnRecargarArticulos);
             tabPage1.Controls.Add(btnBusquedaArticulo);
             tabPage1.Controls.Add(dgvDetallesVenta);
@@ -343,7 +345,7 @@
             // btnRecargarArticulos
             // 
             btnRecargarArticulos.Image = (Image)resources.GetObject("btnRecargarArticulos.Image");
-            btnRecargarArticulos.Location = new Point(677, 13);
+            btnRecargarArticulos.Location = new Point(751, 12);
             btnRecargarArticulos.Name = "btnRecargarArticulos";
             btnRecargarArticulos.Size = new Size(49, 39);
             btnRecargarArticulos.TabIndex = 16;
@@ -868,6 +870,16 @@
             btnReportes.UseVisualStyleBackColor = true;
             btnReportes.Click += btnReportes_Click;
             // 
+            // btnSeleccionArticulos
+            // 
+            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
+            btnSeleccionArticulos.Location = new Point(670, 13);
+            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
+            btnSeleccionArticulos.Size = new Size(75, 39);
+            btnSeleccionArticulos.TabIndex = 17;
+            btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
+            // 
             // Registro_Ventas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1001,5 +1013,6 @@
         private Button btnPagos;
         private MenuStrip menuStrip1;
         private Button btnReportes;
+        private Button btnSeleccionArticulos;
     }
 }

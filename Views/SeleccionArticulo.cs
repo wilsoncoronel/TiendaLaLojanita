@@ -9,16 +9,18 @@ namespace TiendaLaLojanita.Views
     public partial class SeleccionArticulo : Form
     {
         private readonly IArticuloService articuloService;
+        private readonly bool esVenta;
         private readonly List<ArticuloInventarioDTO> todosLosArticulos = new();
         private readonly HashSet<string> clavesSeleccionadas = new();
         private ProgressBar? prog;
 
         public List<ArticuloInventarioDTO> ArticulosSeleccionados { get; private set; } = new();
 
-        public SeleccionArticulo(IArticuloService articuloService)
+        public SeleccionArticulo(IArticuloService articuloService, bool esVenta = false)
         {
             InitializeComponent();
             this.articuloService = articuloService;
+            this.esVenta = esVenta;
             ConfigurarTabla();
         }
 
@@ -30,6 +32,7 @@ namespace TiendaLaLojanita.Views
         private void ConfigurarTabla()
         {
             dgvArticulos.ReadOnly = false;
+            dgvArticulos.Columns["CostoUnitario"].HeaderText = esVenta ? "Valor venta" : "Costo unitario";
             dgvArticulos.Columns["CostoUnitario"].DefaultCellStyle.Format = "N2";
             dgvArticulos.Columns["CostoUnitario"].DefaultCellStyle.FormatProvider = CultureInfo.CurrentCulture;
             foreach (DataGridViewColumn columna in dgvArticulos.Columns)
@@ -44,7 +47,7 @@ namespace TiendaLaLojanita.Views
             try
             {
                 prog.Show();
-                var articulos = await articuloService.ListarTodosArticulos(false);
+                var articulos = await articuloService.ListarTodosArticulos(esVenta);
                 todosLosArticulos.Clear();
                 todosLosArticulos.AddRange(articulos ?? new List<ArticuloInventarioDTO>());
                 AplicarFiltro();
@@ -60,8 +63,8 @@ namespace TiendaLaLojanita.Views
             }
             finally
             {
-                prog.Hide();
-                prog.Dispose();
+                prog?.Hide();
+                prog?.Dispose();
                 prog = null;
             }
         }
@@ -88,22 +91,31 @@ namespace TiendaLaLojanita.Views
                     articulo.NumeroLote,
                     articulo.Codigo,
                     articulo.StockDisponible,
-                    articulo.CostoUnitario,
+                    esVenta ? articulo.Articulo?.ValorVenta ?? 0 : articulo.CostoUnitario,
                     articulo.FechaExpiracion?.ToString("dd/MM/yyyy") ?? string.Empty,
                     clavesSeleccionadas.Contains(ObtenerClave(articulo)));
 
                 dgvArticulos.Rows[fila].Tag = articulo;
-                if (articulo.CostoUnitario == 0)
+                if ((esVenta ? articulo.Articulo?.ValorVenta ?? 0 : articulo.CostoUnitario) == 0)
                 {
                     dgvArticulos.Rows[fila].DefaultCellStyle.BackColor = Color.MistyRose;
-                    dgvArticulos.Rows[fila].Cells["CostoUnitario"].ToolTipText = "El endpoint devolvió CostoUnitario = 0.";
+                    dgvArticulos.Rows[fila].Cells["CostoUnitario"].ToolTipText = esVenta
+                        ? "El artículo no tiene ValorVenta configurado."
+                        : "El endpoint devolvió CostoUnitario = 0.";
                 }
             }
+
+            ActualizarContadorArticulosSeleccionados();
         }
 
         private static string ObtenerClave(ArticuloInventarioDTO articulo)
         {
             return $"{articulo.IdArticulo}|{articulo.NumeroLote}|{articulo.Codigo}";
+        }
+
+        private void ActualizarContadorArticulosSeleccionados()
+        {
+            txtArticulosSeleccionados.Text = clavesSeleccionadas.Count.ToString();
         }
 
         private void dgvArticulos_CurrentCellDirtyStateChanged(object? sender, EventArgs e)
@@ -136,6 +148,8 @@ namespace TiendaLaLojanita.Views
             {
                 clavesSeleccionadas.Remove(clave);
             }
+
+            ActualizarContadorArticulosSeleccionados();
         }
 
         private void txtArticuloBusqueda_TextChanged(object? sender, EventArgs e)
@@ -168,7 +182,13 @@ namespace TiendaLaLojanita.Views
                 {
                     if (articulo.CostoUnitario == 0)
                     {
-                        articulo.CostoUnitario = articulo.Articulo?.ValorCompra ?? 0;
+                        articulo.CostoUnitario = esVenta
+                            ? articulo.Articulo?.ValorVenta ?? 0
+                            : articulo.Articulo?.ValorCompra ?? 0;
+                    }
+                    else if (esVenta)
+                    {
+                        articulo.CostoUnitario = articulo.Articulo?.ValorVenta ?? 0;
                     }
                 }
 

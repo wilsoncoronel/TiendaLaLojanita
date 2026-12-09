@@ -420,9 +420,11 @@ namespace TiendaLaLojanita.Views
             }
         }
 
-        private void CargarDataGrid(ArticuloInventarioDTO articuloActual)
+        private void CargarDataGrid(ArticuloInventarioDTO articuloActual, decimal? valorVenta = null)
         {
             ConfigurarColumnasDetallesVenta();
+
+            decimal precioVenta = valorVenta ?? articuloActual.Articulo.ValorVenta;
 
             int index = this.dgvDetallesVenta.Rows.Add();
 
@@ -434,8 +436,8 @@ namespace TiendaLaLojanita.Views
             fila.Cells["Descripcion"].Value = articuloActual.Articulo.Descripcion;
             fila.Cells["Cantidad"].Value = cant;
             fila.Cells["ValorCompra"].Value = articuloActual.Articulo.ValorCompra;
-            fila.Cells["ValorVenta"].Value = articuloActual.Articulo.ValorVenta;
-            fila.Cells["ValorTotal"].Value = articuloActual.Articulo.ValorVenta * cant;
+            fila.Cells["ValorVenta"].Value = precioVenta;
+            fila.Cells["ValorTotal"].Value = precioVenta * cant;
             fila.Cells["Codigo"].Value = articuloActual.Codigo;
             fila.Cells["Lote"].Value = articuloActual.NumeroLote;
             contador++;
@@ -842,6 +844,51 @@ namespace TiendaLaLojanita.Views
             Cliente clienteForm = new Cliente(clienteService, mapeos, proveedorService);
             clienteForm.StartPosition = FormStartPosition.CenterScreen;
             clienteForm.ShowDialog();
+        }
+
+        private void btnSeleccionArticulos_Click(object sender, EventArgs e)
+        {
+            using var seleccionArticulo = new SeleccionArticulo(this.articuloService, esVenta: true)
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            };
+
+            if (seleccionArticulo.ShowDialog(this) == DialogResult.OK)
+            {
+                AgregarArticulosSeleccionados(seleccionArticulo.ArticulosSeleccionados);
+            }
+        }
+
+        private void AgregarArticulosSeleccionados(IEnumerable<ArticuloInventarioDTO> articulosSeleccionados)
+        {
+            foreach (var articulo in articulosSeleccionados ?? Enumerable.Empty<ArticuloInventarioDTO>())
+            {
+                DataGridViewRow filaExistente = dgvDetallesVenta.Rows
+                    .Cast<DataGridViewRow>()
+                    .FirstOrDefault(row =>
+                        Convert.ToInt32(row.Cells["IdArticulo"].Value ?? 0) == articulo.IdArticulo &&
+                        string.Equals(
+                            Convert.ToString(row.Cells["Lote"].Value),
+                            articulo.NumeroLote,
+                            StringComparison.Ordinal) &&
+                        string.Equals(
+                            Convert.ToString(row.Cells["Codigo"].Value),
+                            articulo.Codigo,
+                            StringComparison.Ordinal));
+
+                if (filaExistente != null)
+                {
+                    int cantidad = Convert.ToInt32(filaExistente.Cells["Cantidad"].Value ?? 0) + 1;
+                    filaExistente.Cells["Cantidad"].Value = cantidad;
+                    filaExistente.Cells["ValorTotal"].Value = cantidad * Convert.ToDecimal(filaExistente.Cells["ValorVenta"].Value ?? 0m);
+                }
+                else
+                {
+                    CargarDataGrid(articulo, articulo.CostoUnitario);
+                }
+            }
+
+            CalcularTotales();
         }
 
         private void textBox_KeyPress(object sender, KeyPressEventArgs e)
@@ -1254,5 +1301,6 @@ namespace TiendaLaLojanita.Views
         {
             this.BusquedaArticulo();
         }
+
     }
 }

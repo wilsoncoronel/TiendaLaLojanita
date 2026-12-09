@@ -29,13 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Inventario));
-            groupBox1 = new GroupBox();
-            cbxTransaccion = new ComboBox();
-            label6 = new Label();
-            dtpFechaIngreso = new DateTimePicker();
-            label5 = new Label();
-            dtpFechaCreacion = new DateTimePicker();
-            label4 = new Label();
             groupBox3 = new GroupBox();
             btbBuscarInv = new Button();
             dgvInventario = new DataGridView();
@@ -45,8 +38,6 @@
             Transaccion = new DataGridViewTextBoxColumn();
             Referencia = new DataGridViewTextBoxColumn();
             Reversar = new DataGridViewImageColumn();
-            btnBusquedaArticulo = new Button();
-            txtArticuloBusqueda = new TextBox();
             dtpFechaFin = new DateTimePicker();
             dtpFechaInicio = new DateTimePicker();
             label3 = new Label();
@@ -64,107 +55,31 @@
             Codigo = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
             Eliminar = new DataGridViewImageColumn();
-            label1 = new Label();
             ofdArchivos = new OpenFileDialog();
             groupBox4 = new GroupBox();
             lblFecha = new Label();
             lblUser = new Label();
-            btnGuardar = new Button();
             btnCancelar = new Button();
-            groupBox5 = new GroupBox();
-            dtpFechaResumen = new DateTimePicker();
-            cbxReportes = new ComboBox();
             btnGenerarCodigoArticulo = new Button();
             btnRegistroAjustesInventario = new Button();
-            groupBox1.SuspendLayout();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvInventario).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDetallesInventario).BeginInit();
             groupBox4.SuspendLayout();
-            groupBox5.SuspendLayout();
             SuspendLayout();
-            // 
-            // groupBox1
-            // 
-            groupBox1.Controls.Add(cbxTransaccion);
-            groupBox1.Controls.Add(label6);
-            groupBox1.Controls.Add(dtpFechaIngreso);
-            groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(dtpFechaCreacion);
-            groupBox1.Controls.Add(label4);
-            groupBox1.Location = new Point(7, 6);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(417, 148);
-            groupBox1.TabIndex = 0;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Inventario";
-            // 
-            // cbxTransaccion
-            // 
-            cbxTransaccion.FormattingEnabled = true;
-            cbxTransaccion.Location = new Point(165, 97);
-            cbxTransaccion.Name = "cbxTransaccion";
-            cbxTransaccion.Size = new Size(239, 23);
-            cbxTransaccion.TabIndex = 13;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(11, 100);
-            label6.Name = "label6";
-            label6.Size = new Size(72, 15);
-            label6.TabIndex = 12;
-            label6.Text = "Transacción:";
-            // 
-            // dtpFechaIngreso
-            // 
-            dtpFechaIngreso.Format = DateTimePickerFormat.Short;
-            dtpFechaIngreso.Location = new Point(165, 58);
-            dtpFechaIngreso.Name = "dtpFechaIngreso";
-            dtpFechaIngreso.Size = new Size(238, 23);
-            dtpFechaIngreso.TabIndex = 11;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(11, 64);
-            label5.Name = "label5";
-            label5.Size = new Size(83, 15);
-            label5.TabIndex = 10;
-            label5.Text = "Fecha Ingreso:";
-            // 
-            // dtpFechaCreacion
-            // 
-            dtpFechaCreacion.Format = DateTimePickerFormat.Short;
-            dtpFechaCreacion.Location = new Point(165, 20);
-            dtpFechaCreacion.Name = "dtpFechaCreacion";
-            dtpFechaCreacion.Size = new Size(238, 23);
-            dtpFechaCreacion.TabIndex = 9;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(11, 26);
-            label4.Name = "label4";
-            label4.Size = new Size(91, 15);
-            label4.TabIndex = 0;
-            label4.Text = "Fecha Creación:";
             // 
             // groupBox3
             // 
             groupBox3.Controls.Add(btbBuscarInv);
             groupBox3.Controls.Add(dgvInventario);
-            groupBox3.Controls.Add(btnBusquedaArticulo);
-            groupBox3.Controls.Add(txtArticuloBusqueda);
             groupBox3.Controls.Add(dtpFechaFin);
             groupBox3.Controls.Add(dtpFechaInicio);
             groupBox3.Controls.Add(label3);
             groupBox3.Controls.Add(label2);
             groupBox3.Controls.Add(dgvDetallesInventario);
-            groupBox3.Controls.Add(label1);
-            groupBox3.Location = new Point(7, 185);
+            groupBox3.Location = new Point(7, 91);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(1633, 407);
+            groupBox3.Size = new Size(1621, 405);
             groupBox3.TabIndex = 2;
             groupBox3.TabStop = false;
             groupBox3.Text = "Ingresos Inventario";
@@ -172,7 +87,7 @@
             // btbBuscarInv
             // 
             btbBuscarInv.Image = (Image)resources.GetObject("btbBuscarInv.Image");
-            btbBuscarInv.Location = new Point(810, 13);
+            btbBuscarInv.Location = new Point(823, 23);
             btbBuscarInv.Name = "btbBuscarInv";
             btbBuscarInv.Size = new Size(100, 38);
             btbBuscarInv.TabIndex = 10;
@@ -224,27 +139,10 @@
             Reversar.Image = Properties.Resources.resize;
             Reversar.Name = "Reversar";
             // 
-            // btnBusquedaArticulo
-            // 
-            btnBusquedaArticulo.Image = (Image)resources.GetObject("btnBusquedaArticulo.Image");
-            btnBusquedaArticulo.Location = new Point(1524, 13);
-            btnBusquedaArticulo.Name = "btnBusquedaArticulo";
-            btnBusquedaArticulo.Size = new Size(100, 38);
-            btnBusquedaArticulo.TabIndex = 8;
-            btnBusquedaArticulo.UseVisualStyleBackColor = true;
-            btnBusquedaArticulo.Click += btnBusquedaArticulo_Click;
-            // 
-            // txtArticuloBusqueda
-            // 
-            txtArticuloBusqueda.Location = new Point(1035, 22);
-            txtArticuloBusqueda.Name = "txtArticuloBusqueda";
-            txtArticuloBusqueda.Size = new Size(477, 23);
-            txtArticuloBusqueda.TabIndex = 7;
-            // 
             // dtpFechaFin
             // 
             dtpFechaFin.Format = DateTimePickerFormat.Short;
-            dtpFechaFin.Location = new Point(506, 22);
+            dtpFechaFin.Location = new Point(519, 31);
             dtpFechaFin.Name = "dtpFechaFin";
             dtpFechaFin.Size = new Size(285, 23);
             dtpFechaFin.TabIndex = 6;
@@ -252,7 +150,7 @@
             // dtpFechaInicio
             // 
             dtpFechaInicio.Format = DateTimePickerFormat.Short;
-            dtpFechaInicio.Location = new Point(102, 24);
+            dtpFechaInicio.Location = new Point(102, 31);
             dtpFechaInicio.Name = "dtpFechaInicio";
             dtpFechaInicio.Size = new Size(238, 23);
             dtpFechaInicio.TabIndex = 5;
@@ -260,7 +158,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(425, 25);
+            label3.Location = new Point(428, 35);
             label3.Name = "label3";
             label3.Size = new Size(60, 15);
             label3.TabIndex = 4;
@@ -269,7 +167,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(11, 30);
+            label2.Location = new Point(6, 35);
             label2.Name = "label2";
             label2.Size = new Size(73, 15);
             label2.TabIndex = 3;
@@ -348,15 +246,6 @@
             Eliminar.Image = (Image)resources.GetObject("Eliminar.Image");
             Eliminar.Name = "Eliminar";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(962, 25);
-            label1.Name = "label1";
-            label1.Size = new Size(52, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Artículo:";
-            // 
             // ofdArchivos
             // 
             ofdArchivos.FileName = "Inventario";
@@ -366,9 +255,9 @@
             // 
             groupBox4.Controls.Add(lblFecha);
             groupBox4.Controls.Add(lblUser);
-            groupBox4.Location = new Point(1335, 12);
+            groupBox4.Location = new Point(1335, 3);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(305, 82);
+            groupBox4.Size = new Size(293, 82);
             groupBox4.TabIndex = 2;
             groupBox4.TabStop = false;
             groupBox4.Text = "Usuario Actual";
@@ -389,59 +278,19 @@
             lblUser.Size = new Size(0, 15);
             lblUser.TabIndex = 2;
             // 
-            // btnGuardar
-            // 
-            btnGuardar.Image = Properties.Resources._4856668_resize;
-            btnGuardar.Location = new Point(949, 12);
-            btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(193, 68);
-            btnGuardar.TabIndex = 3;
-            btnGuardar.UseVisualStyleBackColor = true;
-            btnGuardar.Click += btnGuardar_Click;
-            // 
             // btnCancelar
             // 
             btnCancelar.Image = Properties.Resources.cancelar_resize;
-            btnCancelar.Location = new Point(949, 86);
+            btnCancelar.Location = new Point(381, 12);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(193, 68);
+            btnCancelar.Size = new Size(181, 68);
             btnCancelar.TabIndex = 4;
             btnCancelar.UseVisualStyleBackColor = true;
-            // 
-            // groupBox5
-            // 
-            groupBox5.Controls.Add(dtpFechaResumen);
-            groupBox5.Controls.Add(cbxReportes);
-            groupBox5.Location = new Point(432, 12);
-            groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(511, 82);
-            groupBox5.TabIndex = 5;
-            groupBox5.TabStop = false;
-            groupBox5.Text = "Reportes";
-            // 
-            // dtpFechaResumen
-            // 
-            dtpFechaResumen.Format = DateTimePickerFormat.Short;
-            dtpFechaResumen.Location = new Point(320, 35);
-            dtpFechaResumen.Name = "dtpFechaResumen";
-            dtpFechaResumen.Size = new Size(185, 23);
-            dtpFechaResumen.TabIndex = 1;
-            // 
-            // cbxReportes
-            // 
-            cbxReportes.FormattingEnabled = true;
-            cbxReportes.Items.AddRange(new object[] { "Resumen Ventas al Día", "Resumen Mensual" });
-            cbxReportes.Location = new Point(6, 35);
-            cbxReportes.Name = "cbxReportes";
-            cbxReportes.Size = new Size(298, 23);
-            cbxReportes.TabIndex = 0;
-            cbxReportes.Text = "Seleccione Tipo Resumen";
-            cbxReportes.SelectedIndexChanged += cbxReportes_SelectedIndexChanged;
             // 
             // btnGenerarCodigoArticulo
             // 
             btnGenerarCodigoArticulo.Image = Properties.Resources.inventario;
-            btnGenerarCodigoArticulo.Location = new Point(1148, 86);
+            btnGenerarCodigoArticulo.Location = new Point(194, 12);
             btnGenerarCodigoArticulo.Name = "btnGenerarCodigoArticulo";
             btnGenerarCodigoArticulo.Size = new Size(181, 68);
             btnGenerarCodigoArticulo.TabIndex = 6;
@@ -451,7 +300,7 @@
             // btnRegistroAjustesInventario
             // 
             btnRegistroAjustesInventario.Image = Properties.Resources.ajustes_inventario;
-            btnRegistroAjustesInventario.Location = new Point(1148, 12);
+            btnRegistroAjustesInventario.Location = new Point(7, 12);
             btnRegistroAjustesInventario.Name = "btnRegistroAjustesInventario";
             btnRegistroAjustesInventario.Size = new Size(181, 68);
             btnRegistroAjustesInventario.TabIndex = 7;
@@ -462,48 +311,33 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1649, 726);
+            ClientSize = new Size(1637, 499);
             Controls.Add(btnRegistroAjustesInventario);
             Controls.Add(btnGenerarCodigoArticulo);
-            Controls.Add(groupBox5);
             Controls.Add(btnCancelar);
-            Controls.Add(btnGuardar);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
-            Controls.Add(groupBox1);
             Name = "Inventario";
             Text = "Inventario";
             Load += Inventario_Load;
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvInventario).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvDetallesInventario).EndInit();
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
-            groupBox5.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
-
-        private GroupBox groupBox1;
         private GroupBox groupBox3;
         private Label label3;
         private Label label2;
         private DataGridView dgvDetallesInventario;
-        private Label label1;
-        private Button btnBusquedaArticulo;
-        private TextBox txtArticuloBusqueda;
         private DateTimePicker dtpFechaFin;
         private DateTimePicker dtpFechaInicio;
         private ComboBox cbxTransaccion;
         private Label label6;
-        private DateTimePicker dtpFechaIngreso;
-        private Label label5;
-        private DateTimePicker dtpFechaCreacion;
-        private Label label4;
         private OpenFileDialog ofdArchivos;
         private GroupBox groupBox4;
         private DataGridView dgvInventario;
