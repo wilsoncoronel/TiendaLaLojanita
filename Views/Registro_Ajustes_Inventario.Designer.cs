@@ -271,6 +271,7 @@
             btnRecargarArticulos.TabIndex = 14;
             toolTip1.SetToolTip(btnRecargarArticulos, "Recargar Artículos");
             btnRecargarArticulos.UseVisualStyleBackColor = true;
+            btnRecargarArticulos.Click += btnRecargarArticulos_Click;
             // 
             // btnSeleccionArticulos
             // 
@@ -281,6 +282,7 @@
             btnSeleccionArticulos.TabIndex = 13;
             toolTip1.SetToolTip(btnSeleccionArticulos, "Selección de artículos");
             btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
             // 
             // btnBuscarArticulo
             // 

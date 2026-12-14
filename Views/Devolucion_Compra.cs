@@ -1,4 +1,4 @@
-﻿using iText.Commons.Actions;
+using iText.Commons.Actions;
 using iText.Layout.Element;
 using SistemaTienda.DTO;
 using System;
@@ -1207,6 +1207,7 @@ namespace TiendaLaLojanita.Views
                 Motivo = this.txtMotivo.Text,
                 IdProveedor = Convert.ToInt32(this.cbxProveedor.SelectedValue),
                 IdTipoDevolucion = Convert.ToInt32(this.cbxTipoDevolucion.SelectedValue),
+                IdUsuarioCreador = this.Sesion.Id,
                 DetalleDevolucionCompraCreacionDTO = this.detallesDevolucion
                     .Where(detalle => detalle.Cantidad > 0)
                     .Select(detalle => new DetalleDevolucionCompraCreacionDTO

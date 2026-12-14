@@ -553,6 +553,7 @@ namespace TiendaLaLojanita.Views
         {
             this.txtArticuloBusqueda.Enabled = habilitar;
             this.btnBuscarArticulo.Enabled = habilitar;
+            this.btnSeleccionArticulos.Enabled = habilitar;
             if (!habilitar)
             {
                 sugerenciasArticulos.Visible = false;
@@ -964,10 +965,102 @@ namespace TiendaLaLojanita.Views
 
         private async void btnBuscar_Click(object sender, EventArgs e)
         {
-            prog= new ProgressBar();
+            prog = new ProgressBar();
             prog.Show();
             await this.CargarAjustes();
             prog.Hide();
+        }
+
+        private async void btnRecargarArticulos_Click(object sender, EventArgs e)
+        {
+            this.prog = new ProgressBar();
+            this.prog.Show();
+            var resp = ConfirmaAccion("Se recargarán los artículos, desea continuar?");
+
+            if (resp != true)
+            {
+                return;
+            }
+
+            this.UseWaitCursor = true;
+            try
+            {
+                this.ListaArticulosInventario = await this.CargarListaArticulos();
+                this.prog.Hide();
+            }
+            catch (ApiException ex)
+            {
+                this.ListaArticulosInventario = new List<ArticuloVentaDTO>();
+                ApiErrorHandler.Mostrar(ex);
+            }
+            catch (Exception ex)
+            {
+                this.ListaArticulosInventario = new List<ArticuloVentaDTO>();
+                this.prog.Hide();
+                MessageBox.Show(
+                    $"Ocurrió un error al recargar los artículos: {ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.UseWaitCursor = false;
+                ActualizarSugerenciasArticulos();
+            }
+        }
+
+        private async void btnSeleccionArticulos_Click(object sender, EventArgs e)
+        {
+            using var selector = new SeleccionArticulo(this.articuloService, esVenta: false)
+            {
+                StartPosition = FormStartPosition.CenterParent
+            };
+
+            if (selector.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            this.Enabled = false;
+            int agregados = 0;
+            try
+            {
+                foreach (var seleccionado in selector.ArticulosSeleccionados)
+                {
+                    var inventario = await this._inventarioService.ListaArticulosInventario(idArticulo: seleccionado.IdArticulo);
+                    var coincidencias = (inventario ?? new List<ArticuloLoteInventarioDTO>())
+                        .Where(articulo =>
+                            articulo.IdArticulo == seleccionado.IdArticulo &&
+                            string.Equals(articulo.NumeroLote ?? string.Empty, seleccionado.NumeroLote ?? string.Empty, StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(articulo.Codigo ?? string.Empty, seleccionado.Codigo ?? string.Empty, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+
+                    if (coincidencias.Count != 1 || coincidencias[0].IdLote <= 0)
+                    {
+                        throw new InvalidOperationException(
+                            $"No se pudo identificar un único lote válido para el artículo {seleccionado.IdArticulo}, lote '{seleccionado.NumeroLote}' y código '{seleccionado.Codigo}'.");
+                    }
+
+                    await this.AgregarDetalleSeleccionado(coincidencias[0]);
+                    agregados++;
+                }
+            }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Mostrar(ex);
+                MessageBox.Show($"Se incorporaron {agregados} artículos antes del error. Revise el detalle antes de continuar.",
+                    "Selección incompleta", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"No se pudieron incorporar todos los artículos: {ex.Message}\nSe incorporaron {agregados} artículos antes del error. Revise el detalle antes de continuar.",
+                    "Selección incompleta", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Enabled = true;
+            }
         }
     }
 }
