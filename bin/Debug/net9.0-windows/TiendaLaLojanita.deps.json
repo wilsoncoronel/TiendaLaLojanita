@@ -23,7 +23,8 @@
         "runtime": {
           "lib/net8.0/FluentValidation.dll": {
             "assemblyVersion": "12.0.0.0",
-            "fileVersion": "12.0.0.0"
+            "fileVersion": "12.0.0.0",
+            "localPath": "FluentValidation.dll"
           }
         }
       },
@@ -37,47 +38,58 @@
         "runtime": {
           "lib/netstandard2.0/itext.barcodes.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.barcodes.dll"
           },
           "lib/netstandard2.0/itext.bouncy-castle-connector.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.bouncy-castle-connector.dll"
           },
           "lib/netstandard2.0/itext.forms.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.forms.dll"
           },
           "lib/netstandard2.0/itext.io.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.io.dll"
           },
           "lib/netstandard2.0/itext.kernel.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.kernel.dll"
           },
           "lib/netstandard2.0/itext.layout.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.layout.dll"
           },
           "lib/netstandard2.0/itext.pdfa.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.pdfa.dll"
           },
           "lib/netstandard2.0/itext.pdfua.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.pdfua.dll"
           },
           "lib/netstandard2.0/itext.sign.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.sign.dll"
           },
           "lib/netstandard2.0/itext.styledxmlparser.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.styledxmlparser.dll"
           },
           "lib/netstandard2.0/itext.svg.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.svg.dll"
           }
         }
       },
@@ -89,7 +101,8 @@
         "runtime": {
           "lib/netstandard2.0/itext.commons.dll": {
             "assemblyVersion": "9.7.0.0",
-            "fileVersion": "9.7.0.0"
+            "fileVersion": "9.7.0.0",
+            "localPath": "itext.commons.dll"
           }
         }
       },
@@ -101,7 +114,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Net.Http.Formatting.dll": {
             "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.61130.707"
+            "fileVersion": "6.0.61130.707",
+            "localPath": "System.Net.Http.Formatting.dll"
           }
         }
       },
@@ -109,7 +123,8 @@
         "runtime": {
           "lib/netstandard1.3/Microsoft.DotNet.PlatformAbstractions.dll": {
             "assemblyVersion": "1.1.0.0",
-            "fileVersion": "1.1.0.0"
+            "fileVersion": "1.1.0.0",
+            "localPath": "Microsoft.DotNet.PlatformAbstractions.dll"
           }
         }
       },
@@ -121,7 +136,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Configuration.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Configuration.dll"
           }
         }
       },
@@ -132,7 +148,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
           }
         }
       },
@@ -143,7 +160,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Configuration.Binder.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Configuration.Binder.dll"
           }
         }
       },
@@ -154,7 +172,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.DependencyInjection.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
           }
         }
       },
@@ -162,7 +181,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
@@ -174,7 +194,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.DependencyModel.dll": {
             "assemblyVersion": "10.0.0.2",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "Microsoft.Extensions.DependencyModel.dll"
           }
         }
       },
@@ -187,7 +208,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Diagnostics.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Diagnostics.dll"
           }
         }
       },
@@ -199,7 +221,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Diagnostics.Abstractions.dll"
           }
         }
       },
@@ -215,7 +238,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Http.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Http.dll"
           }
         }
       },
@@ -228,7 +252,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Logging.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Logging.dll"
           }
         }
       },
@@ -239,7 +264,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
           }
         }
       },
@@ -251,7 +277,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Options.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Options.dll"
           }
         }
       },
@@ -266,7 +293,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Options.ConfigurationExtensions.dll"
           }
         }
       },
@@ -274,7 +302,8 @@
         "runtime": {
           "lib/net9.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.925.41916"
+            "fileVersion": "9.0.925.41916",
+            "localPath": "Microsoft.Extensions.Primitives.dll"
           }
         }
       },
@@ -282,7 +311,8 @@
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "13.0.0.0",
-            "fileVersion": "13.0.4.30916"
+            "fileVersion": "13.0.4.30916",
+            "localPath": "Newtonsoft.Json.dll"
           }
         }
       },
@@ -293,7 +323,8 @@
         "runtime": {
           "lib/netstandard2.0/Newtonsoft.Json.Bson.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.2.22727"
+            "fileVersion": "1.0.2.22727",
+            "localPath": "Newtonsoft.Json.Bson.dll"
           }
         }
       },
@@ -301,7 +332,8 @@
         "runtime": {
           "lib/net9.0/System.IO.Pipelines.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "System.IO.Pipelines.dll"
           }
         }
       },
@@ -309,7 +341,8 @@
         "runtime": {
           "lib/net9.0/System.Text.Encodings.Web.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "System.Text.Encodings.Web.dll"
           }
         },
         "runtimeTargets": {
@@ -317,13 +350,15 @@
             "rid": "browser",
             "assetType": "runtime",
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll"
           },
           "runtimes/win/lib/net9.0/System.Text.Encodings.Web.dll": {
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "runtimes/win/lib/net9.0/System.Text.Encodings.Web.dll"
           }
         }
       },
@@ -335,7 +370,8 @@
         "runtime": {
           "lib/net9.0/System.Text.Json.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "System.Text.Json.dll"
           }
         }
       }

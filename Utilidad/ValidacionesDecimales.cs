@@ -87,6 +87,29 @@ namespace TiendaLaLojanita.Utilidad
             };
         }
 
+        // Manejador con nombre y sin estado: se puede quitar con -= (el editor de celdas del
+        // DataGridView se reutiliza entre columnas).
+        public static void KeyPressDecimal(object? sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
+
+            if (e.KeyChar == '.')
+            {
+                e.KeyChar = ',';
+            }
+
+            var txt = (TextBox)sender!;
+            bool comaPermitida = e.KeyChar == ',' &&
+                (!txt.Text.Contains(',') || txt.SelectedText.Contains(','));
+            if (!char.IsDigit(e.KeyChar) && !comaPermitida)
+            {
+                e.Handled = true;
+            }
+        }
+
         public static void Aplicar(NumericUpDown nud)
         {
             var txt = nud.Controls.OfType<TextBox>().FirstOrDefault();

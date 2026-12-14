@@ -1,0 +1,78 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Models.Interfaces;
+using TiendaLaLojanita.Views;
+
+public class ServiciosPrueba : DispatchProxy
+{
+    public List<int> Consultas = new();
+    protected override object? Invoke(MethodInfo? metodo, object?[]? args)
+    {
+        if (metodo!.Name == "ListaArticulosInventario")
+        {
+            int id = (int)args![2]!;
+            Consultas.Add(id);
+            return Task.FromResult(new List<ArticuloLoteInventarioDTO> { new() { IdArticulo = id, IdLote = 7, NombreArticulo = "Café Marca Águila", NumeroLote = "Lote-ALFA", Codigo = "COD-123", PrecioCompra = 10m } });
+        }
+        if (metodo.Name == "ListaImpuestosArticuloId") return Task.FromResult(new List<ImpuestoDTO>());
+        throw new InvalidOperationException("Llamada inesperada: " + metodo.Name);
+    }
+}
+
+class AjustesPrueba : Registro_Ajustes_Inventario
+{
+    public AjustesPrueba(IInventarioService inventario, IArticuloService articulos) : base(inventario, 1, articulos) { }
+    protected override void OnLoad(EventArgs e) { }
+}
+
+class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        var inventario = DispatchProxy.Create<IInventarioService, ServiciosPrueba>();
+        var articulos = DispatchProxy.Create<IArticuloService, ServiciosPrueba>();
+        var consultas = ((ServiciosPrueba)(object)inventario).Consultas;
+        using var form = new AjustesPrueba(inventario, articulos);
+        var tipo = typeof(Registro_Ajustes_Inventario);
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        T Campo<T>(string nombre) => (T)tipo.GetField(nombre, flags)!.GetValue(form)!;
+        object? Llamar(string nombre, params object?[] args) => tipo.GetMethod(nombre, flags)!.Invoke(form, args);
+        void Comprobar(bool condicion, string mensaje) { if (!condicion) throw new Exception(mensaje); }
+        void Tecla(Keys tecla) => Llamar("txtArticuloBusqueda_KeyDown", Campo<TextBox>("txtArticuloBusqueda"), new KeyEventArgs(tecla));
+        tipo.GetField("ListaArticulosInventario", flags)!.SetValue(form, new List<ArticuloVentaDTO> {
+            new() { Id = 1, Nombre = "Café Marca Águila", Codigo = "COD-123", Lote = "Lote-ALFA" },
+            new() { Id = 2, Nombre = "Azúcar marca Águila", Codigo = "COD-456", Lote = "lote-alfa" },
+            new() { Id = 3, Nombre = "Leche Sol", Codigo = "OTRO", Lote = "LOTE-SOL" }
+        });
+        var texto = Campo<TextBox>("txtArticuloBusqueda");
+        var lista = Campo<ListBox>("sugerenciasArticulos");
+        var tabla = Campo<DataGridView>("dgvDetallesAjuste");
+        ((Form)form).Show(); form.Activate(); Application.DoEvents(); texto.Focus(); Application.DoEvents();
+        Comprobar(texto.Focused, "No se pudo enfocar la búsqueda");
+        texto.Text = "aGUiLa";
+        Comprobar(lista.Visible && lista.Items.Count == 2 && lista.SelectedIndex == -1, "Búsqueda parcial de marca falló");
+        Tecla(Keys.Down); Comprobar(lista.SelectedIndex == 0, "Flecha abajo falló"); Tecla(Keys.Enter);
+        Comprobar(texto.Text == "Café Marca Águila" && !lista.Visible && consultas.Count == 0, "Seleccionar debe completar sin agregar");
+        texto.Text = "cod-"; Comprobar(lista.Items.Count == 2, "Búsqueda parcial por código falló");
+        Tecla(Keys.Up); Comprobar(lista.SelectedIndex == 1, "Flecha arriba falló"); Tecla(Keys.Enter); Comprobar(texto.Text == "COD-456", "Selección de código falló");
+        texto.Text = "ALFA"; Comprobar(lista.Items.Count == 1, "Búsqueda o deduplicación de lote falló");
+        typeof(Control).GetMethod("OnMouseClick", flags)!.Invoke(lista, new object[] { new MouseEventArgs(MouseButtons.Left, 1, 4, 4, 0) });
+        Comprobar(texto.Text == "Lote-ALFA" && !lista.Visible, "Selección con ratón falló");
+        texto.Text = "marca"; Tecla(Keys.Escape); Comprobar(!lista.Visible, "Escape falló");
+        texto.Text = "ninguno"; Comprobar(!lista.Visible && lista.Items.Count == 0, "Búsqueda sin coincidencia falló");
+        texto.Clear(); Comprobar(!lista.Visible && lista.Items.Count == 0, "Consulta vacía falló");
+        texto.Text = "marca"; Llamar("ConfigurarModoConsulta", true); Comprobar(!texto.Enabled && !lista.Visible, "Modo consulta debe deshabilitar y ocultar la búsqueda");
+        Llamar("ConfigurarModoConsulta", false); texto.Focus(); Application.DoEvents();
+        foreach (var consulta in new[] { "Café Marca Águila", "COD-123", "Lote-ALFA", "1" }) {
+            texto.Text = consulta;
+            ((Task)Llamar("AgregarArticuloDesdeBusqueda")!).GetAwaiter().GetResult();
+        }
+        Comprobar(consultas.SequenceEqual(new[] { 1, 1, 1, 1 }), "Resolución exacta por nombre, código, lote e ID falló");
+        var filas = tabla.Rows.Cast<DataGridViewRow>().Where(row => !row.IsNewRow).ToList();
+        Comprobar(filas.Count == 1 && Convert.ToInt32(filas[0].Cells["Cantidad"].Value) == 4, "La consolidación de artículos repetidos falló");
+        Comprobar(Convert.ToDecimal(filas[0].Cells["ValorCompra"].Value) == 40m, "El total del detalle falló");
+        Comprobar(Campo<TextBox>("txtTotales").Text.Contains("40"), "El total general falló");
+        Console.WriteLine("Sugerencias, modo consulta, búsqueda exacta, duplicados y totales verificados.");
+    }
+}

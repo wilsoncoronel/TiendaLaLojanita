@@ -10,7 +10,7 @@ namespace TiendaLaLojanita.Models.DTO
     {
         public ArticuloMinDTO Articulo { get; set; }
         public TransaccionInventarioDTO TransaccionesDTO { get; set; }
-        public int CantidadVendida { get; set; }
+        public decimal CantidadVendida { get; set; }
         public decimal ValorVenta { get; set; }
         public decimal ValorCompra { get; set; }
         public decimal ValorImpuestos { get; set; }

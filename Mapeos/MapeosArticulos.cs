@@ -35,6 +35,7 @@ namespace TiendaLaLojanita.Mapeos
                 ValorCompra = articuloDto.ValorCompra,
                 ValorVenta = articuloDto.ValorVenta,
                 Papeleria = articuloDto.Papeleria,
+                Perecible = articuloDto.Perecible,
                 
             };
         }
@@ -57,7 +58,8 @@ namespace TiendaLaLojanita.Mapeos
                 UnidadValor = articuloDto.UnidadValor,
                 ValorCompra = articuloDto.ValorCompra,
                 ValorVenta = articuloDto.ValorVenta,
-                Papeleria = articuloDto.Papeleria
+                Papeleria = articuloDto.Papeleria,
+                Perecible = articuloDto.Perecible
             };
         }
 
@@ -79,6 +81,7 @@ namespace TiendaLaLojanita.Mapeos
                 ValorCompra = articuloDto.ValorCompra,
                 ValorVenta = articuloDto.ValorVenta,
                 Papeleria = articuloDto.Papeleria,
+                Perecible = articuloDto.Perecible,
                 ArticulosImpuestosDTO = new List<ArticuloImpuestoMinDTO>()
             };
         }

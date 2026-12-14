@@ -52,6 +52,7 @@ namespace TiendaLaLojanita.Views
             this.proveedorService = proveedorService;
             this.articuloService = articuloService;
             this.CargarListaInventario();
+            this.dtpFechaFin.Value = DateTime.Now.AddDays(1);
         }
 
         private void Inventario_Load(object sender, EventArgs e)

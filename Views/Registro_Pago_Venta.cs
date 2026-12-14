@@ -69,6 +69,14 @@ namespace TiendaLaLojanita.Views
 
         private void txtValorPago_TextChanged(object? sender, EventArgs e)
         {
+            if (decimal.TryParse(txtValorPago.Text, out decimal valorPago)
+                && valorPago > totalVenta)
+            {
+                txtValorPago.Text = totalVenta.ToString("0.00");
+                txtValorPago.SelectionStart = txtValorPago.Text.Length;
+                return;
+            }
+
             ActualizarDatosPago();
         }
 

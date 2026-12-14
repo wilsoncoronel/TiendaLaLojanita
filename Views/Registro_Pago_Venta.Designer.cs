@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             btnCancelar = new Button();
             btnPagar = new Button();
             label7 = new Label();
@@ -48,6 +49,7 @@
             label4 = new Label();
             label3 = new Label();
             label1 = new Label();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -78,9 +80,9 @@
             label7.AutoSize = true;
             label7.Location = new Point(6, 19);
             label7.Name = "label7";
-            label7.Size = new Size(63, 15);
+            label7.Size = new Size(68, 15);
             label7.TabIndex = 15;
-            label7.Text = "Tipo pago:";
+            label7.Text = "Tipo pago*:";
             // 
             // cbxTipoPago
             // 
@@ -121,6 +123,7 @@
             txtNroComprobante.Name = "txtNroComprobante";
             txtNroComprobante.Size = new Size(258, 23);
             txtNroComprobante.TabIndex = 18;
+            toolTip1.SetToolTip(txtNroComprobante, "Número de omprobante en caso de ser por transferencia");
             // 
             // txtValorPago
             // 
@@ -128,15 +131,16 @@
             txtValorPago.Name = "txtValorPago";
             txtValorPago.Size = new Size(167, 23);
             txtValorPago.TabIndex = 20;
+            toolTip1.SetToolTip(txtValorPago, "Valor de pago de la venta total o parcial");
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(6, 49);
             label2.Name = "label2";
-            label2.Size = new Size(82, 15);
+            label2.Size = new Size(87, 15);
             label2.TabIndex = 14;
-            label2.Text = "Valor de pago:";
+            label2.Text = "Valor de pago*:";
             // 
             // groupBox2
             // 
@@ -172,6 +176,7 @@
             txtNota.Name = "txtNota";
             txtNota.Size = new Size(622, 74);
             txtNota.TabIndex = 23;
+            toolTip1.SetToolTip(txtNota, "Nota opcional o nombre del cliente");
             // 
             // cbxEstadoPago
             // 
@@ -191,6 +196,7 @@
             // 
             // txtTotalPagar
             // 
+            txtTotalPagar.AcceptsReturn = true;
             txtTotalPagar.Enabled = false;
             txtTotalPagar.Location = new Point(117, 19);
             txtTotalPagar.Name = "txtTotalPagar";
@@ -281,5 +287,6 @@
         private Label label3;
         private Label label2;
         private Label label1;
+        private ToolTip toolTip1;
     }
 }

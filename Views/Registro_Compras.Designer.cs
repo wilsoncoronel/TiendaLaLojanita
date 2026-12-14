@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Registro_Compras));
             groupBox1 = new GroupBox();
             btnProveedor = new Button();
@@ -104,6 +105,7 @@
             FechaExpiracion = new DataGridViewTextBoxColumn();
             Eliminar = new DataGridViewImageColumn();
             tabPage2 = new TabPage();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -222,9 +224,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(22, 24);
             label1.Name = "label1";
-            label1.Size = new Size(52, 15);
+            label1.Size = new Size(57, 15);
             label1.TabIndex = 0;
-            label1.Text = "CI/ RUC:";
+            label1.Text = "CI/ RUC*:";
             // 
             // btnCreditosProveedor
             // 
@@ -235,6 +237,7 @@
             btnCreditosProveedor.Name = "btnCreditosProveedor";
             btnCreditosProveedor.Size = new Size(255, 61);
             btnCreditosProveedor.TabIndex = 7;
+            toolTip1.SetToolTip(btnCreditosProveedor, "Creditos del proveedor");
             btnCreditosProveedor.UseVisualStyleBackColor = false;
             btnCreditosProveedor.Click += btnCreditosProveedor_Click;
             // 
@@ -309,15 +312,16 @@
             cbxEstadoCompra.Size = new Size(205, 23);
             cbxEstadoCompra.TabIndex = 7;
             cbxEstadoCompra.Text = "Seleccione";
+            toolTip1.SetToolTip(cbxEstadoCompra, "Estado actual de la compra");
             // 
             // label11
             // 
             label11.AutoSize = true;
             label11.Location = new Point(16, 144);
             label11.Name = "label11";
-            label11.Size = new Size(91, 15);
+            label11.Size = new Size(96, 15);
             label11.TabIndex = 6;
-            label11.Text = "Estado Compra:";
+            label11.Text = "Estado Compra*:";
             // 
             // txtDocumento
             // 
@@ -326,6 +330,7 @@
             txtDocumento.Name = "txtDocumento";
             txtDocumento.Size = new Size(332, 23);
             txtDocumento.TabIndex = 5;
+            toolTip1.SetToolTip(txtDocumento, "Autorizacion emitida por el proveedor en la factura");
             // 
             // label9
             // 
@@ -380,6 +385,7 @@
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(255, 61);
             btnGuardar.TabIndex = 5;
+            toolTip1.SetToolTip(btnGuardar, "Guardar compra");
             btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click;
             // 
@@ -392,6 +398,7 @@
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(255, 63);
             btnCancelar.TabIndex = 6;
+            toolTip1.SetToolTip(btnCancelar, "Cancelar y limpiar formulario de compras");
             btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
             // 
@@ -567,6 +574,7 @@
             btnSeleccionArticulos.Name = "btnSeleccionArticulos";
             btnSeleccionArticulos.Size = new Size(75, 34);
             btnSeleccionArticulos.TabIndex = 11;
+            toolTip1.SetToolTip(btnSeleccionArticulos, "Selección de artículos");
             btnSeleccionArticulos.UseVisualStyleBackColor = true;
             btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
             // 
@@ -577,6 +585,7 @@
             btnRecargarArticulos.Name = "btnRecargarArticulos";
             btnRecargarArticulos.Size = new Size(77, 33);
             btnRecargarArticulos.TabIndex = 10;
+            toolTip1.SetToolTip(btnRecargarArticulos, "Recargar artículos");
             btnRecargarArticulos.UseVisualStyleBackColor = true;
             btnRecargarArticulos.Click += btnRecargarArticulos_Click;
             // 
@@ -639,6 +648,7 @@
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(75, 34);
             btnBuscar.TabIndex = 8;
+            toolTip1.SetToolTip(btnBuscar, "Busqueda de artículos");
             btnBuscar.UseVisualStyleBackColor = true;
             btnBuscar.Click += btnBuscar_Click_1;
             // 
@@ -876,5 +886,6 @@
         private DataGridViewImageColumn Eliminar;
         private Button btnCreditosProveedor;
         private Button btnSeleccionArticulos;
+        private ToolTip toolTip1;
     }
 }

@@ -1,0 +1,66 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Models.Interfaces;
+using TiendaLaLojanita.Views;
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        var service = DispatchProxy.Create<ICompraService, CompraProxy>();
+        var proxy = (CompraProxy)service;
+        using var form = new Registro_Compras(null!, null!, service, null!, null!, null!);
+        var grid = Get<DataGridView>(form, "dgvDetalleCompra");
+        AddSearch(form, 1);
+        AddSelector(form, 2);
+        AddSearch(form, 3);
+        Check("IDs secuenciales al combinar búsquedas y selector", Ids(grid).SequenceEqual(new[] { 1, 2, 3 }));
+        Call(form, "EliminarArticuloCompra", 2, 1);
+        AddSelector(form, 4);
+        Check("sin reutilizar IDs al eliminar", Ids(grid).SequenceEqual(new[] { 1, 3, 4 }));
+        Call(form, "LimpiarFormulario");
+        AddSelector(form, 5);
+        Check("reinicio al limpiar", Ids(grid).SequenceEqual(new[] { 1 }));
+        Call(form, "LimpiarFormulario");
+        Get<TextBox>(form, "txtIdCompra").Text = "25";
+        grid.Rows.Add(42, 25, 99, "", "", "Existente", "", 1, 3m, 4m, 3m, null);
+        AddSearch(form, 6);
+        AddSelector(form, 7);
+        Check("edición preserva ID real y asigna temporales negativos", Ids(grid).SequenceEqual(new[] { 42, -1, -2 }));
+        Set(form, "IdProveedor", 1);
+        Set(form, "ListaTransacciones", new List<TransaccionInventarioDTO> { new() { Id = 1, Nombre = "COMPRA" } });
+        form.Sesion = new SesionDTO { Id = 1 };
+        Get<TextBox>(form, "txtDocumento").Text = "DOC";
+        var combo = Get<ComboBox>(form, "cbxEstadoCompra");
+        combo.DataSource = new[] { new EstadoCompraDTO { Id = 1, Nombre = "Estado" } };
+        combo.DisplayMember = "Nombre";
+        combo.ValueMember = "Id";
+        var editTask = (Task<bool>)Call(form, "EditarCompra")!;
+        Check("edición envía IDs sin cambios", editTask.GetAwaiter().GetResult() && proxy.Payload!.DetalleComprasEditarDto.Select(x => x.Id).SequenceEqual(new[] { 42, -1, -2 }));
+        Call(form, "LimpiarFormulario");
+        Get<TextBox>(form, "txtIdCompra").Text = "26";
+        AddSelector(form, 8);
+        Check("reinicio de temporales al limpiar", Ids(grid).SequenceEqual(new[] { -1 }));
+    }
+
+    private static ArticuloDTO Articulo(int id) => new() { Id = id, Nombre = $"Artículo {id}", Descripcion = "", ValorCompra = 3m, ValorVenta = 4m };
+    private static void AddSearch(Registro_Compras form, int id) => Call(form, "CargarDataGrid", Articulo(id));
+    private static void AddSelector(Registro_Compras form, int id) => Call(form, "cargarArticlosSeleccionados", new List<ArticuloInventarioDTO> { new() { Articulo = Articulo(id), CostoUnitario = 3m } });
+    private static int[] Ids(DataGridView grid) => grid.Rows.Cast<DataGridViewRow>().Select(r => Convert.ToInt32(r.Cells["Id"].Value)).ToArray();
+    private static T Get<T>(object instance, string name) => (T)instance.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(instance)!;
+    private static void Set(object instance, string name, object value) => instance.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, value);
+    private static object? Call(object instance, string name, params object[] args) => instance.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, args);
+    private static void Check(string name, bool ok) { if (!ok) throw new Exception(name); Console.WriteLine($"OK: {name}"); }
+}
+
+public class CompraProxy : DispatchProxy
+{
+    public CompraEditarDTO? Payload { get; private set; }
+    protected override object? Invoke(MethodInfo? method, object?[]? args)
+    {
+        if (method?.Name != nameof(ICompraService.EditarCompra)) throw new InvalidOperationException(method?.Name);
+        Payload = (CompraEditarDTO)args![0]!;
+        return Task.FromResult(true);
+    }
+}

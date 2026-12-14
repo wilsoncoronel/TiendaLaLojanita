@@ -1,0 +1,47 @@
+﻿using System.Globalization;
+using System.Reflection;
+using SistemaTienda.DTO;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Models.Interfaces;
+using TiendaLaLojanita.Views;
+public class ServicioPrueba : DispatchProxy {
+ public ArticuloInventarioDTO Inventario = new();
+ protected override object? Invoke(MethodInfo? m, object?[]? args) => m!.Name switch {
+  "ObtenerArticuloInventarioId" => Task.FromResult(Inventario),
+  "ObtenerArticuloId" => Task.FromResult(Inventario.Articulo),
+  "ListaImpuestosArticuloId" => Task.FromResult(new List<ImpuestoDTO>()),
+  _ => throw new InvalidOperationException(m.Name)
+ };
+}
+class FormularioPrueba : Devolucion_Compra {
+ public FormularioPrueba(IArticuloService s) : base(null!, null!, null!, null!, null!, s) { }
+ protected override void OnLoad(EventArgs e) { }
+}
+class Programa {
+ [STAThread] static void Main() {
+  var servicio = DispatchProxy.Create<IArticuloService, ServicioPrueba>();
+  var inventario = new ArticuloInventarioDTO { Articulo = new ArticuloDTO { Id=1, Nombre="Artículo", ValorCompra=12m }, NumeroLote="L1", Codigo="C", CostoUnitario=7m };
+  ((ServicioPrueba)(object)servicio).Inventario = inventario;
+  using var f = new FormularioPrueba(servicio); var t = typeof(Devolucion_Compra); var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  T Campo<T>(string n) => (T)t.GetField(n,flags)!.GetValue(f)!;
+  object? Llamar(string n,params object?[] a) => t.GetMethod(n,flags)!.Invoke(f,a);
+  void Assert(bool c,string m) { if (!c) throw new Exception(m); }
+  ((Form)f).Show(); Application.DoEvents();
+  t.GetField("ListaArticulosVenta",flags)!.SetValue(f,new List<ArticuloVentaDTO> { new() { Id=1, Nombre="Artículo", Codigo="C", Lote="L1" } });
+  Campo<TextBox>("txtArtículo").Text="C";
+  ((Task)Llamar("AgregarArticuloDesdeBusqueda")!).GetAwaiter().GetResult();
+  var grid=Campo<DataGridView>("dgvDetalleDevolucion"); var fila=grid.Rows.Cast<DataGridViewRow>().Single(r => !r.IsNewRow);
+  Assert(Convert.ToDecimal(fila.Cells["ValorCompra"].Value)==12m,"Búsqueda manual cambió de precio");
+  Assert(Campo<TextBox>("txtArtículo").Text=="","Búsqueda manual no limpió el campo");
+  var comboProv=Campo<ComboBox>("cbxProveedor"); comboProv.DataSource = new[] { new ProveedorDTO { Id=5 } }; comboProv.ValueMember="Id";
+  var comboTipo=Campo<ComboBox>("cbxTipoDevolucion"); comboTipo.DataSource = new[] { new TipoDevolucionDTO { Id=3 } }; comboTipo.ValueMember="Id";
+  var dto=(DevolucionCompraCreacionDTO)Llamar("CargarDevolucionCompra")!;
+  var detalle=dto.DetalleDevolucionCompraCreacionDTO.Single();
+  Assert(detalle.IdArticulo==1 && detalle.Cantidad==1 && detalle.Valor==12m,"El DTO de devolución no conserva artículo, cantidad y valor");
+  int indice=fila.Index;
+  Llamar("dgvDetalleDevolucion_CellClick_1",grid,new DataGridViewCellEventArgs(grid.Columns["Quitar"].Index,indice));
+  Assert(grid.Rows.Cast<DataGridViewRow>().All(r=>r.IsNewRow),"No se eliminó la fila");
+  Assert(decimal.Parse(Campo<TextBox>("txtTotales").Text,NumberStyles.Currency,CultureInfo.GetCultureInfo("en-US"))==0m,"El total tras eliminar no es cero");
+  Console.WriteLine("Búsqueda manual, DTO y eliminación verificados.");
+ }
+}

@@ -38,5 +38,6 @@ namespace TiendaLaLojanita.Models.DTO
         public decimal ValorVenta { get; set; }
         public bool? Papeleria { get; set; }
         public List<int> Impuestos { get; set; } = new List<int>();
+        public bool? Perecible { get; set; }
     }
 }

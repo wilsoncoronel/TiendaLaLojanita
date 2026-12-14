@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Globalization;
 using TiendaLaLojanita.Models.DTO;
 using TiendaLaLojanita.Models.Interfaces;
+using TiendaLaLojanita.Utilidad;
 using System.Windows.Forms;
 
 namespace TiendaLaLojanita.Views
@@ -74,10 +75,7 @@ namespace TiendaLaLojanita.Views
             string filtro = txtArticuloBusqueda.Text.Trim();
             var articulos = string.IsNullOrWhiteSpace(filtro)
                 ? todosLosArticulos
-                : todosLosArticulos.Where(a =>
-                    (a.Articulo?.Nombre ?? string.Empty).Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
-                    a.NumeroLote.Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
-                    a.Codigo.Contains(filtro, StringComparison.OrdinalIgnoreCase)).ToList();
+                : BuscarArticulos.PorCampos(todosLosArticulos, filtro, ObtenerCamposBusqueda);
 
             dgvArticulos.Rows.Clear();
             foreach (var articulo in articulos)
@@ -103,9 +101,33 @@ namespace TiendaLaLojanita.Views
                         ? "El artículo no tiene ValorVenta configurado."
                         : "El endpoint devolvió CostoUnitario = 0.";
                 }
+                else if (esVenta && articulo.StockDisponible == 0)
+                {
+                    dgvArticulos.Rows[fila].DefaultCellStyle.BackColor = Color.MistyRose;
+                }
             }
 
             ActualizarContadorArticulosSeleccionados();
+        }
+
+        private static IEnumerable<string?> ObtenerCamposBusqueda(ArticuloInventarioDTO articulo)
+        {
+            string? unidadNombre = articulo.Articulo?.UnidadMedidaDto?.Nombre;
+            string? unidadValor = articulo.Articulo?.UnidadValor?.ToString(CultureInfo.CurrentCulture);
+            return new[]
+            {
+                articulo.Articulo?.Nombre,
+                articulo.Articulo?.MarcaDTO?.Nombre,
+                unidadNombre,
+                unidadValor,
+                string.IsNullOrWhiteSpace(unidadNombre) || string.IsNullOrWhiteSpace(unidadValor)
+                    ? null
+                    : $"{unidadValor} {unidadNombre}",
+                articulo.NumeroLote,
+                articulo.Codigo,
+                articulo.FechaExpiracion?.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture),
+                articulo.FechaExpiracion?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            };
         }
 
         private static string ObtenerClave(ArticuloInventarioDTO articulo)

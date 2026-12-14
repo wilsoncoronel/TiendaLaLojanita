@@ -25,5 +25,6 @@ namespace TiendaLaLojanita.Models.DTO
         public List<int> Impuestos { get; set; } = new List<int>();
         public int IdUnidad { get; set; }
         public bool? Papeleria { get; set; }
+        public bool? Perecible { get; set; }
     }
 }

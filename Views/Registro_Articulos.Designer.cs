@@ -31,6 +31,7 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Registro_Articulos));
             groupBox1 = new GroupBox();
+            chkPerecible = new CheckBox();
             btnAgregarImpuesto = new Button();
             dgvImpuestosArticulos = new DataGridView();
             IdImp = new DataGridViewTextBoxColumn();
@@ -51,8 +52,6 @@
             label9 = new Label();
             txtDescripcion = new TextBox();
             label8 = new Label();
-            dtpCaducidad = new DateTimePicker();
-            label7 = new Label();
             dtpCreacion = new DateTimePicker();
             label6 = new Label();
             txtId = new TextBox();
@@ -85,7 +84,7 @@
             Id = new DataGridViewTextBoxColumn();
             Articulo = new DataGridViewTextBoxColumn();
             Descripcion = new DataGridViewTextBoxColumn();
-            Papeleria = new DataGridViewTextBoxColumn();
+            Perecible = new DataGridViewTextBoxColumn();
             IdMarca = new DataGridViewTextBoxColumn();
             Marca = new DataGridViewTextBoxColumn();
             IdTipoArticulo = new DataGridViewTextBoxColumn();
@@ -126,6 +125,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(chkPerecible);
             groupBox1.Controls.Add(btnAgregarImpuesto);
             groupBox1.Controls.Add(dgvImpuestosArticulos);
             groupBox1.Controls.Add(cbxImpuestos);
@@ -140,8 +140,6 @@
             groupBox1.Controls.Add(label9);
             groupBox1.Controls.Add(txtDescripcion);
             groupBox1.Controls.Add(label8);
-            groupBox1.Controls.Add(dtpCaducidad);
-            groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(dtpCreacion);
             groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(txtId);
@@ -154,18 +152,30 @@
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(11, 9);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1218, 221);
+            groupBox1.Size = new Size(1208, 221);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Datos Artículo";
             // 
+            // chkPerecible
+            // 
+            chkPerecible.AutoSize = true;
+            chkPerecible.Location = new Point(339, 181);
+            chkPerecible.Name = "chkPerecible";
+            chkPerecible.Size = new Size(79, 19);
+            chkPerecible.TabIndex = 32;
+            chkPerecible.Text = "Perecible*";
+            toolTip1.SetToolTip(chkPerecible, "Determina si es un articulo perecible o no");
+            chkPerecible.UseVisualStyleBackColor = true;
+            // 
             // btnAgregarImpuesto
             // 
-            btnAgregarImpuesto.Location = new Point(893, 89);
+            btnAgregarImpuesto.Location = new Point(790, 48);
             btnAgregarImpuesto.Name = "btnAgregarImpuesto";
             btnAgregarImpuesto.Size = new Size(75, 23);
             btnAgregarImpuesto.TabIndex = 30;
             btnAgregarImpuesto.Text = "Agregar";
+            toolTip1.SetToolTip(btnAgregarImpuesto, "Agregar Imnpuesto");
             btnAgregarImpuesto.UseVisualStyleBackColor = true;
             btnAgregarImpuesto.Click += btnAgregarImpuesto_Click;
             // 
@@ -174,9 +184,9 @@
             dgvImpuestosArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvImpuestosArticulos.Columns.AddRange(new DataGridViewColumn[] { IdImp, Nombre, TipoCalculo, Valor, EstadoImp, QuitarImp });
             dgvImpuestosArticulos.GridColor = SystemColors.ActiveCaption;
-            dgvImpuestosArticulos.Location = new Point(493, 118);
+            dgvImpuestosArticulos.Location = new Point(493, 77);
             dgvImpuestosArticulos.Name = "dgvImpuestosArticulos";
-            dgvImpuestosArticulos.Size = new Size(633, 97);
+            dgvImpuestosArticulos.Size = new Size(633, 138);
             dgvImpuestosArticulos.TabIndex = 29;
             dgvImpuestosArticulos.CellClick += dgvImpuestosArticulos_CellClick;
             // 
@@ -219,20 +229,21 @@
             // cbxImpuestos
             // 
             cbxImpuestos.FormattingEnabled = true;
-            cbxImpuestos.Location = new Point(566, 89);
+            cbxImpuestos.Location = new Point(568, 48);
             cbxImpuestos.Name = "cbxImpuestos";
-            cbxImpuestos.Size = new Size(306, 23);
+            cbxImpuestos.Size = new Size(216, 23);
             cbxImpuestos.TabIndex = 28;
+            toolTip1.SetToolTip(cbxImpuestos, "Seleccion de impuestos que aplican al artículo");
             cbxImpuestos.SelectedIndexChanged += cbxImpuestos_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(493, 92);
+            label3.Location = new Point(495, 51);
             label3.Name = "label3";
-            label3.Size = new Size(65, 15);
+            label3.Size = new Size(70, 15);
             label3.TabIndex = 27;
-            label3.Text = "Impuestos:";
+            label3.Text = "Impuestos:*";
             // 
             // cbxPorcentajeGanancia
             // 
@@ -241,6 +252,7 @@
             cbxPorcentajeGanancia.Name = "cbxPorcentajeGanancia";
             cbxPorcentajeGanancia.Size = new Size(126, 23);
             cbxPorcentajeGanancia.TabIndex = 26;
+            toolTip1.SetToolTip(cbxPorcentajeGanancia, "Valor de porcentaje de ganacia sobre el precio de compra");
             cbxPorcentajeGanancia.SelectedIndexChanged += cbxPorcentajeGanancia_SelectedIndexChanged;
             // 
             // label17
@@ -248,14 +260,14 @@
             label17.AutoSize = true;
             label17.Location = new Point(14, 181);
             label17.Name = "label17";
-            label17.Size = new Size(118, 15);
+            label17.Size = new Size(123, 15);
             label17.TabIndex = 25;
-            label17.Text = "Porcentaje Ganancia:";
+            label17.Text = "Porcentaje Ganancia:*";
             // 
             // btnRecargarDatosConfiguraciones
             // 
             btnRecargarDatosConfiguraciones.Image = Properties.Resources.gratis_png_iconos_de_la_computadora_recargar_restaurar_icono_removebg_preview;
-            btnRecargarDatosConfiguraciones.Location = new Point(1039, 28);
+            btnRecargarDatosConfiguraciones.Location = new Point(873, 15);
             btnRecargarDatosConfiguraciones.Name = "btnRecargarDatosConfiguraciones";
             btnRecargarDatosConfiguraciones.Size = new Size(75, 41);
             btnRecargarDatosConfiguraciones.TabIndex = 24;
@@ -266,7 +278,7 @@
             // btnAgregarDatosConfiguraciones
             // 
             btnAgregarDatosConfiguraciones.Image = (Image)resources.GetObject("btnAgregarDatosConfiguraciones.Image");
-            btnAgregarDatosConfiguraciones.Location = new Point(1132, 157);
+            btnAgregarDatosConfiguraciones.Location = new Point(1118, 13);
             btnAgregarDatosConfiguraciones.Name = "btnAgregarDatosConfiguraciones";
             btnAgregarDatosConfiguraciones.Size = new Size(76, 42);
             btnAgregarDatosConfiguraciones.TabIndex = 23;
@@ -277,7 +289,7 @@
             // btnCancelar
             // 
             btnCancelar.Image = (Image)resources.GetObject("btnCancelar.Image");
-            btnCancelar.Location = new Point(1132, 90);
+            btnCancelar.Location = new Point(1036, 13);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(76, 43);
             btnCancelar.TabIndex = 21;
@@ -288,7 +300,7 @@
             // btnGuardar
             // 
             btnGuardar.Image = (Image)resources.GetObject("btnGuardar.Image");
-            btnGuardar.Location = new Point(1132, 26);
+            btnGuardar.Location = new Point(954, 13);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(76, 43);
             btnGuardar.TabIndex = 20;
@@ -300,10 +312,11 @@
             // 
             cbxEstado.FormattingEnabled = true;
             cbxEstado.Items.AddRange(new object[] { "ACTIVO", "INACTIVO" });
-            cbxEstado.Location = new Point(566, 56);
+            cbxEstado.Location = new Point(568, 15);
             cbxEstado.Name = "cbxEstado";
             cbxEstado.Size = new Size(128, 23);
             cbxEstado.TabIndex = 19;
+            toolTip1.SetToolTip(cbxEstado, "Estado del artículo");
             // 
             // label9
             // 
@@ -320,32 +333,16 @@
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(315, 23);
             txtDescripcion.TabIndex = 17;
+            toolTip1.SetToolTip(txtDescripcion, "Descripcion alterna del artículo");
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(493, 61);
+            label8.Location = new Point(495, 20);
             label8.Name = "label8";
-            label8.Size = new Size(45, 15);
+            label8.Size = new Size(50, 15);
             label8.TabIndex = 14;
-            label8.Text = "Estado:";
-            // 
-            // dtpCaducidad
-            // 
-            dtpCaducidad.Format = DateTimePickerFormat.Short;
-            dtpCaducidad.Location = new Point(566, 19);
-            dtpCaducidad.Name = "dtpCaducidad";
-            dtpCaducidad.Size = new Size(128, 23);
-            dtpCaducidad.TabIndex = 13;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(493, 22);
-            label7.Name = "label7";
-            label7.Size = new Size(67, 15);
-            label7.TabIndex = 12;
-            label7.Text = "Caducidad:";
+            label8.Text = "Estado:*";
             // 
             // dtpCreacion
             // 
@@ -355,6 +352,7 @@
             dtpCreacion.Name = "dtpCreacion";
             dtpCreacion.Size = new Size(128, 23);
             dtpCreacion.TabIndex = 11;
+            toolTip1.SetToolTip(dtpCreacion, "Fecha de creación del artículo");
             // 
             // label6
             // 
@@ -388,6 +386,7 @@
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(316, 23);
             txtNombre.TabIndex = 7;
+            toolTip1.SetToolTip(txtNombre, "Nombre del artículo");
             // 
             // cbxTipoArticulo
             // 
@@ -396,6 +395,7 @@
             cbxTipoArticulo.Name = "cbxTipoArticulo";
             cbxTipoArticulo.Size = new Size(126, 23);
             cbxTipoArticulo.TabIndex = 5;
+            toolTip1.SetToolTip(cbxTipoArticulo, "Tipo artículo ejem: \"Licores\"");
             // 
             // cbxMarca
             // 
@@ -404,77 +404,79 @@
             cbxMarca.Name = "cbxMarca";
             cbxMarca.Size = new Size(125, 23);
             cbxMarca.TabIndex = 4;
+            toolTip1.SetToolTip(cbxMarca, "Marca de artículo ejem: \"Pilsener\"");
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Location = new Point(14, 97);
             label4.Name = "label4";
-            label4.Size = new Size(54, 15);
+            label4.Size = new Size(62, 15);
             label4.TabIndex = 3;
-            label4.Text = "Nombre:";
+            label4.Text = "Nombre: *";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(10, 58);
             label2.Name = "label2";
-            label2.Size = new Size(78, 15);
+            label2.Size = new Size(83, 15);
             label2.TabIndex = 1;
-            label2.Text = "Tipo Artículo:";
+            label2.Text = "Tipo Artículo:*";
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Location = new Point(15, 28);
             label1.Name = "label1";
-            label1.Size = new Size(43, 15);
+            label1.Size = new Size(48, 15);
             label1.TabIndex = 0;
-            label1.Text = "Marca:";
+            label1.Text = "Marca:*";
             // 
             // label10
             // 
             label10.AutoSize = true;
             label10.Location = new Point(12, 38);
             label10.Name = "label10";
-            label10.Size = new Size(48, 15);
+            label10.Size = new Size(53, 15);
             label10.TabIndex = 19;
-            label10.Text = "Unidad:";
+            label10.Text = "Unidad:*";
             // 
             // label11
             // 
             label11.AutoSize = true;
             label11.Location = new Point(319, 38);
             label11.Name = "label11";
-            label11.Size = new Size(77, 15);
+            label11.Size = new Size(82, 15);
             label11.TabIndex = 21;
-            label11.Text = "Unidad Valor:";
+            label11.Text = "Unidad Valor:*";
             // 
             // label12
             // 
             label12.AutoSize = true;
             label12.Location = new Point(20, 36);
             label12.Name = "label12";
-            label12.Size = new Size(82, 15);
+            label12.Size = new Size(87, 15);
             label12.TabIndex = 23;
-            label12.Text = "Valor Compra:";
+            label12.Text = "Valor Compra:*";
             // 
             // label13
             // 
             label13.AutoSize = true;
             label13.Location = new Point(358, 36);
             label13.Name = "label13";
-            label13.Size = new Size(68, 15);
+            label13.Size = new Size(73, 15);
             label13.TabIndex = 25;
-            label13.Text = "Valor Venta:";
+            label13.Text = "Valor Venta:*";
             // 
             // nudUnidadValor
             // 
-            nudUnidadValor.Location = new Point(402, 36);
+            nudUnidadValor.Location = new Point(411, 35);
             nudUnidadValor.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nudUnidadValor.Name = "nudUnidadValor";
             nudUnidadValor.Size = new Size(120, 23);
             nudUnidadValor.TabIndex = 27;
+            toolTip1.SetToolTip(nudUnidadValor, "Valor de la medidad ..");
             nudUnidadValor.KeyPress += nudUnidadValor_KeyPress;
             // 
             // groupBox2
@@ -499,6 +501,7 @@
             nudValorVenta.Name = "nudValorVenta";
             nudValorVenta.Size = new Size(169, 23);
             nudValorVenta.TabIndex = 26;
+            toolTip1.SetToolTip(nudValorVenta, "Valor de venta final");
             nudValorVenta.KeyPress += nudValorVenta_KeyPress;
             // 
             // nudValorCompra
@@ -509,6 +512,7 @@
             nudValorCompra.Name = "nudValorCompra";
             nudValorCompra.Size = new Size(187, 23);
             nudValorCompra.TabIndex = 24;
+            toolTip1.SetToolTip(nudValorCompra, "Valor de compra sin impuestos");
             nudValorCompra.KeyPress += nudValorCompra_KeyPress;
             // 
             // groupBox3
@@ -528,10 +532,11 @@
             // cbxUnidadesMedidaPeso
             // 
             cbxUnidadesMedidaPeso.FormattingEnabled = true;
-            cbxUnidadesMedidaPeso.Location = new Point(84, 34);
+            cbxUnidadesMedidaPeso.Location = new Point(71, 35);
             cbxUnidadesMedidaPeso.Name = "cbxUnidadesMedidaPeso";
             cbxUnidadesMedidaPeso.Size = new Size(201, 23);
             cbxUnidadesMedidaPeso.TabIndex = 28;
+            toolTip1.SetToolTip(cbxUnidadesMedidaPeso, "Tipo de medida de articulo, gr, ml etc.");
             // 
             // groupBox4
             // 
@@ -614,7 +619,7 @@
             // 
             dgvArticulos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvArticulos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Descripcion, Papeleria, IdMarca, Marca, IdTipoArticulo, TipoArticulo, IdPorcentaje, Porcentaje, Estado, FechaCreacion, FechaActualizacion, PrecioCompra, ImpuestosValor, PrecioFinalCompra, PrecioVenta, Unidad, ValorUnidad, Editar, ActivarDesactivar });
+            dgvArticulos.Columns.AddRange(new DataGridViewColumn[] { Id, Articulo, Descripcion, Perecible, IdMarca, Marca, IdTipoArticulo, TipoArticulo, IdPorcentaje, Porcentaje, Estado, FechaCreacion, FechaActualizacion, PrecioCompra, ImpuestosValor, PrecioFinalCompra, PrecioVenta, Unidad, ValorUnidad, Editar, ActivarDesactivar });
             dgvArticulos.Location = new Point(6, 71);
             dgvArticulos.Name = "dgvArticulos";
             dgvArticulos.Size = new Size(1596, 290);
@@ -636,11 +641,11 @@
             Descripcion.HeaderText = "Descripcion";
             Descripcion.Name = "Descripcion";
             // 
-            // Papeleria
+            // Perecible
             // 
-            Papeleria.HeaderText = "Papelería";
-            Papeleria.Name = "Papeleria";
-            Papeleria.ReadOnly = true;
+            Perecible.HeaderText = "Perecible";
+            Perecible.Name = "Perecible";
+            Perecible.ReadOnly = true;
             // 
             // IdMarca
             // 
@@ -846,8 +851,6 @@
         private Label label2;
         private Label label1;
         private Label label8;
-        private DateTimePicker dtpCaducidad;
-        private Label label7;
         private DateTimePicker dtpCreacion;
         private Label label6;
         private TextBox txtId;
@@ -902,10 +905,11 @@
         private DataGridViewTextBoxColumn EstadoImp;
         private DataGridViewImageColumn QuitarImp;
         private Button btnAgregarImpuesto;
+        private CheckBox chkPerecible;
         private DataGridViewTextBoxColumn Id;
         private DataGridViewTextBoxColumn Articulo;
         private DataGridViewTextBoxColumn Descripcion;
-        private DataGridViewTextBoxColumn Papeleria;
+        private DataGridViewTextBoxColumn Perecible;
         private DataGridViewTextBoxColumn IdMarca;
         private DataGridViewTextBoxColumn Marca;
         private DataGridViewTextBoxColumn IdTipoArticulo;
