@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using FluentValidation.Results;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
@@ -23,6 +23,8 @@ namespace TiendaLaLojanita.Views
 {
     public partial class Registro_Compras : Form, ISesionReceptor
     {
+        private sealed record SugerenciaArticulo(ArticuloCompraDTO Articulo, string Texto);
+
         private readonly IProveedorService proveedorService;
         private readonly IArticuloService articuloService;
         private readonly ICompraService compraService;
@@ -31,6 +33,8 @@ namespace TiendaLaLojanita.Views
         private readonly IImpuestoService impuestoService;
         private DateTimePicker dateTimePicker;
         private List<ArticuloCompraDTO> listaArticulos;
+        private List<ArticuloDTO> listaArticulosDetalle;
+        private List<ArticuloInventarioDTO> listaArticulosInventario;
         private int contador = 0;
         private int contadorIdTemporal = 0;
         private decimal imp = 0;
@@ -49,6 +53,8 @@ namespace TiendaLaLojanita.Views
         private decimal valorCreditoSeleccionado;
         private bool cargandoProveedor;
         private bool mostrandoCreditosProveedor;
+        private readonly ListBox sugerenciasArticulos = new ListBox();
+        private bool seleccionandoSugerencia;
 
         private ProgressBar prog;
         [Browsable(false)]
@@ -65,10 +71,14 @@ namespace TiendaLaLojanita.Views
             this.creditoProveedorService = creditoProveedorService;
             this.impuestoService = impuestoService;
             this.listaArticulos = new List<ArticuloCompraDTO>();
+            this.listaArticulosDetalle = new List<ArticuloDTO>();
+            this.listaArticulosInventario = new List<ArticuloInventarioDTO>();
             this.ListaTransacciones = new List<TransaccionInventarioDTO>();
             this.listaDetalleImpuestos = new List<DetalleImpuestoCreacionDTO>();
             this.ListaTipoImpuestoDTO = new List<TipoImpuestoDTO>();
             listaImpuestos = new Dictionary<int, List<ImpuestoCalculadoDTO>>();
+            ConfigurarSugerenciasArticulos();
+            this.dtpFechaFinal.Value = DateTime.Now.AddDays(1);
         }
 
         // KeyPress handler para la columna Lote: solo letras A-Z y dígitos 0-9. Convierte letras a mayúsculas al teclear.
@@ -125,8 +135,9 @@ namespace TiendaLaLojanita.Views
             this.lblUsuario.Text = $"Usuario: {Sesion?.Usuario}";
             this.lblFechaIngreso.Text = $"Fecha Ingreso: {DateTime.Now.ToString("g")}";
             this.listaArticulos = await this.CargarListaArticulos();
+            await this.CargarDatosBusquedaArticulos();
             this.CargarDatosInciales();
-            AutoCompleteArt();
+            ActualizarSugerenciasArticulos();
         }
 
         private async void btnGuardar_Click(object sender, EventArgs e)
@@ -272,7 +283,7 @@ namespace TiendaLaLojanita.Views
                         NumeroLote = row.Cells["Lote"].Value?.ToString(),
                         Codigo = row.Cells["Codigo"].Value?.ToString(),
                         ArticuloId = Convert.ToInt32(row.Cells["IdArticulo"].Value),
-                        Cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value),
+                        Cantidad = Convert.ToDecimal(row.Cells["Cantidad"].Value),
                         ValorCompra = Convert.ToDecimal(row.Cells["ValorCompra"].Value),
                         ValorVenta = Convert.ToDecimal(row.Cells["ValorVenta"].Value),
                         Impuestos = ObtenerImpuestosParaArticulo(Convert.ToInt32(row.Cells["IdArticulo"].Value)),
@@ -361,7 +372,7 @@ namespace TiendaLaLojanita.Views
                     NumeroLote = row.Cells["Lote"].Value?.ToString(),
                     Codigo = row.Cells["Codigo"].Value?.ToString(),
                     IdArticulo = Convert.ToInt32(row.Cells["IdArticulo"].Value),
-                    Cantidad = Convert.ToInt32(row.Cells["Cantidad"].Value),
+                    Cantidad = Convert.ToDecimal(row.Cells["Cantidad"].Value),
                     ValorCompra = Convert.ToDecimal(row.Cells["ValorCompra"].Value),
                     ValorVenta = Convert.ToDecimal(row.Cells["ValorVenta"].Value),
                     Impuestos = ObtenerImpuestosParaArticulo(Convert.ToInt32(row.Cells["IdArticulo"].Value)),
@@ -400,6 +411,57 @@ namespace TiendaLaLojanita.Views
                 MessageBox.Show("No se encontraron artículos en el sistema", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             return listaArticulos;
+        }
+
+        private async Task CargarListaArticulosInventario()
+        {
+            try
+            {
+                this.listaArticulosInventario =
+                    await this.articuloService.ListarTodosArticulos(esVenta: false)
+                    ?? new List<ArticuloInventarioDTO>();
+            }
+            catch (ApiException ex)
+            {
+                this.listaArticulosInventario.Clear();
+                ApiErrorHandler.Mostrar(ex);
+            }
+            catch (Exception ex)
+            {
+                this.listaArticulosInventario.Clear();
+                MessageBox.Show(
+                    $"No se pudieron cargar los datos de lotes para la búsqueda avanzada.\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private async Task CargarDatosBusquedaArticulos()
+        {
+            await this.CargarListaArticulosInventario();
+
+            try
+            {
+                this.listaArticulosDetalle = await this.articuloService.ListaArticulos(
+                    new DateOnly(1753, 1, 1),
+                    DateOnly.MaxValue)
+                    ?? new List<ArticuloDTO>();
+            }
+            catch (ApiException ex)
+            {
+                this.listaArticulosDetalle.Clear();
+                ApiErrorHandler.Mostrar(ex);
+            }
+            catch (Exception ex)
+            {
+                this.listaArticulosDetalle.Clear();
+                MessageBox.Show(
+                    $"No se pudieron cargar las marcas y unidades para la búsqueda avanzada.\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
         private async Task CargarProveedor(string identificacion)
         {
@@ -493,24 +555,216 @@ namespace TiendaLaLojanita.Views
             }
         }
 
-        private List<ArticuloCompraDTO> BuscarNombreArticulo(string pNom)
+        private void ConfigurarSugerenciasArticulos()
         {
-            var listaTemp = new List<ArticuloCompraDTO>();
-            listaTemp = this.listaArticulos.ToList();
-            return listaTemp.Where(art => art.Nombre.Contains(pNom)).ToList();
+            sugerenciasArticulos.Visible = false;
+            sugerenciasArticulos.IntegralHeight = false;
+            sugerenciasArticulos.TabStop = false;
+            sugerenciasArticulos.DisplayMember = nameof(SugerenciaArticulo.Texto);
+            txtArticuloBusqueda.Parent.Controls.Add(sugerenciasArticulos);
+            txtArticuloBusqueda.TextChanged += (sender, e) => ActualizarSugerenciasArticulos();
+            txtArticuloBusqueda.Enter += (sender, e) => ActualizarSugerenciasArticulos();
+            txtArticuloBusqueda.Leave += OcultarSugerenciasAlPerderFoco;
+            sugerenciasArticulos.Leave += OcultarSugerenciasAlPerderFoco;
+            sugerenciasArticulos.MouseClick += (sender, e) =>
+            {
+                int indice = sugerenciasArticulos.IndexFromPoint(e.Location);
+                if (indice != ListBox.NoMatches)
+                {
+                    sugerenciasArticulos.SelectedIndex = indice;
+                    SeleccionarSugerenciaArticulo();
+                }
+            };
         }
 
-        private void AutoCompleteArt()
+        private void ActualizarSugerenciasArticulos()
         {
-            AutoCompleteStringCollection colArticulo = new AutoCompleteStringCollection();
-            List<ArticuloCompraDTO> listaArticuloAuto = BuscarNombreArticulo(this.txtArticuloBusqueda.Text);
-            foreach (ArticuloCompraDTO art in listaArticuloAuto)
+            if (seleccionandoSugerencia)
             {
-                colArticulo.Add(art.Nombre);
+                return;
             }
-            this.txtArticuloBusqueda.AutoCompleteCustomSource = colArticulo;
-            this.txtArticuloBusqueda.AutoCompleteMode = AutoCompleteMode.Suggest;
-            this.txtArticuloBusqueda.AutoCompleteSource = AutoCompleteSource.CustomSource;
+
+            var coincidencias = ObtenerSugerenciasArticulos(txtArticuloBusqueda.Text);
+            sugerenciasArticulos.BeginUpdate();
+            try
+            {
+                sugerenciasArticulos.Items.Clear();
+                sugerenciasArticulos.Items.AddRange(coincidencias.Cast<object>().ToArray());
+                sugerenciasArticulos.SelectedIndex = -1;
+                sugerenciasArticulos.SetBounds(
+                    txtArticuloBusqueda.Left,
+                    txtArticuloBusqueda.Bottom,
+                    txtArticuloBusqueda.Width,
+                    Math.Min(coincidencias.Count, 8) * sugerenciasArticulos.ItemHeight + 4);
+                sugerenciasArticulos.Visible = txtArticuloBusqueda.Focused && coincidencias.Count > 0;
+                if (sugerenciasArticulos.Visible)
+                {
+                    sugerenciasArticulos.BringToFront();
+                }
+            }
+            finally
+            {
+                sugerenciasArticulos.EndUpdate();
+            }
+        }
+
+        private List<SugerenciaArticulo> ObtenerSugerenciasArticulos(string consulta)
+        {
+            var articulosPorNombre = BuscarArticulos.PorCampos(
+                this.listaArticulos,
+                consulta,
+                articulo => new[] { articulo.Nombre, articulo.Id.ToString(CultureInfo.InvariantCulture) });
+            var articulosPorInventario = BuscarArticulos.PorCampos(
+                this.listaArticulosInventario,
+                consulta,
+                ObtenerCamposBusquedaInventario);
+            var articulosPorDetalle = BuscarArticulos.PorCampos(
+                this.listaArticulosDetalle,
+                consulta,
+                ObtenerCamposBusquedaArticulo);
+
+            var idsCoincidentes = new HashSet<int>(articulosPorNombre.Select(articulo => articulo.Id));
+            foreach (var articuloInventario in articulosPorInventario)
+            {
+                idsCoincidentes.Add(articuloInventario.IdArticulo);
+            }
+            foreach (var articuloDetalle in articulosPorDetalle)
+            {
+                idsCoincidentes.Add(articuloDetalle.Id);
+            }
+
+            return this.listaArticulos
+                .Where(articulo => idsCoincidentes.Contains(articulo.Id))
+                .GroupBy(articulo => articulo.Id)
+                .Select(grupo =>
+                {
+                    var articulo = grupo.First();
+                    var inventario = articulosPorInventario.FirstOrDefault(
+                        item => item.IdArticulo == articulo.Id)
+                        ?? this.listaArticulosInventario.FirstOrDefault(
+                            item => item.IdArticulo == articulo.Id);
+                    var detalle = articulosPorDetalle.FirstOrDefault(
+                        item => item.Id == articulo.Id);
+
+                    return new SugerenciaArticulo(
+                        articulo,
+                        CrearTextoSugerencia(articulo, detalle, inventario));
+                })
+                .ToList();
+        }
+
+        private static IEnumerable<string?> ObtenerCamposBusquedaArticulo(ArticuloDTO articulo)
+        {
+            string? unidadNombre = articulo.UnidadMedidaDto?.Nombre;
+            string? unidadValor = articulo.UnidadValor?.ToString(CultureInfo.CurrentCulture);
+            return new[]
+            {
+                articulo.Nombre,
+                articulo.MarcaDTO?.Nombre,
+                unidadNombre,
+                unidadValor,
+                string.IsNullOrWhiteSpace(unidadNombre) || string.IsNullOrWhiteSpace(unidadValor)
+                    ? null
+                    : $"{unidadValor} {unidadNombre}"
+            };
+        }
+
+        private static IEnumerable<string?> ObtenerCamposBusquedaInventario(ArticuloInventarioDTO articulo)
+        {
+            string? unidadNombre = articulo.Articulo?.UnidadMedidaDto?.Nombre;
+            string? unidadValor = articulo.Articulo?.UnidadValor?.ToString(CultureInfo.CurrentCulture);
+            return new[]
+            {
+                articulo.Articulo?.Nombre,
+                articulo.Articulo?.MarcaDTO?.Nombre,
+                unidadNombre,
+                unidadValor,
+                string.IsNullOrWhiteSpace(unidadNombre) || string.IsNullOrWhiteSpace(unidadValor)
+                    ? null
+                    : $"{unidadValor} {unidadNombre}",
+                articulo.NumeroLote,
+                articulo.Codigo,
+                articulo.FechaExpiracion?.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture),
+                articulo.FechaExpiracion?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            };
+        }
+
+        private static string CrearTextoSugerencia(
+            ArticuloCompraDTO articulo,
+            ArticuloDTO? detalle,
+            ArticuloInventarioDTO? inventario)
+        {
+            var partes = new List<string> { articulo.Nombre };
+            string? marca = detalle?.MarcaDTO?.Nombre ?? inventario?.Articulo?.MarcaDTO?.Nombre;
+            string? unidadNombre = detalle?.UnidadMedidaDto?.Nombre ?? inventario?.Articulo?.UnidadMedidaDto?.Nombre;
+            string? unidadValor =
+                detalle?.UnidadValor?.ToString(CultureInfo.CurrentCulture) ??
+                inventario?.Articulo?.UnidadValor?.ToString(CultureInfo.CurrentCulture);
+
+            if (!string.IsNullOrWhiteSpace(marca))
+            {
+                partes.Add(marca);
+            }
+
+            string unidad = $"{unidadValor} {unidadNombre}".Trim();
+            if (!string.IsNullOrWhiteSpace(unidad))
+            {
+                partes.Add(unidad);
+            }
+
+            if (!string.IsNullOrWhiteSpace(inventario?.Codigo))
+            {
+                partes.Add($"Código: {inventario.Codigo}");
+            }
+
+            if (!string.IsNullOrWhiteSpace(inventario?.NumeroLote))
+            {
+                partes.Add($"Lote: {inventario.NumeroLote}");
+            }
+
+            if (inventario?.FechaExpiracion is DateOnly fechaExpiracion)
+            {
+                partes.Add($"Caducidad: {fechaExpiracion.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture)}");
+            }
+
+            return string.Join(" | ", partes);
+        }
+
+        private void OcultarSugerenciasAlPerderFoco(object? sender, EventArgs e)
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+            {
+                return;
+            }
+
+            BeginInvoke((Action)(() =>
+            {
+                if (!IsDisposed && !txtArticuloBusqueda.Focused && !sugerenciasArticulos.Focused)
+                {
+                    sugerenciasArticulos.Visible = false;
+                }
+            }));
+        }
+
+        private void SeleccionarSugerenciaArticulo()
+        {
+            if (sugerenciasArticulos.SelectedItem is not SugerenciaArticulo sugerencia)
+            {
+                return;
+            }
+
+            seleccionandoSugerencia = true;
+            try
+            {
+                txtArticuloBusqueda.Text = sugerencia.Articulo.Nombre;
+                txtArticuloBusqueda.SelectionStart = txtArticuloBusqueda.TextLength;
+                sugerenciasArticulos.Visible = false;
+                txtArticuloBusqueda.Focus();
+            }
+            finally
+            {
+                seleccionandoSugerencia = false;
+            }
         }
 
 
@@ -518,14 +772,40 @@ namespace TiendaLaLojanita.Views
         {
             // Usar Trim() en la entrada para ignorar espacios en blanco al inicio/final
             string query = this.txtArticuloBusqueda?.Text?.Trim() ?? string.Empty;
-            ArticuloCompraDTO articuloActual = null;
-            int temp = 0;
-            // Primero intentar buscar por código (string) sin depender de TryParse
-            articuloActual = this.listaArticulos.FirstOrDefault(art => art.Nombre != null && art.Nombre == query || art.Id.ToString() == query);
+            ArticuloCompraDTO? articuloActual = this.listaArticulos.FirstOrDefault(
+                articulo =>
+                    string.Equals(articulo.Nombre, query, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(articulo.Id.ToString(CultureInfo.InvariantCulture), query, StringComparison.Ordinal));
+
+            if (articuloActual is null)
+            {
+                var coincidencias = ObtenerSugerenciasArticulos(query)
+                    .Select(sugerencia => sugerencia.Articulo)
+                    .GroupBy(articulo => articulo.Id)
+                    .Select(grupo => grupo.First())
+                    .ToList();
+
+                if (coincidencias.Count == 1)
+                {
+                    articuloActual = coincidencias[0];
+                }
+                else if (coincidencias.Count > 1)
+                {
+                    ActualizarSugerenciasArticulos();
+                    MessageBox.Show(
+                        "Se encontraron varios artículos. Seleccione el artículo correcto en la lista de sugerencias.",
+                        "Búsqueda ambigua",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    txtArticuloBusqueda.Focus();
+                    ActualizarSugerenciasArticulos();
+                    return;
+                }
+            }
 
             if (articuloActual == null)
             {
-                MessageBox.Show("No se encontró ningun artículo con el nombre o código ingresado!!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No se encontró ningún artículo con los datos ingresados.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             // Finalmente, intentar buscar por nombre (comparación exacta, insensible a mayúsculas)
@@ -544,8 +824,8 @@ namespace TiendaLaLojanita.Views
                     {
                         if (row.Cells["IdArticulo"].Value != null && Convert.ToInt32(row.Cells["IdArticulo"].Value) == articuloActual.Id)
                         {
-                            row.Cells["Cantidad"].Value = Convert.ToInt32(row.Cells["Cantidad"].Value) + 1;
-                            this.ActualizarCantidad(articuloActual.Id, Convert.ToInt32(row.Cells["Cantidad"].Value), Convert.ToDecimal(row.Cells["ValorCompra"].Value));
+                            row.Cells["Cantidad"].Value = Convert.ToDecimal(row.Cells["Cantidad"].Value) + 1;
+                            this.ActualizarCantidad(articuloActual.Id, Convert.ToDecimal(row.Cells["Cantidad"].Value), Convert.ToDecimal(row.Cells["ValorCompra"].Value));
                             this.RecalcularImpuestosDetalle(articuloCompra);
                             this.CalcularTotales();
                         }
@@ -637,7 +917,7 @@ namespace TiendaLaLojanita.Views
                 articuloImpuestos.Add(impuesto);
             }
             int index = this.dgvDetalleCompra.Rows.Add(new object[] {
-                string.IsNullOrWhiteSpace(this.txtIdCompra.Text) ? 0 : --this.contadorIdTemporal,
+                this.SiguienteIdDetalleTemporal(),
                 0,
                 articuloActual.Id,
                 "",
@@ -648,16 +928,25 @@ namespace TiendaLaLojanita.Views
                 articuloActual.ValorCompra,
                 articuloActual.ValorVenta,
                 0,
-                Convert.ToString(DateTime.Now)
+                articuloActual.Perecible == true ? Convert.ToString(DateTime.Now) : null
             });
 
             DataGridViewRow fila = this.dgvDetalleCompra.Rows[index];
+            fila.Tag = articuloActual;
+            fila.Cells["FechaExpiracion"].ReadOnly = articuloActual.Perecible != true;
             decimal valorImpuesto = 0;
             fila.Cells[9].Value = valorImpuesto;
             fila.Cells[10].Value = articuloActual.ValorCompra * cant + valorImpuesto;
-            contador++;
             this.CalcularTotales();
         }
+
+        private int SiguienteIdDetalleTemporal()
+        {
+            return string.IsNullOrWhiteSpace(this.txtIdCompra.Text)
+                ? ++this.contador
+                : --this.contadorIdTemporal;
+        }
+
         private void LimpiarValores()
         {
             this.imp = 0;
@@ -1366,6 +1655,11 @@ namespace TiendaLaLojanita.Views
                 }
                 if (dgvDetalleCompra.Columns[e.ColumnIndex].Name == "FechaExpiracion")
                 {
+                    if (dgvDetalleCompra.Rows[e.RowIndex].Tag is not ArticuloDTO articulo || articulo.Perecible != true)
+                    {
+                        return;
+                    }
+
                     dateTimePicker = new DateTimePicker();
 
                     dgvDetalleCompra.Controls.Add(dateTimePicker);
@@ -1448,11 +1742,59 @@ namespace TiendaLaLojanita.Views
             dateTimePicker.Visible = false;
         }
 
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Tab && txtArticuloBusqueda.Focused && dgvDetalleCompra.CanFocus)
+            {
+                var fila = dgvDetalleCompra.Rows.Cast<DataGridViewRow>()
+                    .FirstOrDefault(row => row.Visible && !row.IsNewRow);
+                var celda = fila?.Cells.Cast<DataGridViewCell>()
+                    .Where(cell => cell.Visible && !cell.ReadOnly && cell is DataGridViewTextBoxCell)
+                    .OrderBy(cell => cell.OwningColumn.DisplayIndex)
+                    .FirstOrDefault();
+
+                if (celda != null)
+                {
+                    sugerenciasArticulos.Visible = false;
+                    dgvDetalleCompra.CurrentCell = celda;
+                    dgvDetalleCompra.Focus();
+                    dgvDetalleCompra.BeginEdit(true);
+                    return true;
+                }
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private void txtArticuloBusqueda_KeyDown_1(object sender, KeyEventArgs e)
         {
+            if (sugerenciasArticulos.Visible && (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up))
+            {
+                int indice = sugerenciasArticulos.SelectedIndex;
+                indice = e.KeyCode == Keys.Down
+                    ? Math.Min(indice + 1, sugerenciasArticulos.Items.Count - 1)
+                    : indice < 0 ? sugerenciasArticulos.Items.Count - 1 : Math.Max(indice - 1, 0);
+                sugerenciasArticulos.SelectedIndex = indice;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
+            if (sugerenciasArticulos.Visible && e.KeyCode == Keys.Escape)
+            {
+                sugerenciasArticulos.Visible = false;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true; // Evita el sonido "ding"
+                if (sugerenciasArticulos.Visible && sugerenciasArticulos.SelectedIndex >= 0)
+                {
+                    SeleccionarSugerenciaArticulo();
+                    return;
+                }
+
                 if (!string.IsNullOrWhiteSpace(txtArticuloBusqueda.Text))
                 {
                     this.BusquedaArticulo();
@@ -1478,6 +1820,7 @@ namespace TiendaLaLojanita.Views
             this.dgvDetalleCompra.Rows.Clear();
             this.dgvDetalleCompra.Refresh();
             this.contador = 0;
+            this.contadorIdTemporal = 0;
             this.TotalGeneral = 0m;
             this.idCreditoSeleccionado = null;
             this.valorCreditoSeleccionado = 0m;
@@ -1510,9 +1853,10 @@ namespace TiendaLaLojanita.Views
                 prog.Show();
                 this.listaArticulos = new List<ArticuloCompraDTO>();
                 this.listaArticulos = await this.CargarListaArticulos();
+                await this.CargarDatosBusquedaArticulos();
                 this.listaTemp = new List<ArticuloCompraDTO>();
                 this.listaTemp = this.listaArticulos.ToList();
-                this.AutoCompleteArt();
+                this.ActualizarSugerenciasArticulos();
                 prog.Hide();
                 MessageBox.Show($"Artículos recargados!!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -1521,22 +1865,26 @@ namespace TiendaLaLojanita.Views
 
         private void dgvDetalleCompra_EditingControlShowing_1(object sender, DataGridViewEditingControlShowingEventArgs e)
         {
+            if (e.Control is TextBox editor)
+            {
+                // El editor se reutiliza entre columnas: limpiar manejadores previos
+                editor.KeyPress -= ValidacionesDecimales.KeyPressDecimal;
+                editor.KeyPress -= textBox_KeyPress;
+            }
+
             switch (dgvDetalleCompra.Columns[dgvDetalleCompra.CurrentCell.ColumnIndex].Name)
             {
+                case "Cantidad":
+                    if (e.Control is TextBox txtCantidad)
+                    {
+                        txtCantidad.KeyPress += ValidacionesDecimales.KeyPressDecimal;
+                    }
+                    break;
                 case "ValorCompra":
                     if (e.Control is TextBox)
                     {
                         TextBox textBox = e.Control as TextBox;
-                        textBox.KeyPress -= new KeyPressEventHandler(textBox_KeyPress);
                         textBox.KeyPress += new KeyPressEventHandler(textBox_KeyPress);
-                    }
-                    break;
-                case "Cantidad":
-                    if (e.Control is TextBox)
-                    {
-                        TextBox textBox = e.Control as TextBox;
-                        textBox.KeyPress -= new KeyPressEventHandler(textBox_KeyPressPunto);
-                        textBox.KeyPress += new KeyPressEventHandler(textBox_KeyPressPunto);
                     }
                     break;
                 case "Lote":
@@ -1628,7 +1976,7 @@ namespace TiendaLaLojanita.Views
                 listaImpuestos[articulo.Id] = impuestosArticulo;
                 decimal totalImpuestos = impuestosArticulo.Sum(impuesto => impuesto.ValorImpuesto);
                 dgvDetalleCompra.Rows.Add(
-                    contador++,
+                    this.SiguienteIdDetalleTemporal(),
                     0,
                     articulo.Id,
                     articuloInventario.NumeroLote,

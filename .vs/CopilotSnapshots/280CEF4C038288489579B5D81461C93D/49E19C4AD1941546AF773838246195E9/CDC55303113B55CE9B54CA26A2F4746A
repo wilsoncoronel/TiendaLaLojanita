@@ -1,0 +1,57 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Views;
+
+internal class VentaPrueba : Registro_Ventas
+{
+    public VentaPrueba() : base(null!, null!, null!, null!, null!, null!, null!, null!) { }
+    protected override void OnLoad(EventArgs e) { }
+}
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        using var form = new VentaPrueba();
+        var tipo = typeof(Registro_Ventas);
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        T Campo<T>(string nombre) => (T)tipo.GetField(nombre, flags)!.GetValue(form)!;
+        void Tecla(Keys tecla) => tipo.GetMethod("txtArticuloBusqueda_KeyDown", flags)!.Invoke(form, new object[] { Campo<TextBox>("txtArticuloBusqueda"), new KeyEventArgs(tecla) });
+        void Comprobar(bool condicion, string mensaje) { if (!condicion) throw new Exception(mensaje); }
+        tipo.GetField("listaArticulos", flags)!.SetValue(form, new List<ArticuloVentaDTO> {
+            new() { Id = 1, Nombre = "Café Marca Águila" },
+            new() { Id = 2, Nombre = "Leche Marca Sol" },
+            new() { Id = 3, Nombre = "Azúcar marca Águila" }
+        });
+        var texto = Campo<TextBox>("txtArticuloBusqueda");
+        var lista = Campo<ListBox>("sugerenciasArticulos");
+        var tabla = Campo<DataGridView>("dgvDetallesVenta");
+        form.Show();
+        texto.Focus();
+        Application.DoEvents();
+        Comprobar(texto.Focused, "El campo de búsqueda no tiene foco.");
+        texto.Text = "aGUiLa";
+        Comprobar(lista.Visible && lista.Items.Count == 2, "La búsqueda parcial sin acentos ni mayúsculas falló.");
+        Comprobar(lista.SelectedIndex == -1, "No debe seleccionarse automáticamente.");
+        Tecla(Keys.Down);
+        Comprobar(lista.SelectedIndex == 0, "Flecha abajo no seleccionó la primera sugerencia.");
+        Tecla(Keys.Enter);
+        Comprobar(texto.Text == "Café Marca Águila" && !lista.Visible, "Enter no completó la sugerencia.");
+        Comprobar(tabla.Rows.Count == 0, "Seleccionar una sugerencia no debe agregar una venta.");
+        texto.Text = "marca";
+        Tecla(Keys.Up);
+        Comprobar(lista.SelectedIndex == 2, "Flecha arriba no seleccionó la última sugerencia.");
+        Tecla(Keys.Escape);
+        Comprobar(!lista.Visible && texto.Text == "marca", "Escape no ocultó las sugerencias.");
+        texto.Text = "sin coincidencia";
+        Comprobar(!lista.Visible && lista.Items.Count == 0, "Una búsqueda sin resultados debe ocultar la lista.");
+        texto.Clear();
+        Comprobar(!lista.Visible && lista.Items.Count == 0, "Una búsqueda vacía debe ocultar la lista.");
+        texto.Text = "sol";
+        tipo.GetField("listaArticulos", flags)!.SetValue(form, new List<ArticuloVentaDTO> { new() { Id = 4, Nombre = "Pan Solar" } });
+        tipo.GetMethod("ActualizarSugerenciasArticulos", flags)!.Invoke(form, null);
+        Comprobar(lista.Items.Count == 1 && ((ArticuloVentaDTO)lista.Items[0]).Nombre == "Pan Solar", "La lista recargada no se reflejó en las sugerencias.");
+        Console.WriteLine("Verificación de sugerencias de ventas correcta.");
+    }
+}

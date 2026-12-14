@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Inventario));
             groupBox3 = new GroupBox();
             btbBuscarInv = new Button();
@@ -59,9 +60,9 @@
             groupBox4 = new GroupBox();
             lblFecha = new Label();
             lblUser = new Label();
-            btnCancelar = new Button();
             btnGenerarCodigoArticulo = new Button();
             btnRegistroAjustesInventario = new Button();
+            toolTip1 = new ToolTip(components);
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvInventario).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDetallesInventario).BeginInit();
@@ -278,15 +279,6 @@
             lblUser.Size = new Size(0, 15);
             lblUser.TabIndex = 2;
             // 
-            // btnCancelar
-            // 
-            btnCancelar.Image = Properties.Resources.cancelar_resize;
-            btnCancelar.Location = new Point(381, 12);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(181, 68);
-            btnCancelar.TabIndex = 4;
-            btnCancelar.UseVisualStyleBackColor = true;
-            // 
             // btnGenerarCodigoArticulo
             // 
             btnGenerarCodigoArticulo.Image = Properties.Resources.inventario;
@@ -294,6 +286,7 @@
             btnGenerarCodigoArticulo.Name = "btnGenerarCodigoArticulo";
             btnGenerarCodigoArticulo.Size = new Size(181, 68);
             btnGenerarCodigoArticulo.TabIndex = 6;
+            toolTip1.SetToolTip(btnGenerarCodigoArticulo, "Impresión códigos de barras artículos");
             btnGenerarCodigoArticulo.UseVisualStyleBackColor = true;
             btnGenerarCodigoArticulo.Click += btnGenerarCodigoArticulo_Click;
             // 
@@ -304,6 +297,7 @@
             btnRegistroAjustesInventario.Name = "btnRegistroAjustesInventario";
             btnRegistroAjustesInventario.Size = new Size(181, 68);
             btnRegistroAjustesInventario.TabIndex = 7;
+            toolTip1.SetToolTip(btnRegistroAjustesInventario, "Registro de Ajustes de inventario");
             btnRegistroAjustesInventario.UseVisualStyleBackColor = true;
             btnRegistroAjustesInventario.Click += btnRegistroAjustesInventario_Click;
             // 
@@ -314,7 +308,6 @@
             ClientSize = new Size(1637, 499);
             Controls.Add(btnRegistroAjustesInventario);
             Controls.Add(btnGenerarCodigoArticulo);
-            Controls.Add(btnCancelar);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Name = "Inventario";
@@ -342,7 +335,6 @@
         private GroupBox groupBox4;
         private DataGridView dgvInventario;
         private Button btnGuardar;
-        private Button btnCancelar;
         private Button btbBuscarInv;
         private Button btnExistenciasInventario;
         private GroupBox groupBox5;
@@ -370,5 +362,6 @@
         private Button btnRegistroAjustesInventario;
         private Label lblFecha;
         private Label lblUser;
+        private ToolTip toolTip1;
     }
 }

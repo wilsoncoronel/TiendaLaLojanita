@@ -86,5 +86,10 @@ namespace TiendaLaLojanita
                 Cursor = Cursors.Default;
             }
         }
+
+        private void FrmLoggin_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

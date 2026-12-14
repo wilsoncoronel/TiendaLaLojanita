@@ -358,6 +358,7 @@ namespace TiendaLaLojanita.Views
                 articulo.EstadoVisual = true;
                 articulo.Estado = true;
                 articulo.Papeleria = false;
+                articulo.Perecible = false;
                 articulo.IdUsuarioCreador = idUsuarioCreador;
             }
         }

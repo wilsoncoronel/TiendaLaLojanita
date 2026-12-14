@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             dgvCompraDevolucion = new DataGridView();
             Id = new DataGridViewTextBoxColumn();
@@ -52,6 +53,7 @@
             groupBox2 = new GroupBox();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btnSeleccionArticulos = new Button();
             btnRecargarArticulos = new Button();
             button1 = new Button();
             txtArtículo = new TextBox();
@@ -97,8 +99,11 @@
             label6 = new Label();
             label9 = new Label();
             groupBox3 = new GroupBox();
+            lblFechaIngreso = new Label();
+            lblUsuario = new Label();
             btnGuardar = new Button();
             btnBorrar = new Button();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCompraDevolucion).BeginInit();
             groupBox2.SuspendLayout();
@@ -110,6 +115,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvMovimientosCredito).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCreditosDevolucion).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvDevoluciones).BeginInit();
+            groupBox3.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -191,9 +197,9 @@
             label5.AutoSize = true;
             label5.Location = new Point(16, 180);
             label5.Name = "label5";
-            label5.Size = new Size(64, 15);
+            label5.Size = new Size(69, 15);
             label5.TabIndex = 13;
-            label5.Text = "Proveedor:";
+            label5.Text = "Proveedor*:";
             // 
             // cbxProveedor
             // 
@@ -202,6 +208,7 @@
             cbxProveedor.Name = "cbxProveedor";
             cbxProveedor.Size = new Size(271, 23);
             cbxProveedor.TabIndex = 12;
+            toolTip1.SetToolTip(cbxProveedor, "Proveedor al que se le devuelve los artículos");
             // 
             // cbxTipoDevolucion
             // 
@@ -210,15 +217,16 @@
             cbxTipoDevolucion.Name = "cbxTipoDevolucion";
             cbxTipoDevolucion.Size = new Size(133, 23);
             cbxTipoDevolucion.TabIndex = 11;
+            toolTip1.SetToolTip(cbxTipoDevolucion, "Tipo de devolución físico, o crédito");
             // 
             // label7
             // 
             label7.AutoSize = true;
             label7.Location = new Point(16, 144);
             label7.Name = "label7";
-            label7.Size = new Size(96, 15);
+            label7.Size = new Size(101, 15);
             label7.TabIndex = 10;
-            label7.Text = "Tipo Devolución:";
+            label7.Text = "Tipo Devolución*:";
             // 
             // cbxEstado
             // 
@@ -228,6 +236,7 @@
             cbxEstado.Name = "cbxEstado";
             cbxEstado.Size = new Size(133, 23);
             cbxEstado.TabIndex = 7;
+            toolTip1.SetToolTip(cbxEstado, "Estado de devolución");
             // 
             // dtpCreacion
             // 
@@ -236,6 +245,7 @@
             dtpCreacion.Name = "dtpCreacion";
             dtpCreacion.Size = new Size(271, 23);
             dtpCreacion.TabIndex = 6;
+            toolTip1.SetToolTip(dtpCreacion, "Fecha en la que se crea la devolución");
             // 
             // txtMotivo
             // 
@@ -243,6 +253,7 @@
             txtMotivo.Name = "txtMotivo";
             txtMotivo.Size = new Size(384, 23);
             txtMotivo.TabIndex = 5;
+            toolTip1.SetToolTip(txtMotivo, "Motivo de decolucion ejem: \"Producto Caducado\"");
             // 
             // txtId
             // 
@@ -257,27 +268,27 @@
             label4.AutoSize = true;
             label4.Location = new Point(16, 115);
             label4.Name = "label4";
-            label4.Size = new Size(45, 15);
+            label4.Size = new Size(50, 15);
             label4.TabIndex = 3;
-            label4.Text = "Estado:";
+            label4.Text = "Estado*:";
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Location = new Point(16, 81);
             label3.Name = "label3";
-            label3.Size = new Size(91, 15);
+            label3.Size = new Size(96, 15);
             label3.TabIndex = 2;
-            label3.Text = "Fecha Creación:";
+            label3.Text = "Fecha Creación*:";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(16, 50);
             label2.Name = "label2";
-            label2.Size = new Size(111, 15);
+            label2.Size = new Size(119, 15);
             label2.TabIndex = 1;
-            label2.Text = "Motivo Devolución:";
+            label2.Text = "Motivo Devolución *:";
             // 
             // label1
             // 
@@ -310,6 +321,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(btnSeleccionArticulos);
             tabPage1.Controls.Add(btnRecargarArticulos);
             tabPage1.Controls.Add(button1);
             tabPage1.Controls.Add(txtArtículo);
@@ -326,23 +338,36 @@
             tabPage1.Text = "Detalle devolución";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // btnSeleccionArticulos
+            // 
+            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
+            btnSeleccionArticulos.Location = new Point(715, 13);
+            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
+            btnSeleccionArticulos.Size = new Size(75, 34);
+            btnSeleccionArticulos.TabIndex = 14;
+            toolTip1.SetToolTip(btnSeleccionArticulos, "Seleccionar artículo");
+            btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
+            // 
             // btnRecargarArticulos
             // 
             btnRecargarArticulos.Image = Properties.Resources.gratis_png_iconos_de_la_computadora_recargar_restaurar_icono_removebg_preview;
-            btnRecargarArticulos.Location = new Point(734, 9);
+            btnRecargarArticulos.Location = new Point(796, 12);
             btnRecargarArticulos.Name = "btnRecargarArticulos";
             btnRecargarArticulos.Size = new Size(72, 36);
             btnRecargarArticulos.TabIndex = 8;
+            toolTip1.SetToolTip(btnRecargarArticulos, "Recargar artículos");
             btnRecargarArticulos.UseVisualStyleBackColor = true;
             btnRecargarArticulos.Click += btnRecargarArticulos_Click;
             // 
             // button1
             // 
             button1.Image = Properties.Resources.lupa_min;
-            button1.Location = new Point(646, 9);
+            button1.Location = new Point(637, 12);
             button1.Name = "button1";
             button1.Size = new Size(72, 36);
             button1.TabIndex = 7;
+            toolTip1.SetToolTip(button1, "Buscar artículo para devolución");
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
@@ -408,7 +433,7 @@
             dgvDetalleDevolucion.Columns.AddRange(new DataGridViewColumn[] { IdDetalle, IdArticulo, Codigo, Lote, Articulo, ValorCompra, Cantidad, Quitar });
             dgvDetalleDevolucion.Location = new Point(8, 56);
             dgvDetalleDevolucion.Name = "dgvDetalleDevolucion";
-            dgvDetalleDevolucion.Size = new Size(851, 275);
+            dgvDetalleDevolucion.Size = new Size(860, 275);
             dgvDetalleDevolucion.TabIndex = 1;
             dgvDetalleDevolucion.CellClick += dgvDetalleDevolucion_CellClick_1;
             dgvDetalleDevolucion.CellValueChanged += dgvDetalleDevolucion_CellValueChanged;
@@ -652,12 +677,30 @@
             // 
             // groupBox3
             // 
+            groupBox3.Controls.Add(lblFechaIngreso);
+            groupBox3.Controls.Add(lblUsuario);
             groupBox3.Location = new Point(953, 5);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(384, 100);
             groupBox3.TabIndex = 2;
             groupBox3.TabStop = false;
             groupBox3.Text = "Datos Usuario";
+            // 
+            // lblFechaIngreso
+            // 
+            lblFechaIngreso.AutoSize = true;
+            lblFechaIngreso.Location = new Point(15, 60);
+            lblFechaIngreso.Name = "lblFechaIngreso";
+            lblFechaIngreso.Size = new Size(0, 15);
+            lblFechaIngreso.TabIndex = 1;
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.AutoSize = true;
+            lblUsuario.Location = new Point(15, 33);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(0, 15);
+            lblUsuario.TabIndex = 0;
             // 
             // btnGuardar
             // 
@@ -666,16 +709,18 @@
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(134, 45);
             btnGuardar.TabIndex = 3;
+            toolTip1.SetToolTip(btnGuardar, "Guardar Devolución");
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
             // btnBorrar
             // 
-            btnBorrar.Image = Properties.Resources.cancelar_resize;
+            btnBorrar.Image = Properties.Resources.clear;
             btnBorrar.Location = new Point(1203, 112);
             btnBorrar.Name = "btnBorrar";
             btnBorrar.Size = new Size(134, 45);
             btnBorrar.TabIndex = 4;
+            toolTip1.SetToolTip(btnBorrar, "Limpiar el formulario y cancelar el guardado");
             btnBorrar.UseVisualStyleBackColor = true;
             btnBorrar.Click += btnBorrar_Click;
             // 
@@ -706,6 +751,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvMovimientosCredito).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvCreditosDevolucion).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvDevoluciones).EndInit();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -773,7 +820,7 @@
         private TextBox txtCodigoArticulo;
         private Label label12;
         private TextBox txtLoteArticulo;
-        private Label label11;
+        private Label lblFechaIngreso;
         private TextBox txtIdArticulo;
         private Label label10;
         private ComboBox cbxProveedor;
@@ -794,5 +841,8 @@
         private DataGridViewTextBoxColumn EstadoDev;
         private DataGridViewImageColumn Cargar;
         private DataGridViewImageColumn Reversar;
+        private Button btnSeleccionArticulos;
+        private ToolTip toolTip1;
+        private Label lblUsuario;
     }
 }

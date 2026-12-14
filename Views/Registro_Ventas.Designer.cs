@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Registro_Ventas));
             groupBox1 = new GroupBox();
             btnAgregarCliente = new Button();
@@ -37,7 +38,7 @@
             label16 = new Label();
             txtTelefono = new TextBox();
             label7 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dtpVenta = new DateTimePicker();
             label5 = new Label();
             txtEmail = new TextBox();
             label4 = new Label();
@@ -50,6 +51,7 @@
             groupBox2 = new GroupBox();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btnSeleccionArticulos = new Button();
             btnRecargarArticulos = new Button();
             btnBusquedaArticulo = new Button();
             dgvDetallesVenta = new DataGridView();
@@ -95,10 +97,8 @@
             label14 = new Label();
             dtpModificacion = new DateTimePicker();
             dtpCreacion = new DateTimePicker();
-            dtpVenta = new DateTimePicker();
             label11 = new Label();
             label9 = new Label();
-            label8 = new Label();
             btnGuardar = new Button();
             btnCancelar = new Button();
             groupBox6 = new GroupBox();
@@ -111,9 +111,8 @@
             txtPago = new TextBox();
             label19 = new Label();
             btnPagos = new Button();
-            menuStrip1 = new MenuStrip();
             btnReportes = new Button();
-            btnSeleccionArticulos = new Button();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             tabControl1.SuspendLayout();
@@ -135,7 +134,7 @@
             groupBox1.Controls.Add(label16);
             groupBox1.Controls.Add(txtTelefono);
             groupBox1.Controls.Add(label7);
-            groupBox1.Controls.Add(dateTimePicker1);
+            groupBox1.Controls.Add(dtpVenta);
             groupBox1.Controls.Add(label5);
             groupBox1.Controls.Add(txtEmail);
             groupBox1.Controls.Add(label4);
@@ -159,6 +158,7 @@
             btnAgregarCliente.Name = "btnAgregarCliente";
             btnAgregarCliente.Size = new Size(47, 34);
             btnAgregarCliente.TabIndex = 17;
+            toolTip1.SetToolTip(btnAgregarCliente, "Crear Cliente");
             btnAgregarCliente.UseVisualStyleBackColor = true;
             btnAgregarCliente.Click += btnAgregarCliente_Click;
             // 
@@ -214,13 +214,14 @@
             label7.TabIndex = 11;
             label7.Text = "Telefono:";
             // 
-            // dateTimePicker1
+            // dtpVenta
             // 
-            dateTimePicker1.Format = DateTimePickerFormat.Short;
-            dateTimePicker1.Location = new Point(512, 52);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(183, 23);
-            dateTimePicker1.TabIndex = 10;
+            dtpVenta.Format = DateTimePickerFormat.Short;
+            dtpVenta.Location = new Point(512, 52);
+            dtpVenta.Name = "dtpVenta";
+            dtpVenta.Size = new Size(183, 23);
+            dtpVenta.TabIndex = 10;
+            toolTip1.SetToolTip(dtpVenta, "Fecha de creacion de la venta");
             // 
             // label5
             // 
@@ -272,6 +273,7 @@
             btnBuscarCliente.Name = "btnBuscarCliente";
             btnBuscarCliente.Size = new Size(40, 34);
             btnBuscarCliente.TabIndex = 3;
+            toolTip1.SetToolTip(btnBuscarCliente, "Buscar cliente");
             btnBuscarCliente.UseVisualStyleBackColor = true;
             btnBuscarCliente.Click += btnBuscarCliente_Click;
             // 
@@ -292,6 +294,7 @@
             txtIdentificaconCliente.PlaceholderText = "170000000000";
             txtIdentificaconCliente.Size = new Size(211, 23);
             txtIdentificaconCliente.TabIndex = 1;
+            toolTip1.SetToolTip(txtIdentificaconCliente, "Ingreso indentificación cliente");
             txtIdentificaconCliente.KeyDown += txtIdentificaconCliente_KeyDown;
             // 
             // label1
@@ -299,9 +302,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(14, 23);
             label1.Name = "label1";
-            label1.Size = new Size(101, 15);
+            label1.Size = new Size(106, 15);
             label1.TabIndex = 0;
-            label1.Text = "Identifiación/Ruc:";
+            label1.Text = "Identifiación/Ruc*:";
             // 
             // groupBox2
             // 
@@ -342,6 +345,17 @@
             tabPage1.Text = "Detalle Venta";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // btnSeleccionArticulos
+            // 
+            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
+            btnSeleccionArticulos.Location = new Point(670, 13);
+            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
+            btnSeleccionArticulos.Size = new Size(75, 39);
+            btnSeleccionArticulos.TabIndex = 17;
+            toolTip1.SetToolTip(btnSeleccionArticulos, "Selección de artículos");
+            btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
+            // 
             // btnRecargarArticulos
             // 
             btnRecargarArticulos.Image = (Image)resources.GetObject("btnRecargarArticulos.Image");
@@ -349,16 +363,18 @@
             btnRecargarArticulos.Name = "btnRecargarArticulos";
             btnRecargarArticulos.Size = new Size(49, 39);
             btnRecargarArticulos.TabIndex = 16;
+            toolTip1.SetToolTip(btnRecargarArticulos, "Recargar artículos");
             btnRecargarArticulos.UseVisualStyleBackColor = true;
             btnRecargarArticulos.Click += btnRecargarArticulos_Click_1;
             // 
             // btnBusquedaArticulo
             // 
-            btnBusquedaArticulo.Image = (Image)resources.GetObject("btnBusquedaArticulo.Image");
+            btnBusquedaArticulo.Image = Properties.Resources.lupa_min;
             btnBusquedaArticulo.Location = new Point(581, 13);
             btnBusquedaArticulo.Name = "btnBusquedaArticulo";
             btnBusquedaArticulo.Size = new Size(83, 38);
             btnBusquedaArticulo.TabIndex = 14;
+            toolTip1.SetToolTip(btnBusquedaArticulo, "Busqueda de artículos");
             btnBusquedaArticulo.UseVisualStyleBackColor = true;
             btnBusquedaArticulo.Click += btnBusquedaArticulo_Click;
             // 
@@ -371,7 +387,7 @@
             dgvDetallesVenta.Name = "dgvDetallesVenta";
             dgvDetallesVenta.Size = new Size(856, 305);
             dgvDetallesVenta.TabIndex = 13;
-            dgvDetallesVenta.CellClick += dgvDetallesVenta_CellClick;
+            dgvDetallesVenta.CellClick += dgvVentas_CellClick_1;
             dgvDetallesVenta.CellValueChanged += dgvDetallesVenta_CellValueChanged_1;
             dgvDetallesVenta.EditingControlShowing += dgvDetallesVenta_EditingControlShowing_1;
             // 
@@ -596,6 +612,7 @@
             btnBuscarVenta.Size = new Size(115, 40);
             btnBuscarVenta.TabIndex = 5;
             btnBuscarVenta.UseVisualStyleBackColor = true;
+            btnBuscarVenta.Click += btnBuscarVenta_Click;
             // 
             // dtpFechaInicio
             // 
@@ -641,10 +658,8 @@
             groupBox4.Controls.Add(label14);
             groupBox4.Controls.Add(dtpModificacion);
             groupBox4.Controls.Add(dtpCreacion);
-            groupBox4.Controls.Add(dtpVenta);
             groupBox4.Controls.Add(label11);
             groupBox4.Controls.Add(label9);
-            groupBox4.Controls.Add(label8);
             groupBox4.Location = new Point(745, 16);
             groupBox4.Name = "groupBox4";
             groupBox4.Size = new Size(393, 169);
@@ -655,7 +670,7 @@
             // txtDocumento
             // 
             txtDocumento.Enabled = false;
-            txtDocumento.Location = new Point(94, 111);
+            txtDocumento.Location = new Point(94, 101);
             txtDocumento.MaxLength = 45;
             txtDocumento.Name = "txtDocumento";
             txtDocumento.Size = new Size(282, 23);
@@ -664,7 +679,7 @@
             // label15
             // 
             label15.AutoSize = true;
-            label15.Location = new Point(6, 116);
+            label15.Location = new Point(6, 106);
             label15.Name = "label15";
             label15.Size = new Size(73, 15);
             label15.TabIndex = 8;
@@ -677,21 +692,22 @@
             cbxEstadosVenta.Name = "cbxEstadosVenta";
             cbxEstadosVenta.Size = new Size(121, 23);
             cbxEstadosVenta.TabIndex = 7;
+            toolTip1.SetToolTip(cbxEstadosVenta, "Estado actual de venta");
             // 
             // label14
             // 
             label14.AutoSize = true;
             label14.Location = new Point(8, 143);
             label14.Name = "label14";
-            label14.Size = new Size(45, 15);
+            label14.Size = new Size(50, 15);
             label14.TabIndex = 6;
-            label14.Text = "Estado:";
+            label14.Text = "Estado*:";
             // 
             // dtpModificacion
             // 
             dtpModificacion.Enabled = false;
             dtpModificacion.Format = DateTimePickerFormat.Short;
-            dtpModificacion.Location = new Point(188, 81);
+            dtpModificacion.Location = new Point(188, 62);
             dtpModificacion.Name = "dtpModificacion";
             dtpModificacion.Size = new Size(187, 23);
             dtpModificacion.TabIndex = 5;
@@ -700,23 +716,15 @@
             // 
             dtpCreacion.Enabled = false;
             dtpCreacion.Format = DateTimePickerFormat.Short;
-            dtpCreacion.Location = new Point(188, 48);
+            dtpCreacion.Location = new Point(188, 24);
             dtpCreacion.Name = "dtpCreacion";
             dtpCreacion.Size = new Size(187, 23);
             dtpCreacion.TabIndex = 4;
             // 
-            // dtpVenta
-            // 
-            dtpVenta.Format = DateTimePickerFormat.Short;
-            dtpVenta.Location = new Point(188, 15);
-            dtpVenta.Name = "dtpVenta";
-            dtpVenta.Size = new Size(187, 23);
-            dtpVenta.TabIndex = 3;
-            // 
             // label11
             // 
             label11.AutoSize = true;
-            label11.Location = new Point(8, 86);
+            label11.Location = new Point(8, 67);
             label11.Name = "label11";
             label11.Size = new Size(114, 15);
             label11.TabIndex = 2;
@@ -725,20 +733,11 @@
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(8, 57);
+            label9.Location = new Point(8, 28);
             label9.Name = "label9";
             label9.Size = new Size(91, 15);
             label9.TabIndex = 1;
             label9.Text = "Fecha Creación:";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(8, 23);
-            label8.Name = "label8";
-            label8.Size = new Size(73, 15);
-            label8.TabIndex = 0;
-            label8.Text = "Fecha Venta:";
             // 
             // btnGuardar
             // 
@@ -747,6 +746,7 @@
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(250, 64);
             btnGuardar.TabIndex = 5;
+            toolTip1.SetToolTip(btnGuardar, "Guardar Venta");
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click_1;
             // 
@@ -757,6 +757,7 @@
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(250, 64);
             btnCancelar.TabIndex = 6;
+            toolTip1.SetToolTip(btnCancelar, "Limpiar y cancelar venta");
             btnCancelar.UseVisualStyleBackColor = true;
             btnCancelar.Click += btnCancelar_Click;
             // 
@@ -805,6 +806,7 @@
             btnInventario.Name = "btnInventario";
             btnInventario.Size = new Size(252, 71);
             btnInventario.TabIndex = 9;
+            toolTip1.SetToolTip(btnInventario, "Articulos en inventario");
             btnInventario.UseVisualStyleBackColor = true;
             btnInventario.Click += btnInventario_Click;
             // 
@@ -824,6 +826,7 @@
             txtCambio.Name = "txtCambio";
             txtCambio.Size = new Size(186, 23);
             txtCambio.TabIndex = 11;
+            toolTip1.SetToolTip(txtCambio, "Vuelto o cambio");
             // 
             // txtPago
             // 
@@ -831,6 +834,7 @@
             txtPago.Name = "txtPago";
             txtPago.Size = new Size(186, 23);
             txtPago.TabIndex = 13;
+            toolTip1.SetToolTip(txtPago, "Ingreso para calcular cambio");
             txtPago.KeyDown += txtPago_KeyDown;
             // 
             // label19
@@ -849,16 +853,9 @@
             btnPagos.Name = "btnPagos";
             btnPagos.Size = new Size(252, 71);
             btnPagos.TabIndex = 14;
+            toolTip1.SetToolTip(btnPagos, "Pagos de ventas");
             btnPagos.UseVisualStyleBackColor = true;
             btnPagos.Click += btnPagos_Click;
-            // 
-            // menuStrip1
-            // 
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1474, 24);
-            menuStrip1.TabIndex = 15;
-            menuStrip1.Text = "menuStrip1";
             // 
             // btnReportes
             // 
@@ -867,18 +864,9 @@
             btnReportes.Name = "btnReportes";
             btnReportes.Size = new Size(252, 71);
             btnReportes.TabIndex = 16;
+            toolTip1.SetToolTip(btnReportes, "Importar ventas a excel");
             btnReportes.UseVisualStyleBackColor = true;
             btnReportes.Click += btnReportes_Click;
-            // 
-            // btnSeleccionArticulos
-            // 
-            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
-            btnSeleccionArticulos.Location = new Point(670, 13);
-            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
-            btnSeleccionArticulos.Size = new Size(75, 39);
-            btnSeleccionArticulos.TabIndex = 17;
-            btnSeleccionArticulos.UseVisualStyleBackColor = true;
-            btnSeleccionArticulos.Click += btnSeleccionArticulos_Click;
             // 
             // Registro_Ventas
             // 
@@ -898,8 +886,6 @@
             Controls.Add(groupBox4);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
-            Controls.Add(menuStrip1);
-            MainMenuStrip = menuStrip1;
             Name = "Registro_Ventas";
             Text = "Registro_Ventas";
             Load += Registro_Ventas_Load;
@@ -935,7 +921,7 @@
         private Label label5;
         private TextBox txtEmail;
         private Label label4;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpVenta;
         private GroupBox groupBox2;
         private Button btnBusquedaArticulo;
         private TextBox txtArticuloBusqueda;
@@ -951,10 +937,8 @@
         private Label label7;
         private GroupBox groupBox4;
         private Label label9;
-        private Label label8;
         private DateTimePicker dtpModificacion;
         private DateTimePicker dtpCreacion;
-        private DateTimePicker dtpVenta;
         private Label label11;
         private Button btnGuardar;
         private Button btnCancelar;
@@ -1011,8 +995,8 @@
         private DataGridViewImageColumn Reversar;
         private DataGridViewImageColumn VerPago;
         private Button btnPagos;
-        private MenuStrip menuStrip1;
         private Button btnReportes;
         private Button btnSeleccionArticulos;
+        private ToolTip toolTip1;
     }
 }

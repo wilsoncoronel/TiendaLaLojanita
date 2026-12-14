@@ -65,6 +65,7 @@ namespace TiendaLaLojanita.Views
             this.impuestoService = impuestoService;
             this.porcentajeService = porcentajeService;
             this.unidadService = unidadService;
+            this.dtpFechaInicial.Value = DateTime.Now.AddDays(-7);
             // Suscribir TextChanged de los TextBox internos de los NumericUpDown para normalizar pegado
             try
             {
@@ -311,10 +312,10 @@ namespace TiendaLaLojanita.Views
             this.artEditarActual.IdPorcentajeGanancia = Convert.ToInt32(cbxPorcentajeGanancia.SelectedValue);
             this.artEditarActual.IdUnidad = Convert.ToInt32(cbxUnidadesMedidaPeso.SelectedValue);
             this.artEditarActual.UnidadValor = Convert.ToDecimal(nudUnidadValor.Value);
-            this.artEditarActual.FechaCaducidad = dtpCaducidad.Value;
             this.artEditarActual.FechaActualizacion = DateTime.Now;
             this.artEditarActual.Estado = cbxEstado.SelectedIndex == 0 ? true : false;
             this.artEditarActual.Papeleria = false;
+            this.artEditarActual.Perecible = chkPerecible.Checked;
             this.artEditarActual.Impuestos = this.dgvImpuestosArticulos.Rows
                 .Cast<DataGridViewRow>()
                 .Where(r => r.Cells["IdImp"].Value != null)
@@ -343,9 +344,9 @@ namespace TiendaLaLojanita.Views
             articuloDto.IdUnidad = Convert.ToInt32(cbxUnidadesMedidaPeso.SelectedValue);
             articuloDto.Estado = (cbxEstado.SelectedIndex == 0);
             articuloDto.UnidadValor = Convert.ToDecimal(nudUnidadValor.Value);
-            articuloDto.FechaCaducidad = dtpCaducidad.Value;
             articuloDto.FechaCreacion = DateTime.Now;
             articuloDto.Papeleria = false;
+            articuloDto.Perecible = chkPerecible.Checked;
             articuloDto.Impuestos = this.dgvImpuestosArticulos.Rows
                 .Cast<DataGridViewRow>()
                 .Where(r => r.Cells["IdImp"].Value != null)
@@ -399,7 +400,7 @@ namespace TiendaLaLojanita.Views
             nudValorVenta.Minimum = 0;
             nudValorVenta.Value = 0;
             nudUnidadValor.Value = 0;
-            dtpCaducidad.Value = DateTime.Now;
+            chkPerecible.Checked = false;
             //if (cbxImpuesto.Items.Count > 0) cbxImpuesto.SelectedIndex = 0;
             if (cbxMarca.Items.Count > 0) cbxMarca.SelectedIndex = 0;
             if (cbxTipoArticulo.Items.Count > 0) cbxTipoArticulo.SelectedIndex = 0;
@@ -473,7 +474,7 @@ namespace TiendaLaLojanita.Views
                 // Seguridad ante propiedades null
                 var nombre = art?.Nombre?.ToUpper() ?? string.Empty;
                 var descripcion = art?.Descripcion?.ToUpper() ?? string.Empty;
-                var papeleria = art?.Papeleria == true ? "SI" : "NO";
+                var perecible = art?.Perecible == true ? "PERECIBLE" : "NO PERECIBLE";
 
                 var marcaId = art?.MarcaDTO?.Id ?? 0;
                 var marcaNombre = art?.MarcaDTO?.Nombre?.ToUpper() ?? string.Empty;
@@ -507,7 +508,7 @@ namespace TiendaLaLojanita.Views
                     art?.Id ?? 0,
                     nombre,
                     descripcion,
-                    papeleria,
+                    perecible,
                     marcaId,
                     marcaNombre,
                     tipoId,
@@ -613,8 +614,8 @@ namespace TiendaLaLojanita.Views
             this.txtId.Text = articuloActual.Id.ToString();
             this.nudUnidadValor.Value = Convert.ToDecimal(articuloActual.UnidadValor);
             this.nudValorCompra.Value = Convert.ToDecimal(articuloActual.ValorCompra);
-            this.dtpCaducidad.Value = articuloActual.FechaCaducidad ?? DateTime.Now;
             this.dtpCreacion.Value = articuloActual.FechaCreacion;
+            this.chkPerecible.Checked = articuloActual.Perecible ?? false;
             this.cbxEstado.SelectedIndex = articuloActual.Estado ? 0 : 1;
             //this.cbxImpuesto.SelectedValue = articuloActual.ImpuestoArticuloDto?.Id ?? 0;
             this.cbxMarca.SelectedValue = articuloActual.MarcaDTO?.Id ?? 0;

@@ -19,7 +19,7 @@ using TiendaLaLojanita.Utilidad;
 
 namespace TiendaLaLojanita.Views
 {
-    public partial class Devolucion_Compra : Form
+    public partial class Devolucion_Compra : Form, ISesionReceptor
     {
         private readonly ICompraService compraService;
         private readonly IProveedorService proveedorService;
@@ -44,7 +44,12 @@ namespace TiendaLaLojanita.Views
         private readonly IArticuloService articuloService;
         private List<ArticuloVentaDTO> listaTemp;
         private DevolucionCompraDTO DevolucionCompraDTO;
+        private readonly ListBox sugerenciasArticulos = new ListBox();
+        private bool seleccionandoSugerencia;
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public SesionDTO Sesion { get; set; }
         private sealed class DetalleDevolucionMemoria
         {
             public int IdArticulo { get; init; }
@@ -53,7 +58,7 @@ namespace TiendaLaLojanita.Views
             public string Codigo { get; init; } = string.Empty;
             public string NombreArticulo { get; init; } = string.Empty;
             public decimal Valor { get; init; }
-            public int Cantidad { get; set; }
+            public decimal Cantidad { get; set; }
             public ArticuloInventarioDTO ArticuloInventario { get; init; }
             public List<DetalleDevolucionCompraImpuestoDTO> Impuestos { get; init; } = new();
 
@@ -84,12 +89,15 @@ namespace TiendaLaLojanita.Views
             this.ListaArticulosVenta = new List<ArticuloVentaDTO>();
             this.listaTemp = new List<ArticuloVentaDTO>();
             this.ListaTipoImpuestoDTO = new List<TipoImpuestoDTO>();
+            ConfigurarSugerenciasArticulos();
         }
 
         private async void Devolucion_Compra_Load(object sender, EventArgs e)
         {
             this.HabilitarBusqueda(false);
 
+            this.lblUsuario.Text = $"Usuario: {Sesion?.Usuario}";
+            this.lblFechaIngreso.Text = $"Fecha Ingreso: {DateTime.Now.ToString("g")}";
             try
             {
                 await this.CargarCombos();
@@ -124,7 +132,7 @@ namespace TiendaLaLojanita.Views
                     MessageBoxIcon.Error);
             }
 
-            AutoCompleteArt();
+            ActualizarSugerenciasArticulos();
             this.HabilitarBusqueda(true);
         }
 
@@ -134,25 +142,99 @@ namespace TiendaLaLojanita.Views
             this.button1.Enabled = habilitar;
         }
 
-        private void AutoCompleteArt()
+        private void ConfigurarSugerenciasArticulos()
         {
-            AutoCompleteStringCollection colArticulo = new AutoCompleteStringCollection();
-            var valoresAgregados = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (ArticuloVentaDTO art in this.ListaArticulosVenta)
+            sugerenciasArticulos.Visible = false;
+            sugerenciasArticulos.IntegralHeight = false;
+            sugerenciasArticulos.TabStop = false;
+            txtArtículo.Parent.Controls.Add(sugerenciasArticulos);
+            txtArtículo.TextChanged += (sender, e) => ActualizarSugerenciasArticulos();
+            txtArtículo.Enter += (sender, e) => ActualizarSugerenciasArticulos();
+            txtArtículo.Leave += OcultarSugerenciasAlPerderFoco;
+            sugerenciasArticulos.Leave += OcultarSugerenciasAlPerderFoco;
+            sugerenciasArticulos.MouseClick += (sender, e) =>
             {
-                foreach (var valor in new[] { art.Nombre, art.Codigo, art.Lote })
+                int indice = sugerenciasArticulos.IndexFromPoint(e.Location);
+                if (indice != ListBox.NoMatches)
                 {
-                    if (!string.IsNullOrWhiteSpace(valor) && valoresAgregados.Add(valor))
-                    {
-                        colArticulo.Add(valor);
-                    }
+                    sugerenciasArticulos.SelectedIndex = indice;
+                    SeleccionarSugerenciaArticulo();
+                }
+            };
+        }
+
+        private void ActualizarSugerenciasArticulos()
+        {
+            if (seleccionandoSugerencia)
+            {
+                return;
+            }
+
+            var valores = ListaArticulosVenta
+                .SelectMany(articulo => new[] { articulo.Nombre, articulo.Codigo, articulo.Lote })
+                .Where(valor => !string.IsNullOrWhiteSpace(valor))
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+            var coincidencias = BuscarArticulos.PorNombre(valores, txtArtículo.Text, valor => valor);
+            sugerenciasArticulos.BeginUpdate();
+            try
+            {
+                sugerenciasArticulos.Items.Clear();
+                sugerenciasArticulos.Items.AddRange(coincidencias.Cast<object>().ToArray());
+                sugerenciasArticulos.SelectedIndex = -1;
+                sugerenciasArticulos.SetBounds(
+                    txtArtículo.Left,
+                    txtArtículo.Bottom,
+                    txtArtículo.Width,
+                    Math.Min(coincidencias.Count, 8) * sugerenciasArticulos.ItemHeight + 4);
+                sugerenciasArticulos.Visible = txtArtículo.Focused && coincidencias.Count > 0;
+                if (sugerenciasArticulos.Visible)
+                {
+                    sugerenciasArticulos.BringToFront();
                 }
             }
-            this.txtArtículo.AutoCompleteCustomSource = null;
-            this.txtArtículo.AutoCompleteCustomSource = colArticulo;
-            this.txtArtículo.AutoCompleteMode = AutoCompleteMode.Suggest;
-            this.txtArtículo.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            finally
+            {
+                sugerenciasArticulos.EndUpdate();
+            }
         }
+
+        private void OcultarSugerenciasAlPerderFoco(object? sender, EventArgs e)
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+            {
+                return;
+            }
+
+            BeginInvoke((Action)(() =>
+            {
+                if (!IsDisposed && !txtArtículo.Focused && !sugerenciasArticulos.Focused)
+                {
+                    sugerenciasArticulos.Visible = false;
+                }
+            }));
+        }
+
+        private void SeleccionarSugerenciaArticulo()
+        {
+            if (sugerenciasArticulos.SelectedItem is not string valor)
+            {
+                return;
+            }
+
+            seleccionandoSugerencia = true;
+            try
+            {
+                txtArtículo.Text = valor;
+                txtArtículo.SelectionStart = txtArtículo.TextLength;
+                sugerenciasArticulos.Visible = false;
+                txtArtículo.Focus();
+            }
+            finally
+            {
+                seleccionandoSugerencia = false;
+            }
+        }
+
         private async Task BusquedaArticulo()
         {
             string query =
@@ -461,10 +543,33 @@ namespace TiendaLaLojanita.Views
 
         private async void txtArtículo_KeyDown(object sender, KeyEventArgs e)
         {
+            if (sugerenciasArticulos.Visible && (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up))
+            {
+                int indice = sugerenciasArticulos.SelectedIndex;
+                indice = e.KeyCode == Keys.Down
+                    ? Math.Min(indice + 1, sugerenciasArticulos.Items.Count - 1)
+                    : indice < 0 ? sugerenciasArticulos.Items.Count - 1 : Math.Max(indice - 1, 0);
+                sugerenciasArticulos.SelectedIndex = indice;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
+            if (sugerenciasArticulos.Visible && e.KeyCode == Keys.Escape)
+            {
+                sugerenciasArticulos.Visible = false;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
             if (e.KeyCode == Keys.Enter)
             {
-                
-               e.SuppressKeyPress = true; // Evita el sonido "ding"
+                e.SuppressKeyPress = true;
+                if (sugerenciasArticulos.Visible && sugerenciasArticulos.SelectedIndex >= 0)
+                {
+                    SeleccionarSugerenciaArticulo();
+                    return;
+                }
+
                 if (!string.IsNullOrWhiteSpace(txtArtículo.Text))
                 {
                     await this.AgregarArticuloDesdeBusqueda();
@@ -512,37 +617,12 @@ namespace TiendaLaLojanita.Views
                 }
 
                 var articulo = await this.articuloService.ObtenerArticuloId(articuloBusqueda.Id);
-                var codigo = articuloInventario.Codigo ?? articuloBusqueda.Codigo ?? string.Empty;
-                var lote = articuloInventario.NumeroLote ?? articuloBusqueda.Lote ?? string.Empty;
-                var existente = this.detallesDevolucion.FirstOrDefault(detalle =>
-                    detalle.IdArticulo == articuloInventario.IdArticulo &&
-                    string.Equals(detalle.Lote, lote, StringComparison.OrdinalIgnoreCase) &&
-                    string.Equals(detalle.Codigo, codigo, StringComparison.OrdinalIgnoreCase));
-
-                if (existente != null)
-                {
-                    existente.Cantidad++;
-                    this.SincronizarFila(existente);
-                    this.CalcularTotalesDesdeArticulo();
-                    this.LimpiarBusquedaArticulo();
-                    return;
-                }
-
-                var detalleNuevo = new DetalleDevolucionMemoria
-                {
-                    IdArticulo = articuloInventario.IdArticulo,
-                    Lote = lote,
-                    Codigo = codigo,
-                    NombreArticulo = articulo?.Nombre ?? articuloInventario.Articulo.Nombre ?? articuloBusqueda.Nombre,
-                    Valor = articuloInventario.Articulo.ValorCompra,
-                    Cantidad = 1,
-                    ArticuloInventario = articuloInventario,
-                    Impuestos = await this.CopiarImpuestosArticulo(articuloInventario)
-                };
-
-                this.detallesDevolucion.Add(detalleNuevo);
-                this.AgregarFila(detalleNuevo);
-                this.CalcularTotalesDesdeArticulo();
+                await this.AgregarDetalleInventario(
+                    articuloInventario,
+                    articuloInventario.Codigo ?? articuloBusqueda.Codigo ?? string.Empty,
+                    articuloInventario.NumeroLote ?? articuloBusqueda.Lote ?? string.Empty,
+                    articulo?.Nombre ?? articuloInventario.Articulo.Nombre ?? articuloBusqueda.Nombre,
+                    articuloInventario.Articulo.ValorCompra);
                 this.LimpiarBusquedaArticulo();
             }
             catch (ApiException ex)
@@ -553,6 +633,51 @@ namespace TiendaLaLojanita.Views
             {
                 MessageBox.Show($"Ocurrió un error al cargar el artículo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private async Task AgregarDetalleInventario(
+            ArticuloInventarioDTO articuloInventario, string codigo, string lote, string nombre, decimal valor)
+        {
+            if (articuloInventario.IdArticulo <= 0)
+            {
+                throw new InvalidOperationException("El artículo seleccionado no tiene un identificador válido.");
+            }
+
+            var existente = this.detallesDevolucion.FirstOrDefault(detalle =>
+                detalle.IdArticulo == articuloInventario.IdArticulo &&
+                string.Equals(detalle.Lote, lote, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(detalle.Codigo, codigo, StringComparison.OrdinalIgnoreCase));
+
+            if (existente != null)
+            {
+                existente.Cantidad++;
+                this.SincronizarFila(existente);
+            }
+            else
+            {
+                var impuestos = await this.CopiarImpuestosArticulo(articuloInventario);
+                foreach (var impuesto in impuestos)
+                {
+                    CalcularImpuestos.Calcular(impuesto.TipoImpuestoDTO, valor, 1, impuesto.Valor);
+                }
+
+                var detalleNuevo = new DetalleDevolucionMemoria
+                {
+                    IdArticulo = articuloInventario.IdArticulo,
+                    Lote = lote,
+                    Codigo = codigo,
+                    NombreArticulo = nombre,
+                    Valor = valor,
+                    Cantidad = 1,
+                    ArticuloInventario = articuloInventario,
+                    Impuestos = impuestos
+                };
+
+                this.detallesDevolucion.Add(detalleNuevo);
+                this.AgregarFila(detalleNuevo);
+            }
+
+            this.CalcularTotales();
         }
 
         private async Task<List<DetalleDevolucionCompraImpuestoDTO>> CopiarImpuestosArticulo(ArticuloInventarioDTO articuloInventario)
@@ -884,7 +1009,7 @@ namespace TiendaLaLojanita.Views
                         Lote = detalle.Lote ?? string.Empty,
                         NombreArticulo = detalle.ArticuloDTO?.Nombre ?? string.Empty,
                         Valor = detalle.ValorCompra,
-                        Cantidad = detalle.Cantidad,
+                        Cantidad = (int)detalle.Cantidad,
                         Impuestos = (detalle.Impuestos ?? new List<DetalleImpuestoCreacionDTO>())
                             .Select(impuesto => new DetalleDevolucionCompraImpuestoDTO
                             {
@@ -943,43 +1068,7 @@ namespace TiendaLaLojanita.Views
 
         private void CalcularTotalesDesdeArticulo()
         {
-            this.SincronizarDetallesDesdeGrilla();
-            decimal subtotal = 0m;
-            var impuestos = new Dictionary<(int Id, string Nombre), decimal>();
-
-            foreach (var detalle in this.detallesDevolucion)
-            {
-                var articulo = detalle.ArticuloInventario?.Articulo;
-                if (articulo == null)
-                {
-                    continue;
-                }
-
-                subtotal += articulo.ValorCompra * detalle.Cantidad;
-
-                foreach (var impuesto in detalle.Impuestos ?? new List<DetalleDevolucionCompraImpuestoDTO>())
-                {
-                    decimal valorImpuesto = CalcularImpuestos.Calcular(
-                        impuesto.TipoImpuestoDTO,
-                        articulo.ValorCompra,
-                        detalle.Cantidad,
-                        impuesto.Valor);
-
-                    var clave = (impuesto.IdImpuesto, impuesto.Nombre ?? string.Empty);
-                    impuestos[clave] = impuestos.TryGetValue(clave, out decimal acumulado)
-                        ? acumulado + valorImpuesto
-                        : valorImpuesto;
-                }
-            }
-
-            this.dgvTotales.Rows.Clear();
-            foreach (var impuesto in impuestos)
-            {
-                this.dgvTotales.Rows.Add(impuesto.Key.Nombre, impuesto.Value);
-            }
-
-            decimal totalGeneral = subtotal + impuestos.Values.Sum();
-            this.txtTotales.Text = totalGeneral.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
+            this.CalcularTotales();
         }
 
         private void SincronizarDetallesDesdeGrilla()
@@ -1289,7 +1378,7 @@ namespace TiendaLaLojanita.Views
             finally
             {
                 this.UseWaitCursor = false;
-                AutoCompleteArt();
+                ActualizarSugerenciasArticulos();
             }
         }
 
@@ -1328,6 +1417,50 @@ namespace TiendaLaLojanita.Views
             this.cbxEstado.SelectedIndex = devolucion.Estado == 1 ? 0 : 1;
             this.ListaDetallesDevolucion = devolucion.Detalles ?? new List<DetalleDevolucionCompraDTO>();
             this.CargarTablaDetallesDevolucionCompra();
+        }
+
+        private async void btnSeleccionArticulos_Click(object sender, EventArgs e)
+        {
+            using var seleccionArticulo = new SeleccionArticulo(this.articuloService, esVenta: false)
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            };
+
+            if (seleccionArticulo.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            this.Enabled = false;
+            int agregados = 0;
+            try
+            {
+                foreach (var articulo in seleccionArticulo.ArticulosSeleccionados)
+                {
+                    await this.AgregarDetalleInventario(
+                        articulo,
+                        articulo.Codigo ?? string.Empty,
+                        articulo.NumeroLote ?? string.Empty,
+                        articulo.Articulo?.Nombre ?? string.Empty,
+                        articulo.CostoUnitario);
+                    agregados++;
+                }
+            }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Mostrar(ex);
+                MessageBox.Show($"Se incorporaron {agregados} artículos antes del error. Revise el detalle antes de continuar.",
+                    "Selección incompleta", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"No se pudieron incorporar todos los artículos: {ex.Message}\nSe incorporaron {agregados} artículos antes del error. Revise el detalle antes de continuar.",
+                    "Selección incompleta", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Enabled = true;
+            }
         }
     }
 }

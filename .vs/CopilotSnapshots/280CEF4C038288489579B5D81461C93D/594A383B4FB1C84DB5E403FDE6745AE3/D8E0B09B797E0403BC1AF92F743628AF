@@ -1,0 +1,86 @@
+﻿using System.Globalization;
+using System.Reflection;
+using SistemaTienda.DTO;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Models.Interfaces;
+using TiendaLaLojanita.Views;
+
+public class ArticulosPrueba : DispatchProxy
+{
+    public List<ArticuloInventarioDTO> Articulos = new();
+    public bool? ModoVenta;
+    protected override object? Invoke(MethodInfo? metodo, object?[]? args)
+    {
+        switch (metodo!.Name)
+        {
+            case "ListarTodosArticulos": ModoVenta = (bool)args![0]!; return Task.FromResult(Articulos);
+            case "ListaImpuestosArticuloId": return Task.FromResult(new List<ImpuestoDTO> { new() { Id = 9, Nombre = "IVA", IdTipoCalculo = 1, Valor = 0.1m, Estado = true } });
+            default: throw new InvalidOperationException("Método no esperado: " + metodo.Name);
+        }
+    }
+}
+class FormularioPrueba : Devolucion_Compra
+{
+    public FormularioPrueba(IArticuloService servicio) : base(null!, null!, null!, null!, null!, servicio) { }
+    protected override void OnLoad(EventArgs e) { }
+}
+class Programa
+{
+    [STAThread] static void Main()
+    {
+        var servicio = DispatchProxy.Create<IArticuloService, ArticulosPrueba>();
+        var proxy = (ArticulosPrueba)(object)servicio;
+        var articulo = new ArticuloDTO { Id = 1, Nombre = "Artículo", ValorCompra = 100m, ValorVenta = 200m };
+        proxy.Articulos.AddRange(new[] {
+            new ArticuloInventarioDTO { Articulo = articulo, Codigo = "C", NumeroLote = "L1", CostoUnitario = 7.5m },
+            new ArticuloInventarioDTO { Articulo = articulo, Codigo = "C", NumeroLote = "L2", CostoUnitario = 3m }
+        });
+        using var form = new FormularioPrueba(servicio);
+        var tipo = typeof(Devolucion_Compra); var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        T Campo<T>(string nombre) => (T)tipo.GetField(nombre, flags)!.GetValue(form)!;
+        object? Llamar(string nombre, params object?[] args) => tipo.GetMethod(nombre, flags)!.Invoke(form, args);
+        void Revisar(bool condicion, string error) { if (!condicion) throw new Exception(error); }
+        tipo.GetField("ListaTipoImpuestoDTO", flags)!.SetValue(form, new List<TipoImpuestoDTO> { new() { Id = 1, TipoCalculo = "PORCENTAJE" } });
+        tipo.GetField("ListaDetallesCompra", flags)!.SetValue(form, new List<DetalleCompraDTO> { new() { Id = 44, IdArticulo = 2, Cantidad = 2, ValorCompra = 5m, Codigo = "B", Lote = "COMPRA", ArticuloDTO = new ArticuloDTO { Id = 2, Nombre = "Compra" } } });
+        ((Form)form).Show(); form.Activate(); Application.DoEvents();
+        Llamar("CargarTablaDetallesDevolucionCompra");
+        var tabla = Campo<DataGridView>("dgvDetalleDevolucion");
+        decimal Total() => decimal.Parse(Campo<TextBox>("txtTotales").Text, NumberStyles.Currency, CultureInfo.GetCultureInfo("en-US"));
+        Revisar(Total() == 10m, "Total inicial de compra incorrecto");
+        Exception? errorDialogo = null;
+        void AbrirSelector(bool cancelar)
+        {
+            using var timer = new System.Windows.Forms.Timer { Interval = 30 };
+            timer.Tick += (s, e) => {
+                var selector = Application.OpenForms.OfType<SeleccionArticulo>().FirstOrDefault();
+                if (selector == null) return;
+                timer.Stop();
+                try {
+                    if (cancelar) { selector.DialogResult = DialogResult.Cancel; selector.Close(); return; }
+                    var grid = (DataGridView)typeof(SeleccionArticulo).GetField("dgvArticulos", flags)!.GetValue(selector)!;
+                    Revisar(grid.Rows.Count >= 2, "Selector no cargó artículos");
+                    grid.Rows[0].Cells["Seleccionar"].Value = true;
+                    grid.Rows[1].Cells["Seleccionar"].Value = true;
+                    typeof(SeleccionArticulo).GetMethod("btnAgregar_Click", flags)!.Invoke(selector, new object?[] { null, EventArgs.Empty });
+                } catch (Exception ex) { errorDialogo = ex; selector.Close(); }
+            };
+            timer.Start(); Llamar("btnSeleccionArticulos_Click", form, EventArgs.Empty); Application.DoEvents();
+            if (errorDialogo != null) throw errorDialogo;
+        }
+        AbrirSelector(true);
+        Revisar(tabla.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow) == 1, "Cancelar cambió los detalles");
+        AbrirSelector(false);
+        Revisar(proxy.ModoVenta == false, "Selector debe usar costo de compra");
+        var filas = tabla.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow).ToList();
+        Revisar(filas.Count == 3, "No se agregaron ambos lotes");
+        Revisar(Convert.ToDecimal(filas.Single(r => Convert.ToString(r.Cells["Lote"].Value) == "L1").Cells["ValorCompra"].Value) == 7.5m, "No se respetó el costo de lote");
+        Revisar(Total() == 21.55m, "Total inicial mixto incorrecto: " + Total());
+        AbrirSelector(false);
+        Revisar(tabla.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow) == 3, "Lotes duplicados crearon filas");
+        Revisar(Convert.ToInt32(filas.Single(r => Convert.ToString(r.Cells["Lote"].Value) == "L1").Cells["Cantidad"].Value) == 2, "No incrementó el duplicado");
+        Revisar(Total() == 33.10m, "Total con duplicados incorrecto: " + Total());
+        filas.Single(r => Convert.ToString(r.Cells["Lote"].Value) == "L1").Cells["Cantidad"].Value = 3;
+        Revisar(Total() == 41.35m, "Total tras editar cantidad incorrecto: " + Total());
+        Console.WriteLine("Selección, cancelación, lotes, duplicados, impuestos y totales mixtos verificados.");
+    }
+}

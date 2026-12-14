@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Registro_Ajustes_Inventario));
             groupBox1 = new GroupBox();
             dtpFechaReversion = new DateTimePicker();
             cbxEstadoAjuste = new ComboBox();
@@ -44,6 +46,8 @@
             groupBox2 = new GroupBox();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btnRecargarArticulos = new Button();
+            btnSeleccionArticulos = new Button();
             btnBuscarArticulo = new Button();
             groupBox3 = new GroupBox();
             txtTotales = new TextBox();
@@ -64,14 +68,6 @@
             Quitar = new DataGridViewImageColumn();
             tabPage2 = new TabPage();
             dgvAjustes = new DataGridView();
-            btnBuscar = new Button();
-            dtpFinal = new DateTimePicker();
-            dtpInicio = new DateTimePicker();
-            label10 = new Label();
-            label9 = new Label();
-            btnGuardar = new Button();
-            btnCancelar = new Button();
-            folderBrowserDialog1 = new FolderBrowserDialog();
             IdAjsute = new DataGridViewTextBoxColumn();
             IdTransaccion = new DataGridViewTextBoxColumn();
             Transaccion = new DataGridViewTextBoxColumn();
@@ -83,6 +79,15 @@
             Reversion = new DataGridViewTextBoxColumn();
             Ver = new DataGridViewImageColumn();
             Reversar = new DataGridViewImageColumn();
+            btnBuscar = new Button();
+            dtpFinal = new DateTimePicker();
+            dtpInicio = new DateTimePicker();
+            label10 = new Label();
+            label9 = new Label();
+            btnGuardar = new Button();
+            btnCancelar = new Button();
+            folderBrowserDialog1 = new FolderBrowserDialog();
+            toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             tabControl1.SuspendLayout();
@@ -122,6 +127,7 @@
             dtpFechaReversion.Name = "dtpFechaReversion";
             dtpFechaReversion.Size = new Size(233, 23);
             dtpFechaReversion.TabIndex = 11;
+            toolTip1.SetToolTip(dtpFechaReversion, "Fecha de la reversión");
             // 
             // cbxEstadoAjuste
             // 
@@ -130,6 +136,7 @@
             cbxEstadoAjuste.Name = "cbxEstadoAjuste";
             cbxEstadoAjuste.Size = new Size(201, 23);
             cbxEstadoAjuste.TabIndex = 10;
+            toolTip1.SetToolTip(cbxEstadoAjuste, "Estado del ajuste");
             // 
             // dtpFechaCreacion
             // 
@@ -137,6 +144,7 @@
             dtpFechaCreacion.Name = "dtpFechaCreacion";
             dtpFechaCreacion.Size = new Size(235, 23);
             dtpFechaCreacion.TabIndex = 9;
+            toolTip1.SetToolTip(dtpFechaCreacion, "Fecha de creacion del ajuste");
             // 
             // txtMotivoAjuste
             // 
@@ -144,6 +152,7 @@
             txtMotivoAjuste.Name = "txtMotivoAjuste";
             txtMotivoAjuste.Size = new Size(427, 23);
             txtMotivoAjuste.TabIndex = 8;
+            toolTip1.SetToolTip(txtMotivoAjuste, "Motivo del ajuste de inventario");
             // 
             // cbxTransaccionAjuste
             // 
@@ -152,6 +161,7 @@
             cbxTransaccionAjuste.Name = "cbxTransaccionAjuste";
             cbxTransaccionAjuste.Size = new Size(199, 23);
             cbxTransaccionAjuste.TabIndex = 7;
+            toolTip1.SetToolTip(cbxTransaccionAjuste, "Tipo de transacción de ajuste");
             // 
             // txtIdAjuste
             // 
@@ -175,36 +185,36 @@
             label5.AutoSize = true;
             label5.Location = new Point(10, 133);
             label5.Name = "label5";
-            label5.Size = new Size(45, 15);
+            label5.Size = new Size(50, 15);
             label5.TabIndex = 4;
-            label5.Text = "Estado:";
+            label5.Text = "Estado*:";
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Location = new Point(10, 108);
             label4.Name = "label4";
-            label4.Size = new Size(57, 15);
+            label4.Size = new Size(62, 15);
             label4.TabIndex = 3;
-            label4.Text = "Creación:";
+            label4.Text = "Creación*:";
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Location = new Point(10, 81);
             label3.Name = "label3";
-            label3.Size = new Size(48, 15);
+            label3.Size = new Size(53, 15);
             label3.TabIndex = 2;
-            label3.Text = "Motivo:";
+            label3.Text = "Motivo*:";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(10, 51);
             label2.Name = "label2";
-            label2.Size = new Size(72, 15);
+            label2.Size = new Size(77, 15);
             label2.TabIndex = 1;
-            label2.Text = "Transacción:";
+            label2.Text = "Transacción*:";
             // 
             // label1
             // 
@@ -237,6 +247,8 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(btnRecargarArticulos);
+            tabPage1.Controls.Add(btnSeleccionArticulos);
             tabPage1.Controls.Add(btnBuscarArticulo);
             tabPage1.Controls.Add(groupBox3);
             tabPage1.Controls.Add(txtArticuloBusqueda);
@@ -250,13 +262,34 @@
             tabPage1.Text = "Detalles";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // btnRecargarArticulos
+            // 
+            btnRecargarArticulos.Image = (Image)resources.GetObject("btnRecargarArticulos.Image");
+            btnRecargarArticulos.Location = new Point(741, 7);
+            btnRecargarArticulos.Name = "btnRecargarArticulos";
+            btnRecargarArticulos.Size = new Size(77, 33);
+            btnRecargarArticulos.TabIndex = 14;
+            toolTip1.SetToolTip(btnRecargarArticulos, "Recargar Artículos");
+            btnRecargarArticulos.UseVisualStyleBackColor = true;
+            // 
+            // btnSeleccionArticulos
+            // 
+            btnSeleccionArticulos.Image = Properties.Resources.articulos_min;
+            btnSeleccionArticulos.Location = new Point(660, 6);
+            btnSeleccionArticulos.Name = "btnSeleccionArticulos";
+            btnSeleccionArticulos.Size = new Size(75, 34);
+            btnSeleccionArticulos.TabIndex = 13;
+            toolTip1.SetToolTip(btnSeleccionArticulos, "Selección de artículos");
+            btnSeleccionArticulos.UseVisualStyleBackColor = true;
+            // 
             // btnBuscarArticulo
             // 
             btnBuscarArticulo.Image = Properties.Resources.lupa_min;
-            btnBuscarArticulo.Location = new Point(625, 7);
+            btnBuscarArticulo.Location = new Point(569, 6);
             btnBuscarArticulo.Name = "btnBuscarArticulo";
             btnBuscarArticulo.Size = new Size(85, 33);
             btnBuscarArticulo.TabIndex = 11;
+            toolTip1.SetToolTip(btnBuscarArticulo, "Buscar artículos");
             btnBuscarArticulo.UseVisualStyleBackColor = true;
             // 
             // groupBox3
@@ -314,7 +347,7 @@
             txtArticuloBusqueda.Location = new Point(72, 13);
             txtArticuloBusqueda.Name = "txtArticuloBusqueda";
             txtArticuloBusqueda.PlaceholderText = "Artículo/Código/Lote/Id";
-            txtArticuloBusqueda.Size = new Size(520, 23);
+            txtArticuloBusqueda.Size = new Size(494, 23);
             txtArticuloBusqueda.TabIndex = 10;
             txtArticuloBusqueda.KeyDown += txtArticuloBusqueda_KeyDown;
             // 
@@ -409,66 +442,6 @@
             dgvAjustes.TabIndex = 5;
             dgvAjustes.CellClick += dgvAjustes_CellClick;
             // 
-            // btnBuscar
-            // 
-            btnBuscar.Image = Properties.Resources.lupa_min;
-            btnBuscar.Location = new Point(599, 3);
-            btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(98, 36);
-            btnBuscar.TabIndex = 4;
-            btnBuscar.UseVisualStyleBackColor = true;
-            // 
-            // dtpFinal
-            // 
-            dtpFinal.Location = new Point(393, 11);
-            dtpFinal.Name = "dtpFinal";
-            dtpFinal.Size = new Size(200, 23);
-            dtpFinal.TabIndex = 3;
-            // 
-            // dtpInicio
-            // 
-            dtpInicio.Location = new Point(88, 11);
-            dtpInicio.Name = "dtpInicio";
-            dtpInicio.Size = new Size(200, 23);
-            dtpInicio.TabIndex = 2;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(307, 17);
-            label10.Name = "label10";
-            label10.Size = new Size(69, 15);
-            label10.TabIndex = 1;
-            label10.Text = "Fecha Final:";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(9, 17);
-            label9.Name = "label9";
-            label9.Size = new Size(73, 15);
-            label9.TabIndex = 0;
-            label9.Text = "Fecha Inicio:";
-            // 
-            // btnGuardar
-            // 
-            btnGuardar.Image = Properties.Resources._4856668_resize;
-            btnGuardar.Location = new Point(1121, 12);
-            btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(132, 59);
-            btnGuardar.TabIndex = 2;
-            btnGuardar.UseVisualStyleBackColor = true;
-            btnGuardar.Click += btnGuardar_Click;
-            // 
-            // btnCancelar
-            // 
-            btnCancelar.Image = Properties.Resources.cancelar_resize1;
-            btnCancelar.Location = new Point(1121, 76);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(132, 59);
-            btnCancelar.TabIndex = 3;
-            btnCancelar.UseVisualStyleBackColor = true;
-            // 
             // IdAjsute
             // 
             IdAjsute.HeaderText = "Id";
@@ -535,6 +508,69 @@
             Reversar.HeaderText = "Reversar";
             Reversar.Image = Properties.Resources.resize;
             Reversar.Name = "Reversar";
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Image = Properties.Resources.lupa_min;
+            btnBuscar.Location = new Point(599, 3);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(98, 36);
+            btnBuscar.TabIndex = 4;
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
+            // 
+            // dtpFinal
+            // 
+            dtpFinal.Location = new Point(393, 11);
+            dtpFinal.Name = "dtpFinal";
+            dtpFinal.Size = new Size(200, 23);
+            dtpFinal.TabIndex = 3;
+            // 
+            // dtpInicio
+            // 
+            dtpInicio.Location = new Point(88, 11);
+            dtpInicio.Name = "dtpInicio";
+            dtpInicio.Size = new Size(200, 23);
+            dtpInicio.TabIndex = 2;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(307, 17);
+            label10.Name = "label10";
+            label10.Size = new Size(69, 15);
+            label10.TabIndex = 1;
+            label10.Text = "Fecha Final:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(9, 17);
+            label9.Name = "label9";
+            label9.Size = new Size(73, 15);
+            label9.TabIndex = 0;
+            label9.Text = "Fecha Inicio:";
+            // 
+            // btnGuardar
+            // 
+            btnGuardar.Image = Properties.Resources._4856668_resize;
+            btnGuardar.Location = new Point(1121, 12);
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(132, 59);
+            btnGuardar.TabIndex = 2;
+            toolTip1.SetToolTip(btnGuardar, "Guardar Ajuste");
+            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Image = Properties.Resources.cancelar_resize1;
+            btnCancelar.Location = new Point(1121, 76);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(132, 59);
+            btnCancelar.TabIndex = 3;
+            toolTip1.SetToolTip(btnCancelar, "Cancelar y limpiar formulario");
+            btnCancelar.UseVisualStyleBackColor = true;
             // 
             // Registro_Ajustes_Inventario
             // 
@@ -621,5 +657,8 @@
         private DataGridViewTextBoxColumn Reversion;
         private DataGridViewImageColumn Ver;
         private DataGridViewImageColumn Reversar;
+        private Button btnSeleccionArticulos;
+        private Button btnRecargarArticulos;
+        private ToolTip toolTip1;
     }
 }

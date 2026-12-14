@@ -1,0 +1,7 @@
+﻿namespace TiendaLaLojanita.Views
+{
+    public partial class Devolucion_Compra
+    {
+        private void AgregarArticulosSeleccionados(object articulos) => throw new System.NotSupportedException("Solo para compilación aislada de pruebas de ajustes");
+    }
+}

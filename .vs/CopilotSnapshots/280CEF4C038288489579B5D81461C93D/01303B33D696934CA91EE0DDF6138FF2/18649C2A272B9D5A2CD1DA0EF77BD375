@@ -1,0 +1,65 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Views;
+
+class DevolucionPrueba : Devolucion_Compra
+{
+    public DevolucionPrueba() : base(null!, null!, null!, null!, null!, null!) { }
+    protected override void OnLoad(EventArgs e) { }
+}
+
+class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        using var form = new DevolucionPrueba();
+        var tipo = typeof(Devolucion_Compra);
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        T Campo<T>(string nombre) => (T)tipo.GetField(nombre, flags)!.GetValue(form)!;
+        void Comprobar(bool condicion, string mensaje) { if (!condicion) throw new Exception(mensaje); }
+        void Tecla(Keys tecla) => tipo.GetMethod("txtArtículo_KeyDown", flags)!.Invoke(form, new object[] { Campo<TextBox>("txtArtículo"), new KeyEventArgs(tecla) });
+        tipo.GetField("ListaArticulosVenta", flags)!.SetValue(form, new List<ArticuloVentaDTO> {
+            new() { Id = 1, Nombre = "Café Marca Águila", Codigo = "COD-123", Lote = "Lote-ALFA" },
+            new() { Id = 2, Nombre = "Azúcar marca Águila", Codigo = "COD-456", Lote = "lote-alfa" },
+            new() { Id = 3, Nombre = "Leche Sol", Codigo = "OTRO", Lote = "LOTE-SOL" }
+        });
+        var texto = Campo<TextBox>("txtArtículo");
+        var lista = Campo<ListBox>("sugerenciasArticulos");
+        ((Form)form).Show();
+        form.Activate();
+        Application.DoEvents();
+        texto.Focus();
+        Application.DoEvents();
+        Comprobar(texto.Focused, "No se pudo enfocar la búsqueda");
+        texto.Text = "aGUiLa";
+        Comprobar(lista.Visible && lista.Items.Count == 2 && lista.SelectedIndex == -1, "Búsqueda parcial de marca sin acentos falló");
+        Tecla(Keys.Down);
+        Comprobar(lista.SelectedIndex == 0, "Flecha abajo falló");
+        Tecla(Keys.Enter);
+        Comprobar(texto.Text == "Café Marca Águila" && !lista.Visible, "Enter no completó la sugerencia");
+        Comprobar(Campo<DataGridView>("dgvDetalleDevolucion").Rows.Cast<DataGridViewRow>().All(row => row.IsNewRow), "Seleccionar agregó un detalle");
+        texto.Text = "cod-";
+        Comprobar(lista.Items.Count == 2, "Búsqueda parcial de código falló");
+        Tecla(Keys.Up);
+        Comprobar(lista.SelectedIndex == 1, "Flecha arriba falló");
+        Tecla(Keys.Enter);
+        Comprobar(texto.Text == "COD-456", "Selección de código falló");
+        texto.Text = "ALFA";
+        Comprobar(lista.Items.Count == 1 && (string)lista.Items[0] == "Lote-ALFA", "Búsqueda o deduplicación de lote falló");
+        typeof(Control).GetMethod("OnMouseClick", flags)!.Invoke(lista, new object[] { new MouseEventArgs(MouseButtons.Left, 1, 4, 4, 0) });
+        Comprobar(texto.Text == "Lote-ALFA" && !lista.Visible, "Selección con ratón falló");
+        texto.Text = "marca";
+        Tecla(Keys.Escape);
+        Comprobar(!lista.Visible && texto.Text == "marca", "Escape falló");
+        texto.Text = "sin coincidencia";
+        Comprobar(!lista.Visible && lista.Items.Count == 0, "Búsqueda sin coincidencia falló");
+        texto.Clear();
+        Comprobar(!lista.Visible && lista.Items.Count == 0, "Consulta vacía falló");
+        texto.Text = "sol";
+        tipo.GetField("ListaArticulosVenta", flags)!.SetValue(form, new List<ArticuloVentaDTO> { new() { Id = 4, Nombre = "Pan Solar", Codigo = "nuevo", Lote = "nuevo-lote" } });
+        tipo.GetMethod("ActualizarSugerenciasArticulos", flags)!.Invoke(form, null);
+        Comprobar(lista.Items.Count == 1 && (string)lista.Items[0] == "Pan Solar", "Actualización de catálogo falló");
+        Console.WriteLine("Verificación de nombre, código, lote, teclado, ratón y actualización correcta.");
+    }
+}

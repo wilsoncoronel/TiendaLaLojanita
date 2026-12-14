@@ -1,0 +1,27 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Views;
+class VentaPrueba : Registro_Ventas {
+ public VentaPrueba() : base(null!, null!, null!, null!, null!, null!, null!, null!) { }
+ protected override void OnLoad(EventArgs e) { }
+}
+class Program {
+ [STAThread] static void Main() {
+  using var f = new VentaPrueba(); var t = typeof(Registro_Ventas); var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+  T Get<T>(string n) => (T)t.GetField(n, flags)!.GetValue(f)!;
+  void Assert(bool b, string s) { if (!b) throw new Exception(s); }
+  void Key(Keys k) => t.GetMethod("txtArticuloBusqueda_KeyDown", flags)!.Invoke(f, new object[] { Get<TextBox>("txtArticuloBusqueda"), new KeyEventArgs(k) });
+  t.GetField("listaArticulos", flags)!.SetValue(f, new List<ArticuloVentaDTO> { new() { Id=1, Nombre="Café Marca Águila" }, new() { Id=2, Nombre="Leche Marca Sol" }, new() { Id=3, Nombre="Azúcar marca Águila" } });
+  var text = Get<TextBox>("txtArticuloBusqueda"); var list = Get<ListBox>("sugerenciasArticulos");
+  f.Show(); f.Activate(); Application.DoEvents(); text.Select(); text.Focus(); Application.DoEvents();
+  Console.WriteLine($"focus={text.Focused}, canfocus={text.CanFocus}, visible={text.Visible}, active={f.ContainsFocus}");
+  text.Text="aGUiLa"; Assert(list.Items.Count == 2, "Búsqueda parcial sin distinción de mayúsculas ni acentos falló");
+  if (text.Focused) {
+   Assert(list.Visible && list.SelectedIndex == -1, "Visibilidad o selección inicial incorrecta"); Key(Keys.Down); Assert(list.SelectedIndex == 0, "Flecha abajo falló"); Key(Keys.Enter); Assert(text.Text=="Café Marca Águila" && !list.Visible, "Selección con Enter falló"); Assert(Get<DataGridView>("dgvDetallesVenta").Rows.Count==0, "La selección agregó una fila");
+   text.Text="marca"; Key(Keys.Up); Assert(list.SelectedIndex == 2, "Flecha arriba falló"); Key(Keys.Escape); Assert(!list.Visible, "Escape falló");
+  }
+  text.Text="sin coincidencia"; Assert(list.Items.Count==0, "Sin coincidencias falló"); text.Clear(); Assert(list.Items.Count==0, "Consulta vacía falló");
+  text.Text="sol"; t.GetField("listaArticulos", flags)!.SetValue(f,new List<ArticuloVentaDTO>{new(){Id=4,Nombre="Pan Solar"}}); t.GetMethod("ActualizarSugerenciasArticulos", flags)!.Invoke(f,null); Assert(list.Items.Count==1 && ((ArticuloVentaDTO)list.Items[0]).Nombre=="Pan Solar", "Recarga falló");
+  Console.WriteLine(text.Focused ? "Verificación completa correcta" : "Filtros y recarga correctos; foco no disponible para probar navegación");
+ }
+}

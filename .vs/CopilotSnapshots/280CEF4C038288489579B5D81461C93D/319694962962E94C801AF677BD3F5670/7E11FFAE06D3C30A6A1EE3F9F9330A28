@@ -1,0 +1,5 @@
+﻿<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'TiendaLaLojanita'">
+	<Compile Include="C:\Users\DOOMSLAYER\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\verificar-ajustes\Sustituto.cs" />
+  </ItemGroup>
+</Project>

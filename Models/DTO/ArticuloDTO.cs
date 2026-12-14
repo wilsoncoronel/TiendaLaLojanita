@@ -31,6 +31,7 @@ namespace TiendaLaLojanita.Models.DTO
         public UnidadMedidaDTO UnidadMedidaDto { get; set; }
         public virtual PorcentajeGananciaDTO? PorcentajeDTO { get; set; }
         public bool? Papeleria { get; set; }
+        public bool? Perecible { get; set; }
 
     }
 }
