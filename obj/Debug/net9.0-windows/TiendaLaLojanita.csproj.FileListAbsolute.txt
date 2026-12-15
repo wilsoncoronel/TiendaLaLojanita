@@ -331,3 +331,4 @@ C:\Users\DOOMSLAYER\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-stat
 C:\Users\DOOMSLAYER\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\verificar-ajustes\salida\TiendaLaLojanita.runtimeconfig.dev.json
 C:\Users\DOOMSLAYER\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\verificar-ajustes\salida\TiendaLaLojanita.dll
 C:\Users\DOOMSLAYER\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\verificar-ajustes\salida\TiendaLaLojanita.pdb
+E:\proyectos\TiendaLaLojanita\obj\Debug\net9.0-windows\TiendaLaLojanita.Views.DashBoard.resources

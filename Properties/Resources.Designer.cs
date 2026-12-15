@@ -203,6 +203,16 @@ namespace TiendaLaLojanita.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap imagen_expired {
+            get {
+                object obj = ResourceManager.GetObject("imagen_expired", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap imprimir_peque {
             get {
                 object obj = ResourceManager.GetObject("imprimir_peque", resourceCulture);
@@ -216,6 +226,16 @@ namespace TiendaLaLojanita.Properties {
         internal static System.Drawing.Bitmap inventario {
             get {
                 object obj = ResourceManager.GetObject("inventario", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap inventario_notificaciones_min {
+            get {
+                object obj = ResourceManager.GetObject("inventario_notificaciones_min", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
