@@ -1,20 +1,24 @@
+using System.ComponentModel;
 using TiendaLaLojanita.Models.DTO;
 using TiendaLaLojanita.Models.Interfaces;
 using TiendaLaLojanita.Utilidad;
 
 namespace TiendaLaLojanita.Views
 {
-    public partial class DashBoard : Form
+    public partial class DashBoard : Form, ISesionReceptor
     {
         private readonly IAlertasInventarioService _alertasService;
         private readonly Button _btnActualizar = new();
         private readonly Label _lblEstado = new();
-        private readonly Label _lblTotalCaducados = new();
         private readonly Label _lblStockVacio = new();
         private readonly Label _lblProximosVacio = new();
         private readonly Label _lblCaducadosVacio = new();
         private bool _cargando;
         private bool _hayDatos;
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public SesionDTO Sesion { get; set; }
 
         public DashBoard(IAlertasInventarioService alertasService)
         {
@@ -26,26 +30,18 @@ namespace TiendaLaLojanita.Views
 
         private async void DashBoard_Load(object? sender, EventArgs e)
         {
+            lblFechaIngreso.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            lblUsuario.Text = Sesion.Usuario;
             await ActualizarResumen();
         }
 
         private void ConfigurarInterfaz()
         {
             lblStock.Text = "—";
-            lblCaducados.Text = "—";
+            lblArticulosPorCaducar.Text = "—";
+            lblArticuloCaducados.Text = "—";
             label4.Text = "Lotes próximos a caducar";
 
-            var tituloCaducados = new Label
-            {
-                AutoSize = true,
-                Location = new Point(230, 84),
-                Text = "Lotes caducados"
-            };
-            _lblTotalCaducados.AutoSize = true;
-            _lblTotalCaducados.Location = new Point(270, 67);
-            _lblTotalCaducados.Text = "—";
-            panel2.Controls.Add(tituloCaducados);
-            panel2.Controls.Add(_lblTotalCaducados);
             panel2.Dock = DockStyle.Fill;
 
             _btnActualizar.Text = "Actualizar";
@@ -72,6 +68,18 @@ namespace TiendaLaLojanita.Views
             PrepararGrupo(groupBox2, dgvArticulosProximosCaducar, _lblProximosVacio);
             PrepararGrupo(groupBox3, dgvArticulosCaducados, _lblCaducadosVacio);
 
+            var encabezado = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1
+            };
+            encabezado.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            encabezado.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 210));
+            gbUsuario.Dock = DockStyle.Fill;
+            encabezado.Controls.Add(panel2, 0, 0);
+            encabezado.Controls.Add(gbUsuario, 1, 0);
+
             var distribucion = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -79,7 +87,7 @@ namespace TiendaLaLojanita.Views
                 RowCount = 5,
                 Padding = new Padding(12),
                 AutoScroll = true,
-                AutoScrollMinSize = new Size(600, 600)
+                AutoScrollMinSize = new Size(960, 600)
             };
             distribucion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             distribucion.RowStyles.Add(new RowStyle(SizeType.Absolute, 146));
@@ -88,7 +96,7 @@ namespace TiendaLaLojanita.Views
                 distribucion.RowStyles.Add(new RowStyle(SizeType.Percent, 100F / 3F));
 
             panel1.Controls.Clear();
-            distribucion.Controls.Add(panel2, 0, 0);
+            distribucion.Controls.Add(encabezado, 0, 0);
             distribucion.Controls.Add(acciones, 0, 1);
             distribucion.Controls.Add(groupBox1, 0, 2);
             distribucion.Controls.Add(groupBox2, 0, 3);
@@ -175,8 +183,8 @@ namespace TiendaLaLojanita.Views
                 dgvArticulosProximosCaducar.DataSource = resumen.ProximosACaducar;
                 dgvArticulosCaducados.DataSource = resumen.Caducados;
                 lblStock.Text = resumen.TotalStockBajo.ToString();
-                lblCaducados.Text = resumen.TotalProximosACaducar.ToString();
-                _lblTotalCaducados.Text = resumen.TotalCaducados.ToString();
+                lblArticulosPorCaducar.Text = resumen.TotalProximosACaducar.ToString();
+                lblArticuloCaducados.Text = resumen.TotalCaducados.ToString();
                 _lblStockVacio.Text = resumen.StockBajo.Count == 0 ? "No hay artículos con stock bajo." : string.Empty;
                 _lblProximosVacio.Text = resumen.ProximosACaducar.Count == 0 ? "No hay lotes próximos a caducar." : string.Empty;
                 _lblCaducadosVacio.Text = resumen.Caducados.Count == 0 ? "No hay lotes caducados." : string.Empty;
@@ -200,6 +208,11 @@ namespace TiendaLaLojanita.Views
                     Cursor = Cursors.Default;
                 }
             }
+        }
+
+        private void DashBoard_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
