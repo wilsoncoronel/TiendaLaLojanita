@@ -1062,5 +1062,15 @@ namespace TiendaLaLojanita.Views
                 this.Enabled = true;
             }
         }
+
+        private void btnCancelar_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnLimpiarFormulario_Click(object sender, EventArgs e)
+        {
+            this.LimpiarFormulario();
+        }
     }
 }

@@ -88,6 +88,7 @@
             btnCancelar = new Button();
             folderBrowserDialog1 = new FolderBrowserDialog();
             toolTip1 = new ToolTip(components);
+            btnLimpiarFormulario = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             tabControl1.SuspendLayout();
@@ -573,12 +574,25 @@
             btnCancelar.TabIndex = 3;
             toolTip1.SetToolTip(btnCancelar, "Cancelar y limpiar formulario");
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click_1;
+            // 
+            // btnLimpiarFormulario
+            // 
+            btnLimpiarFormulario.Image = Properties.Resources.clear;
+            btnLimpiarFormulario.Location = new Point(1121, 142);
+            btnLimpiarFormulario.Name = "btnLimpiarFormulario";
+            btnLimpiarFormulario.Size = new Size(132, 59);
+            btnLimpiarFormulario.TabIndex = 4;
+            toolTip1.SetToolTip(btnLimpiarFormulario, "Guardar Ajuste");
+            btnLimpiarFormulario.UseVisualStyleBackColor = true;
+            btnLimpiarFormulario.Click += btnLimpiarFormulario_Click;
             // 
             // Registro_Ajustes_Inventario
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1265, 512);
+            Controls.Add(btnLimpiarFormulario);
             Controls.Add(btnCancelar);
             Controls.Add(btnGuardar);
             Controls.Add(groupBox2);
@@ -662,5 +676,6 @@
         private Button btnSeleccionArticulos;
         private Button btnRecargarArticulos;
         private ToolTip toolTip1;
+        private Button btnLimpiarFormulario;
     }
 }

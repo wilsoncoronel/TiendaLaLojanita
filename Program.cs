@@ -99,6 +99,7 @@ namespace TiendaLaLojanita
             services.AddScoped<IClienteService, ClienteService>();
             services.AddScoped<IVentaService, VentaService>();
             services.AddScoped<IInventarioService, InventarioService>();
+            services.AddScoped<IAlertasInventarioService, AlertasInventarioService>();
             services.AddScoped<IMapeoProveedor, MapeoProveedor>();
             services.AddScoped<IProcesarExcel, ProcesarExcel>();
             services.AddScoped<IUnidadService, UnidadService>();
@@ -107,6 +108,7 @@ namespace TiendaLaLojanita
             services.AddScoped<IDevolucionCompraService, DevolucionCompraService>();
              services.AddScoped<ICreditoProveedorService, CreditoProveedorService>();
             services.AddScoped<FrmPrincipal>();
+            services.AddScoped<DashBoard>();
             services.AddScoped<Registro_Articulos>();
             services.AddScoped<Registro_Ventas>();
             services.AddScoped<Registro_Compras>();
