@@ -43,9 +43,9 @@ namespace TiendaLaLojanita.Views
         private readonly List<DetalleAjusteMemoria> detallesAjuste;
         private int versionCarga;
         private bool ajusteCargadoDesdeBd;
+        private bool guardandoAjuste;
         private readonly ListBox sugerenciasArticulos = new ListBox();
         private bool seleccionandoSugerencia;
-        ProgressBar prog;
         public Registro_Ajustes_Inventario(IInventarioService inventarioService, int IdUsuario, IArticuloService articuloService)
         {
             InitializeComponent();
@@ -66,6 +66,20 @@ namespace TiendaLaLojanita.Views
             this.btnCancelar.Click += btnCancelar_Click;
 
             ConfigurarSugerenciasArticulos();
+        }
+
+        private async Task<T> EjecutarConProgreso<T>(Func<Task<T>> peticion)
+        {
+            using var progreso = new ProgressBar();
+            progreso.Show(this);
+            try
+            {
+                return await peticion();
+            }
+            finally
+            {
+                progreso.Close();
+            }
         }
 
         private void ConfigurarSugerenciasArticulos()
@@ -170,11 +184,9 @@ namespace TiendaLaLojanita.Views
             }
 
             var version = ++versionCarga;
-            var progreso = new ProgressBar();
-            progreso.Show(this);
             try
             {
-                var ajustes = await _inventarioService.ListarAjusteInventarioFechas(DateOnly.FromDateTime(dtpInicio.Value), DateOnly.FromDateTime(dtpFinal.Value));
+                var ajustes = await EjecutarConProgreso(() => _inventarioService.ListarAjusteInventarioFechas(DateOnly.FromDateTime(dtpInicio.Value), DateOnly.FromDateTime(dtpFinal.Value)));
                 if (version != versionCarga)
                 {
                     return;
@@ -214,11 +226,6 @@ namespace TiendaLaLojanita.Views
             {
                 MessageBox.Show($"Error al cargar los ajustes: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            finally
-            {
-                progreso.Close();
-                progreso.Dispose();
-            }
         }
 
         private async Task AccionAjuste(DataGridViewCellEventArgs e)
@@ -240,8 +247,6 @@ namespace TiendaLaLojanita.Views
             }
 
             dgvAjustes.Enabled = false;
-            var progreso = new ProgressBar();
-            progreso.Show(this);
             try
             {
                 var reversado = await ReversarAjuste(idAjuste);
@@ -263,8 +268,6 @@ namespace TiendaLaLojanita.Views
             }
             finally
             {
-                progreso.Close();
-                progreso.Dispose();
                 dgvAjustes.Enabled = true;
             }
         }
@@ -276,18 +279,16 @@ namespace TiendaLaLojanita.Views
                 return;
             }
 
-            var progreso = new ProgressBar();
-            progreso.Show(this);
             try
             {
-                var ajuste = await this._inventarioService.ListarAjusteInventarioCompleto(idAjuste);
+                var ajuste = await EjecutarConProgreso(() => this._inventarioService.ListarAjusteInventarioCompleto(idAjuste));
                 if (ajuste == null)
                 {
                     MessageBox.Show("No se encontró el ajuste seleccionado", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
-                var articulosInventario = await this._inventarioService.ListaArticulosInventario();
+                var articulosInventario = await EjecutarConProgreso(() => this._inventarioService.ListaArticulosInventario());
                 var detallesCargados = new List<DetalleAjusteMemoria>();
                 foreach (var detalle in ajuste.Detalles ?? new List<DetalleAjusteInventarioCompletoDTO>())
                 {
@@ -340,17 +341,12 @@ namespace TiendaLaLojanita.Views
             {
                 MessageBox.Show($"Ocurrió un error al cargar el ajuste: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            finally
-            {
-                progreso.Close();
-                progreso.Dispose();
-            }
         }
 
         private async Task CargarListas()
         {
-            ListaEstadosAjuste = await _inventarioService.ListaEstadosAjuste();
-            ListaTransacciones = await _inventarioService.ListaTransaccionesInventario();
+            ListaEstadosAjuste = await EjecutarConProgreso(() => _inventarioService.ListaEstadosAjuste());
+            ListaTransacciones = await EjecutarConProgreso(() => _inventarioService.ListaTransaccionesInventario());
 
             cbxEstadoAjuste.DataSource = ListaEstadosAjuste;
             cbxEstadoAjuste.DisplayMember = "Nombre";
@@ -366,9 +362,27 @@ namespace TiendaLaLojanita.Views
             cbxTransaccionAjuste.ValueMember = "Id";
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private async void btnGuardar_Click(object sender, EventArgs e)
         {
-            this.CrearAjuste();
+            if (this.guardandoAjuste)
+            {
+                return;
+            }
+
+            this.guardandoAjuste = true;
+            this.btnGuardar.Enabled = false;
+            try
+            {
+                await this.CrearAjuste();
+            }
+            finally
+            {
+                this.guardandoAjuste = false;
+                if (!this.IsDisposed && !this.Disposing)
+                {
+                    this.btnGuardar.Enabled = !this.ajusteCargadoDesdeBd;
+                }
+            }
         }
 
         private async Task<int> CrearAjuste()
@@ -381,20 +395,44 @@ namespace TiendaLaLojanita.Views
 
             if (this.txtIdAjuste is null || this.txtIdAjuste.Text == "")
             {
-                var ajuste = this.CargarAjusteInventario();
-                if (ajuste == null)
+                try
                 {
-                    return 0;
-                }
+                    var ajuste = this.CargarAjusteInventario();
+                    if (ajuste == null)
+                    {
+                        return 0;
+                    }
 
-                resp = await this._inventarioService.CrearAjusteInventario(ajuste);
-                if (resp == 0)
-                {
-                    MessageBox.Show("No se pudo crear el ajuste", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    var confirmacion = MessageBox.Show(
+                        this,
+                        "Este ajuste afectará al inventario. ¿Está seguro de que desea continuar?",
+                        "Confirmar ajuste de inventario",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning,
+                        MessageBoxDefaultButton.Button2);
+                    if (confirmacion != DialogResult.Yes)
+                    {
+                        return 0;
+                    }
+
+                    resp = await EjecutarConProgreso(() => this._inventarioService.CrearAjusteInventario(ajuste));
+                    if (resp == 0)
+                    {
+                        MessageBox.Show("No se pudo crear el ajuste", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Ajuste registrado correctamente.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        this.LimpiarFormulario();
+                    }
                 }
-                else
+                catch (ApiException ex)
                 {
-                    this.LimpiarFormulario();
+                    ApiErrorHandler.Mostrar(ex);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ocurrió un error al crear el ajuste: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -453,7 +491,7 @@ namespace TiendaLaLojanita.Views
                 return false;
             }
 
-            var resp = await this._inventarioService.ReversarAjusteInventario(IdAjuste);
+            var resp = await EjecutarConProgreso(() => this._inventarioService.ReversarAjusteInventario(IdAjuste));
             return resp;
         }
 
@@ -489,7 +527,7 @@ namespace TiendaLaLojanita.Views
             this.cbxTransaccionAjuste.Enabled = !soloLectura;
             this.dtpFechaCreacion.Enabled = !soloLectura;
             this.dtpFechaReversion.Enabled = !soloLectura;
-            this.btnGuardar.Enabled = !soloLectura;
+            this.btnGuardar.Enabled = !soloLectura && !this.guardandoAjuste;
             this.dgvDetallesAjuste.ReadOnly = soloLectura;
             this.HabilitarBusqueda(!soloLectura);
         }
@@ -539,7 +577,7 @@ namespace TiendaLaLojanita.Views
 
         private async Task<List<ArticuloVentaDTO>> CargarListaArticulos()
         {
-            var listaArticulos = await this.articuloService.ListaDevolucionArticulos();
+            var listaArticulos = await EjecutarConProgreso(() => this.articuloService.ListaDevolucionArticulos());
             if (listaArticulos is null || listaArticulos.Count == 0)
             {
                 MessageBox.Show("No se encontraron artículos en el sistema", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -628,7 +666,7 @@ namespace TiendaLaLojanita.Views
         {
             try
             {
-                var articuloInventarioList = await this._inventarioService.ListaArticulosInventario(idArticulo: articuloBusqueda.Id);
+                var articuloInventarioList = await EjecutarConProgreso(() => this._inventarioService.ListaArticulosInventario(idArticulo: articuloBusqueda.Id));
                 if (articuloInventarioList == null || articuloInventarioList.Count == 0)
                 {
                     MessageBox.Show("El artículo no tiene inventario disponible.", "Artículo no disponible", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -710,7 +748,7 @@ namespace TiendaLaLojanita.Views
 
         private async Task<List<ImpuestoAjusteMemoria>> CargarImpuestosMemoria(ArticuloLoteInventarioDTO articuloSeleccionado)
         {
-            var impuestosArticulo = await this.articuloService.ListaImpuestosArticuloId(articuloSeleccionado.IdArticulo);
+            var impuestosArticulo = await EjecutarConProgreso(() => this.articuloService.ListaImpuestosArticuloId(articuloSeleccionado.IdArticulo));
             var tiposPorId = (impuestosArticulo ?? new List<ImpuestoDTO>())
                 .Where(item => item != null)
                 .GroupBy(item => item.Id)
@@ -965,16 +1003,11 @@ namespace TiendaLaLojanita.Views
 
         private async void btnBuscar_Click(object sender, EventArgs e)
         {
-            prog = new ProgressBar();
-            prog.Show();
             await this.CargarAjustes();
-            prog.Hide();
         }
 
         private async void btnRecargarArticulos_Click(object sender, EventArgs e)
         {
-            this.prog = new ProgressBar();
-            this.prog.Show();
             var resp = ConfirmaAccion("Se recargarán los artículos, desea continuar?");
 
             if (resp != true)
@@ -986,7 +1019,6 @@ namespace TiendaLaLojanita.Views
             try
             {
                 this.ListaArticulosInventario = await this.CargarListaArticulos();
-                this.prog.Hide();
             }
             catch (ApiException ex)
             {
@@ -996,7 +1028,6 @@ namespace TiendaLaLojanita.Views
             catch (Exception ex)
             {
                 this.ListaArticulosInventario = new List<ArticuloVentaDTO>();
-                this.prog.Hide();
                 MessageBox.Show(
                     $"Ocurrió un error al recargar los artículos: {ex.Message}",
                     "Error",
@@ -1028,7 +1059,7 @@ namespace TiendaLaLojanita.Views
             {
                 foreach (var seleccionado in selector.ArticulosSeleccionados)
                 {
-                    var inventario = await this._inventarioService.ListaArticulosInventario(idArticulo: seleccionado.IdArticulo);
+                    var inventario = await EjecutarConProgreso(() => this._inventarioService.ListaArticulosInventario(idArticulo: seleccionado.IdArticulo));
                     var coincidencias = (inventario ?? new List<ArticuloLoteInventarioDTO>())
                         .Where(articulo =>
                             articulo.IdArticulo == seleccionado.IdArticulo &&

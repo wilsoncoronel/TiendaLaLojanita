@@ -111,7 +111,6 @@ namespace TiendaLaLojanita.Views
                 this.cbxPorcentajeGanancia.SelectedIndexChanged += (s, e) =>
                 {
                     ActualizarEstadoValorVenta();
-                    if (EsPorcentajeCero()) nudValorVenta.Value = nudValorVenta.Minimum;
                     CalcularValorVentaSiListo();
                 };
 
@@ -155,11 +154,17 @@ namespace TiendaLaLojanita.Views
 
         private void CargarCombos()
         {
+            var porcentajesOrdenados = listaPorcentajeGanancias
+                .OrderBy(porcentaje => !EsPorcentajeCero(porcentaje))
+                .ToList();
+
             ConfigurarCombo(
                 cbxPorcentajeGanancia,
-                listaPorcentajeGanancias,
+                porcentajesOrdenados,
                 "PorcentajeGanancia",
-                listaPorcentajeGanancias.Select(x => x.PorcentajeGanancia));
+                porcentajesOrdenados.Select(x => x.PorcentajeGanancia));
+
+            if (cbxPorcentajeGanancia.Items.Count > 0) cbxPorcentajeGanancia.SelectedIndex = 0;
 
             ConfigurarCombo(
                 cbxImpuestos,
@@ -742,8 +747,14 @@ namespace TiendaLaLojanita.Views
 
         private bool EsPorcentajeCero()
         {
+            return cbxPorcentajeGanancia.SelectedItem is PorcentajeGananciaDTO porcentaje &&
+                EsPorcentajeCero(porcentaje);
+        }
+
+        private static bool EsPorcentajeCero(PorcentajeGananciaDTO porcentaje)
+        {
             return string.Equals(
-                cbxPorcentajeGanancia.Text?.Trim(),
+                porcentaje.PorcentajeGanancia?.Trim(),
                 "0 %",
                 StringComparison.OrdinalIgnoreCase);
         }
