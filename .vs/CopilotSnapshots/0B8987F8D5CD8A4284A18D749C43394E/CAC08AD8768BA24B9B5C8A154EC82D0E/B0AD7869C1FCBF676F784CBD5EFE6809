@@ -1,0 +1,38 @@
+﻿using System.Reflection;
+using TiendaLaLojanita.Models.DTO;
+using TiendaLaLojanita.Views;
+
+internal static class Program
+{
+	[STAThread]
+	private static void Main()
+	{
+		using var form = new Registro_Articulos(null!, null!, null!, null!, null!, null!, null!, null!);
+		form.Sesion = new SesionDTO { Usuario = "Prueba" };
+		var type = typeof(Registro_Articulos);
+		const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+		T Field<T>(string name) => (T)type.GetField(name, flags)!.GetValue(form)!;
+		void Invoke(string name) => type.GetMethod(name, flags)!.Invoke(form, null);
+		void Check(bool condition, string message)
+		{
+			if (!condition) throw new InvalidOperationException(message);
+			Console.WriteLine("OK: " + message);
+		}
+		var porcentajes = new List<PorcentajeGananciaDTO>
+		{
+			new() { Id = 2, PorcentajeGanancia = "20 %", Valor = 0.20m },
+			new() { Id = 1, PorcentajeGanancia = "0 %", Valor = 0m },
+			new() { Id = 3, PorcentajeGanancia = "30 %", Valor = 0.30m }
+		};
+		type.GetField("listaPorcentajeGanancias", flags)!.SetValue(form, porcentajes);
+		Invoke("CargarCombos");
+		var combo = Field<ComboBox>("cbxPorcentajeGanancia");
+		var venta = Field<NumericUpDown>("nudValorVenta");
+		Check(((PorcentajeGananciaDTO)combo.Items[0]).Id == 1 && (int)combo.SelectedValue == 1 && venta.Enabled, "0 % se muestra primero, seleccionado y con venta habilitada");
+		Check(((PorcentajeGananciaDTO)combo.Items[1]).Id == 2 && ((PorcentajeGananciaDTO)combo.Items[2]).Id == 3 && porcentajes[0].Id == 2, "orden restante y lista original conservados");
+		combo.SelectedValue = 2;
+		Check(!venta.Enabled, "otro porcentaje bloquea el precio");
+		Invoke("LimpiarFormulario");
+		Check((int)combo.SelectedValue == 1 && venta.Enabled, "limpieza vuelve a 0 % y habilita el precio");
+	}
+}

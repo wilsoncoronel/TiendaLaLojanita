@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include=".copilot-default-verificacion\Program.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".copilot-default-verificacion\Verificacion.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="FluentValidation" Version="12.0.0" />
     <PackageReference Include="itext" Version="9.7.0" />
     <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
